@@ -2,7 +2,7 @@
 
 ## How to read attribution
 
-AI-generated code does not erase the owner’s evidenced contribution to architecture, requirements, analytical choices, security boundaries, test methodology, verification, review, or operations. When agents authored code under the owner’s direction, this portfolio calls it **AI-assisted implementation** and states the owner’s specific contribution. It does not claim unaided coding proficiency.
+Implementation and tests were substantially written by AI coding agents (Claude Code, Codex); I defined the requirements and architecture, directed the work, and reviewed and accepted the results.
 
 Git author names and co-author trailers show account-level attribution signals. They do not prove who wrote each line. A test result may have been designed, generated, or executed by different people or agents; credit only what the evidence establishes.
 

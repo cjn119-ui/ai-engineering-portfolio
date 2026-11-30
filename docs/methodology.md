@@ -18,7 +18,7 @@ This portfolio summarizes dated evidence records and selected public repository,
 - **paused** — work is intentionally inactive.
 - **under development** — active implementation is evidenced but is incomplete.
 
-These labels are independent. Tests, workflow runs, merges, and deployment metadata alone never establish operational verification. A successful workflow does not establish data freshness. Use the most specific label supported by evidence and state date and scope for measurements.
+These labels are independent. Tests, workflow runs, merges, and deployment metadata alone never establish historical operational verification. A successful workflow does not establish data freshness. Use the most specific label supported by evidence and state date and scope for measurements.
 
 ## Claims and numbers
 
@@ -26,7 +26,7 @@ Numbers carry date, denominator, and scope. Distinguish historical results from 
 
 ## Owner and AI-agent contribution
 
-Implementation was AI-assisted with Claude Code and Codex. Credit the owner’s evidenced architecture, requirements, analytical judgment, test methodology, verification, review, and operations separately from code authorship. For code authored by agents under owner direction, use **AI-assisted implementation** and name the owner’s actual contribution. Commit authorship and co-author trailers are attribution signals, not line-level proof. Do not claim unaided coding proficiency. Upstream OpenClaw authorship is not claimed; upstream reports, other contributors’ fixes, and private fork work are separate.
+Implementation and tests were substantially written by AI coding agents (Claude Code, Codex); I defined the requirements and architecture, directed the work, and reviewed and accepted the results. Commit authorship and co-author trailers are attribution signals, not line-level proof. Upstream OpenClaw authorship is not claimed; upstream reports, other contributors’ fixes, and private fork work are separate.
 
 ## Privacy and safety
 
