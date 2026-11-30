@@ -1,6 +1,6 @@
-# Lobster workflow foundation
+# Workflows where a fixed check, not an AI, decides what happens next
 
-A workflow you cannot read is a workflow you cannot audit. Lobster definitions declare the step order in a file; bounded scripts and tools do the actual work. Each step produces a typed run and evidence envelope, and a deterministic evaluator — not a model — decides whether that evidence clears the gate.
+If you cannot read a workflow, you cannot check it. A plain file lists the steps in order, and small limited scripts do the work. Each step leaves a record of what it did and what it produced. A fixed set of rules then decides whether that is good enough to continue. An AI does not make that call.
 
 Some steps are model-assisted. The check on their output is not.
 

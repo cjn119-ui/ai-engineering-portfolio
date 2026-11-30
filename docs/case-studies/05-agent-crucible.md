@@ -1,6 +1,6 @@
-# Agent Crucible
+# Testing whether AI fixes actually work
 
-A model-proposed fix passed every test I could see. I kept a reference implementation hidden from the agent that wrote the fix, generated 4,000 seeded cases against it, and 374 of them came back wrong. The visible tests had been satisfied the whole time.
+An AI wrote a fix. It passed every test I had. Then I checked it against a known-good version the AI had never seen, across 4,000 generated cases, and 374 came back wrong. The tests I could see had been green the entire time.
 
 That gap is the reason this harness exists. A fix that passes the tests in front of it has demonstrated that it passes the tests in front of it, and a model asked to write its own tests will happily write ones its candidate already satisfies.
 

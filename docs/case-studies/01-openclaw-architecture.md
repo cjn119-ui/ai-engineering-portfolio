@@ -1,6 +1,6 @@
-# OpenClaw orchestration
+# A team of AI agents that cannot mark their own work done
 
-Eleven agents across twenty-odd workflows, with one rule doing most of the work: a task is not done because an agent says it is done. It is done when it returns evidence from the current cycle.
+I run eleven AI agents across twenty-odd workflows. One rule does most of the work: an agent saying "done" counts for nothing. A task is finished only when it brings back proof from the current round of work.
 
 That sounds pedantic until you watch a coordinating agent close out work whose child never reported back.
 

@@ -1,6 +1,6 @@
-# Goal Director
+# A goal tracker that will not take an AI's word for it
 
-Agents are good at reporting progress. The Goal Director does not accept those reports. A goal is complete when the target metric holds on two consecutive observations, and it reopens if later evidence regresses.
+AI agents are quick to report progress, and I do not trust those reports. A goal here counts as complete only when the number it is measured by holds up on two checks in a row. If later evidence shows it slipping, the goal reopens on its own.
 
 ## What it does
 

@@ -1,6 +1,6 @@
-# Infrastructure and recovery
+# Backups I tested by actually restoring them
 
-Agent workloads, scheduling and recall data spread across a primary host, a paired client and a recall node. Pairing makes people assume failover. There is none here, and the design does not pretend otherwise.
+My AI agents, their schedules and their stored memory run across three machines. Linking two machines makes people assume the second takes over if the first fails. It does not here, and I have not built that.
 
 ## What the restore drill proved, and what it didn't
 

@@ -1,6 +1,6 @@
-# Reliability incidents
+# When a system says it recovered but has not
 
-Startup loops, state rollback defects, long-context failures, worker leaks, failed scheduled jobs. The recurring lesson across all of them is that a completion signal and an actual recovery are different things, and systems are happy to give you the first without the second.
+A program that kept dying as it started. A database that quietly undid its own changes. A conversation file too large to process. The same lesson came back each time: a system will tell you it has finished long before it has actually recovered, and I learned not to accept the first as proof of the second.
 
 ## The startup watchdog
 

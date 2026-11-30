@@ -1,6 +1,6 @@
-# Controlled engineering repair
+# Automatic bug fixing that waits until a problem is real
 
-Monitoring that cannot tell a flaky test from a real defect will cheerfully generate patches for problems that do not exist. So nothing here starts repairing until the same failure identity has reproduced, and environment failures are classified out before they can trigger anything.
+Automated checks fail for boring reasons all the time: a slow network, a machine out of disk space. Treat every failure as a real bug and you end up fixing things that were never broken. So nothing here starts a repair until the same failure has happened twice, and failures caused by the environment are ruled out before they can trigger anything.
 
 ## The lifecycle
 

@@ -1,6 +1,6 @@
-# Compliance and training products
+# Spreadsheet tools for HR teams, with the limits written down
 
-Spreadsheet products for HR workflows: an employee compliance tracker, an onboarding and offboarding tracker, a PTO calculation suite, and an offline Instagram post composer. Practical things, built to be used by someone who is not me.
+Four tools built for other people to use: a spreadsheet that tracks employee compliance, one for onboarding and offboarding, a set that works out paid time off, and an offline composer for Instagram posts. This page also says where each one stops working, because a buyer should know that first.
 
 ## The limits are part of the product
 

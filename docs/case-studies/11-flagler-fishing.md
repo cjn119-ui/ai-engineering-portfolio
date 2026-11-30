@@ -1,6 +1,6 @@
 # Flagler Fishing Report
 
-A public report for anglers on the Flagler coast: weather, tides, advisories and historical catch evidence, resolved into a go / maybe / skip call. The hard part was not building it. The hard part was keeping it from promising more than the data can support.
+A public report for anglers on the Flagler coast. It takes weather, tides, warnings and records of past catches, and turns them into one call: go, maybe, or skip. Building it was not the hard part. The hard part was keeping it from promising more than the data can support.
 
 ## The error that mattered most
 

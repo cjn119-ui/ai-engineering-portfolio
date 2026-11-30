@@ -1,6 +1,6 @@
 # Career Intelligence and job scoring
 
-Public job feeds are full of stale posts, duplicates and listings that were closed weeks ago. The scoring engine sorts through that and records why it ranked each posting the way it did, so a ranking can be argued with rather than taken on faith.
+Public job feeds are full of old posts, duplicates and listings that closed weeks ago. This tool sorts through them, ranks what is left, and writes down why it ranked each one the way it did, so I can disagree with it instead of taking it on faith.
 
 It does not apply to anything. Every application waits for me.
 

@@ -1,6 +1,6 @@
 # PDF book pipeline
 
-A Python CLI that turns structured input into a book interior PDF and a QA report — layout generation and preflight checks as two separate repeatable steps, so the output can be inspected rather than trusted.
+A command-line tool that turns a structured file into the inside pages of a book as a PDF, plus a report on what might be wrong with it. Laying out the pages and checking them are two separate steps, so the result can be inspected rather than taken on trust.
 
 The scope stops at a local artifact. No publisher has accepted anything produced by it, and the page does not imply otherwise.
 

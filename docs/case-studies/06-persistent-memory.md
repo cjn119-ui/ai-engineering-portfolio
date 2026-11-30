@@ -1,6 +1,6 @@
-# Memory with provenance
+# A project memory that shows where every fact came from
 
-Durable project knowledge is only useful if you can tell a current record from one that was corrected, withdrawn, or merely proposed. This system keeps reviewed Markdown as the source of truth and treats everything else — including the search index — as a derived view.
+A saved note is only useful if you can tell whether it still holds, or has since been corrected, withdrawn, or was only ever a suggestion. The reviewed notes are the official record here. Everything else, including the search index, is a copy that points back to them.
 
 ## How retrieval stays honest
 

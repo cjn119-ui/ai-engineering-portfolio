@@ -1,6 +1,6 @@
-# Signed approval gate
+# Making AI ask permission
 
-An agent that can approve its own risky action has not been approved by anyone. So the approval here is split in two: a passkey proves the owner decided, and a separate SSH key — held off the automation host, where no agent can reach it — signs the exact command that was decided on. Both have to hold, or nothing runs.
+If software can approve its own risky actions, then nobody has really approved them. So approval here takes two separate keys. The first is a passkey, the face or fingerprint unlock on my phone, and it proves I personally said yes. The second is an SSH key, a secret file held off the automation host where no agent can reach it, and it signs the exact command I agreed to. If either one is missing or does not match, nothing runs.
 
 ## How the two factors differ
 

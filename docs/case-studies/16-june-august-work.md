@@ -1,6 +1,6 @@
 # June–August 2026: Reality Offset
 
-Earlier work, before the agent systems. Product tooling, audience learning, analytics and publishing workflows for Reality Offset, eventually split into separate intelligence and content repositories.
+Earlier work, before the AI agent systems. Software for a product business called Reality Offset: tools for making products, learning about its audience, tracking what sold, and publishing content. I later split the code into two parts, one for the learning side and one for content.
 
 This page is built from dated Git history and nothing else. Repository activity proves code was written. It does not prove anything was deployed, published, adopted or sold, and this window has no customer, revenue or audience metric attached to it.
 

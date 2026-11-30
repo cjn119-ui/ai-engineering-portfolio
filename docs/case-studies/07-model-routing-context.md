@@ -1,6 +1,6 @@
-# Model routing and context engineering
+# Choosing which AI model does what
 
-Most of this case study is things I turned off. A seven-day trial of Gemini decision assistance logged 73 failures against 10 successes, so the route came out. That is the shape of the work: run it, measure it, and be willing to delete it.
+Most of this project is things I turned off. I gave one AI provider a week of real work. It failed 73 times and succeeded 10, so I stopped sending work to it. That is the shape of this work: run it, measure it, and be willing to delete it.
 
 ## Why things got rejected
 

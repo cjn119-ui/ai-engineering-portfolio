@@ -1,6 +1,6 @@
-# GitHub engineering
+# Whose code is whose
 
-Work spread across a private fork, public projects and upstream repositories, and the thing that mattered most was keeping straight which was which. It is easy to let a fork commit and an upstream contribution blur together in a portfolio. They are not the same claim.
+My code lives in three places: a private copy of someone else's project, a few public projects of my own, and the original projects themselves. In a portfolio it is easy to let work on a private copy sound like work accepted into the original. Those are different claims and I keep them apart.
 
 To be unambiguous: no owner-authored upstream OpenClaw PR appears in the queried inventory. The upstream fixes referenced here were authored by other contributors after I reported the issues.
 

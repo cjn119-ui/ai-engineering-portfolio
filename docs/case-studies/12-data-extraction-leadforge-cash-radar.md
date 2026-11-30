@@ -1,6 +1,6 @@
-# Data extraction and LeadForge
+# Collecting sales leads, and stopping when they did not check out
 
-Collection volume is not evidence. Trawl discovers, fetches, extracts and parses; verification and classification happen separately; and what survives both goes to review. Keeping those stages apart is what stops a large pile of scraped rows from being presented as a pile of leads.
+Collecting a lot of web data does not prove you found anything useful. One tool, Trawl, gathers and reads the pages. A separate step checks and sorts what it found, and only what survives both goes to review. Keeping those apart is what stops a big pile of scraped rows being presented as a pile of leads.
 
 ## Cash Task Radar is paused, and that is the finding
 
