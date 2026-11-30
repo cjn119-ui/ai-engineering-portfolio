@@ -1,18 +1,14 @@
-# Deterministic workflows with Lobster
+# Workflows where a fixed check, not an AI, decides what happens next
 
-## Problem addressed
+If you cannot read a workflow, you cannot check it. A plain file lists the steps in order, and small limited scripts do the work. Each step leaves a record of what it did and what it produced. A fixed set of rules then decides whether that is good enough to continue. An AI does not make that call.
 
-Multi-step operational workflows need inspectable sequencing, bounded actions, evidence that can be checked, and explicit approval points. A workflow definition should make the sequence legible without implying that every operation is deterministic or production accepted.
+Some steps are model-assisted. The check on their output is not.
 
-## Design requirements & constraints
+## Where the approval points sit
 
-- Declare ordered workflow steps and call bounded scripts or tools.
-- Keep run metadata, evidence, and approval checkpoints explicit.
-- Let deterministic evaluators decide whether evidence meets a gate.
-- Separate synthetic acceptance work from live dispatch and production promotion.
-- Keep paused projects paused; a shadow workflow is not an active service.
+Evaluation either passes to an approval checkpoint or holds and reports the evidence. Holding is a normal outcome, not an error state, and the evidence that caused the hold goes in the report rather than being summarised away.
 
-## System architecture (Mermaid)
+Two separations matter here. Synthetic acceptance work is kept apart from live dispatch and production promotion. And a shadow workflow is not an active service — Cash Task Radar has one, and Cash Task Radar is paused. Its shadow workflow does not change that.
 
 ```mermaid
 flowchart TD
@@ -27,52 +23,45 @@ flowchart TD
 
 Illustrative architecture based on implemented workflow files and Intelligence Lab components.
 
-## My engineering contributions
+## Specification
 
-Christian Nuñez set the workflow goals, evidence and approval boundaries, and acceptance criteria; directed implementation; and reviewed the test and study records. The architecture keeps workflow definitions inspectable and separates evidence evaluation from consequential action.
+| Parameter | Value |
+| --- | --- |
+| Definition | declarative Lobster workflow files, ordered steps |
+| Execution | bounded scripts and tools |
+| Evidence | typed run and evidence envelopes |
+| Gating | deterministic evaluators, even where steps are model-assisted |
+| Approval | explicit checkpoints; hold-and-report is a valid outcome |
+| Promotion | shadow study must pass its acceptance gate first |
 
-## AI-assisted implementation
+## Evidence
 
-Claude Code and Codex wrote substantial portions of the workflow, reporting, and test code under Christian’s direction. Christian designed and directed the system, reviewed test evidence, and reviewed key outcomes; test runs were largely agent/CI-executed.
+| Result | Scope |
+| --- | --- |
+| 172 foundation tests and 129 reporting tests recorded | scoped test results |
+| 11 dependency fingerprints independently verified | bounded components |
+| synthetic reporting-confinement verification | not proof of global dispatch safety |
+| final offline-study acceptance pending | no PASS gate, no live production promotion recorded |
 
-## Technologies & methodologies
+## What I did
 
-Lobster workflow files; bounded scripts and tools; typed run/evidence envelopes; deterministic evaluators; approval checkpoints; synthetic integration tests; offline shadow-study design.
+I set the workflow goals, the evidence and approval boundaries, and the acceptance criteria, then directed the implementation and reviewed the test and study records. The architectural choice I would point at is keeping evidence evaluation separate from consequential action — the thing that decides is never the thing that acts.
 
-## Significant engineering decisions (incl. rejected approaches)
+Claude Code and Codex wrote substantial portions of the workflow, reporting and test code under that direction. Test runs were largely agent- or CI-executed; I reviewed the outcomes.
 
-- Workflow files declare step order; bounded tools perform the work.
-- Deterministic checks evaluate evidence even when a workflow includes model-assisted steps.
-- Synthetic reporting confinement and dependency fingerprints are acceptance evidence for bounded components, not proof of global dispatch safety.
-- A shadow study must pass its acceptance gate before promotion.
-- Cash Task Radar’s separate shadow workflow does not make that paused project operational.
+## Limits
 
-## Security & reliability
+- No completed accepted shadow trial, and no production workflow promotion.
+- No global live-dispatch acceptance.
+- No process-kill journal recovery or general exactly-once behaviour is established.
+- Confinement checks and restart probes cover selected behaviour only.
+- Cash Task Radar is paused; its shadow workflow is not an active scheduled service.
+- Intelligence Lab is the surrounding evidence framework — its existence does not imply acceptance of any particular workflow.
 
-The design uses bounded scripts, typed evidence, deterministic checks, and explicit approval points. Synthetic confinement checks and restart probes cover selected behavior; they do not prove crash-safe exactly-once recovery or safe behavior across arbitrary workflows.
+## Source
 
-## Testing methodology
+Implementation and study records are in private repositories. This page summarises dated evidence and does not make the code public.
 
-Workflow, integration, and evaluator tests cover selected components. Recorded evidence includes 172 foundation tests and 129 reporting tests, independent checks of 11 dependency fingerprints, and synthetic reporting-confinement verification. These are scoped test results, not acceptance of the foundation shadow study.
+## Where else this applies
 
-## Measurable outcomes (dated)
-
-- The documented test evidence covers 172 foundation and 129 reporting tests.
-- Eleven dependency fingerprints received independent verification.
-- Final offline-study acceptance remains pending; no PASS gate or live production promotion is recorded.
-
-## Current implementation status
-
-Lobster workflow definitions and Intelligence Lab workflow/reporting components are **implemented**, **committed**, and **tested** in parts. Foundation shadow-study acceptance is pending; no PASS gate, accepted live shadow result, or production promotion is established. Cash Task Radar remains **paused**. Intelligence Lab is the related workflow and evidence framework; its existence does not imply acceptance of every workflow.
-
-## Limitations
-
-The evidence does not establish a completed accepted shadow trial, global live-dispatch acceptance, process-kill journal recovery, general exactly-once behavior, or production workflow promotion. Some steps are model-assisted. Cash Task Radar is paused and its shadow workflow is not an active scheduled service.
-
-## Supporting public evidence
-
-The implementation and study records are in private repositories; no private source repository is linked. This page summarizes dated evidence and does not make the underlying code public.
-
-## Potential practical applications
-
-Inspectable deterministic workflows can coordinate repeatable reporting, data checks, and approval-gated operations when each step’s evidence and side effects are explicit.
+Repeatable reporting, data checks and approval-gated operations, wherever each step's evidence and side effects need to be explicit enough to argue about.

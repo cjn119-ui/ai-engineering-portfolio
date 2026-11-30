@@ -1,18 +1,14 @@
-# Controlled engineering repair lifecycle
+# Automatic bug fixing that waits until a problem is real
 
-## Problem addressed
+Automated checks fail for boring reasons all the time: a slow network, a machine out of disk space. Treat every failure as a real bug and you end up fixing things that were never broken. So nothing here starts a repair until the same failure has happened twice, and failures caused by the environment are ruled out before they can trigger anything.
 
-Repository monitoring can confuse flaky tests, timeouts, or infrastructure failures with code defects. Agent-generated patches also need isolation and checks before they reach a real repository.
+## The lifecycle
 
-## Design requirements & constraints
+Detect, classify, gather evidence, scope a repair goal, delegate it, get it independently reviewed, run the tests, verify the candidate, resume. Each step has to produce something before the next one runs.
 
-- Start repair only after reproducing the same failure identity.
-- Exclude flaky, timeout, and operational failures from code-repair triggers.
-- Bound attempts, time, paths, and test commands.
-- Validate the exact candidate and require owner authorization for non-fixture repositories.
-- Fail closed when required sandbox or validation conditions are unavailable.
+Repairs happen in a candidate copy, never in place. Application is bound to the exact candidate contents and a set of allowed paths, with repository digest checks in between — so a patch that drifted between validation and application does not get applied. For any non-fixture repository, I sign off first.
 
-## System architecture (Mermaid)
+If the required sandbox cannot be created, the whole thing stops. That is a stop condition, not an invitation to try again with less isolation.
 
 ```mermaid
 flowchart TD
@@ -27,10 +23,6 @@ flowchart TD
 
 Illustrative lifecycle based on documented repair components.
 
-## Lifecycle at a glance
-
-Illustrative sequence; it summarizes a controlled repair workflow, not an autonomous production remediation claim.
-
 ```mermaid
 flowchart LR
     Detect[Detect] --> Classify[Classify]
@@ -43,51 +35,48 @@ flowchart LR
     Verify --> Resume[Resume workflow]
 ```
 
-## My engineering contributions
+Illustrative sequence summarising a controlled repair workflow. It is not a claim of autonomous production remediation.
 
-I set the repair lifecycle, risk boundaries, opt-in rules, and authorization requirements; directed and reviewed implementation; and retained control over candidate acceptance. I reviewed failure classification and application evidence rather than treating generated patches as self-validating.
+## Specification
 
-## AI-assisted implementation
+| Parameter | Value |
+| --- | --- |
+| Trigger | same failure identity reproduced; single noisy scans ignored |
+| Excluded from triggers | flaky, timeout and operational failures |
+| Bounds | attempts, time, paths, test commands |
+| Isolation | Git candidate copies; repository digests; deterministic test runners |
+| Application | exact candidate binding, allowed paths, verification and rollback hooks |
+| Authorisation | signed owner approval for non-fixture repositories |
+| Unavailable sandbox | fail closed |
 
-Christian Nuñez designed and directed the lifecycle, specified constraints, reviewed test evidence, and verified outcomes from controlled repair exercises. Test runs were largely agent/CI-executed. Claude Code and Codex wrote substantial portions of the code and contributed tests and review. Repair agents work on bounded tasks in candidate copies. Task continuity depends on recorded failure identity, candidate state, and handoff evidence; the isolated native Codex child runs documented in the OpenClaw case do not establish general delivery guarantees.
+## Evidence
 
-## Technologies & methodologies
+| Date | Result | Scope |
+| --- | --- | --- |
+| 20 Oct 2026 | controlled approval demonstration and a real-component arbitration demonstration across 14 ticks | does not establish unattended production repair |
+| 26 Nov 2026 | source inspection counted 186 test functions across focused files | inventory count, not executions |
 
-Python; pytest; Git candidate copies; repository digests; deterministic test runners; GitHub Actions; bounded repair specifications; signed owner authorization.
+CI success for merged revisions is in the record too. CI success is not operational verification.
 
-## Significant engineering decisions
+## What I did
 
-- Require repeated identical failures instead of acting on one noisy scan.
-- Classify environment failures separately from code defects.
-- Bind application to exact candidate contents and allowed paths.
-- Require an owner signature for non-fixture repositories.
-- Treat inability to create the required sandbox as a stop condition, not a reason to weaken isolation.
+I set the repair lifecycle, the risk boundaries, the opt-in rules and the authorisation requirements, then directed and reviewed the implementation and kept candidate acceptance in my hands. I reviewed the failure classification and the application evidence rather than treating a generated patch as self-validating, which is the entire difference between this and a bot that pushes fixes.
 
-## Security & reliability
+Claude Code and Codex wrote substantial portions of the code and contributed tests and review. Test runs were largely agent- or CI-executed; I verified outcomes from the controlled exercises.
 
-The design includes candidate binding, path constraints, repository digest checks, authorization opt-in, verification hooks, and rollback hooks. Controlled tests and demos cover selected paths; they do not prove safety across arbitrary repositories or live failure conditions.
+## Limits
 
-## Testing methodology
+- The end-to-end demo used a disposable job; automated coverage leans on controlled fixtures and stubs.
+- 186 counts test functions, not test executions.
+- No production repair success rate, monitoring coverage, or autonomous production patch application is established.
+- Native Codex child delivery and continuity are workflow intent here, not verified runtime evidence.
+- Controlled tests cover selected paths; they do not prove safety across arbitrary repositories or live failure conditions.
+- A separate VM-line deployment appears in a pull request description but is not operationally verified.
 
-The evidence includes focused tests, CI records for merged revisions, and a disposable end-to-end demo. No current full suite or production repair run was performed for this case study. CI success is not operational verification.
+## Source
 
-## Measurable outcomes (dated)
+Implementation and review records are in a private repository; there is no public link.
 
-- Source inspection of the Nov 26, 2026 phase-two tree counted 186 test functions across focused files; this is an inventory count, not an executed-test total.
-- An Oct 20, 2026 acceptance record documents a controlled approval demonstration and a real-component arbitration demonstration across 14 ticks. This does not establish unattended production repair.
+## Where else this applies
 
-## Current implementation status
-
-Bounded repair delegation, repository-health sensing, and approval controls are **implemented**, **committed**, **tested**, and selected changes are **merged**. A separate VM-line deployment was reported in a pull request description but is not currently **operationally verified**. Production changes remain owner-authorized.
-
-## Limitations
-
-The end-to-end demo used a disposable job; automated coverage relies on controlled fixtures and stubs. The 186 figure counts test functions. No production repair success rate, broad monitoring coverage, or autonomous production patch application is established. Native Codex child delivery and continuity are described as workflow intent, not verified runtime evidence.
-
-## Supporting public evidence
-
-The implementation and review records are in a private repository; no public implementation link is available.
-
-## Potential practical applications
-
-This lifecycle can support opt-in repository maintenance where repeatable failures trigger isolated candidate repairs, deterministic validation, and human authorization before application.
+Opt-in repository maintenance where repeatable failures trigger isolated candidate repairs, deterministic validation, and a human authorisation step before anything is applied.

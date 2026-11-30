@@ -1,17 +1,14 @@
-# Goal Director: evidence-based prioritization and coordination
+# A goal tracker that will not take an AI's word for it
 
-## Problem addressed
+AI agents are quick to report progress, and I do not trust those reports. A goal here counts as complete only when the number it is measured by holds up on two checks in a row. If later evidence shows it slipping, the goal reopens on its own.
 
-Long-running agent work needs prioritization, duplicate suppression, interruption recovery, bounded execution, and objective completion checks. Model status claims alone are not reliable evidence of progress.
+## What it does
 
-## Design requirements & constraints
+It scores goals from defined signals and fresh evidence, coordinates dependencies against work already running, and hands out bounded actions — bounded in retries, action count, runtime and token use, because an unbounded agent with a goal is just an expensive loop.
 
-- Score goals from defined signals and fresh evidence; coordinate dependencies and active work.
-- Bound retries, action count, runtime, and token use.
-- Require repeated target evidence for completion and reopen a goal if later evidence regresses.
-- Send unsafe interrupted work to owner review; require authorization before applying changes to non-fixture repositories.
+Generated work is bound to a candidate copy. Before anything is applied it is checked against allowed paths and rechecked against repository state, and non-fixture repositories need my authorisation.
 
-## System architecture (Mermaid)
+Failures get sorted before anything reacts to them. A reproducible code failure is a different animal from a flaky test, a timeout or a broken environment, and treating them alike is how automation starts fixing things that were never broken.
 
 ```mermaid
 flowchart TD
@@ -27,50 +24,47 @@ flowchart TD
 
 Illustrative architecture based on documented components.
 
-## My engineering contributions
+## The time it stopped
 
-I defined goal and resource constraints, directed implementation, set approval boundaries, and reviewed the evidence model. The source history is mixed; I do not claim sole authorship.
+During a historical acceptance exercise the host could not create the required sandbox. Unattended candidate execution stopped there. It did not proceed with weaker isolation, which is the behaviour I wanted and the only kind of evidence that the gate is real.
 
-## AI-assisted implementation
+## Specification
 
-AI-assisted implementation: Claude Code and Codex contributed implementation and review under owner direction. For scoped engineering repair, Codex is documented as the first choice for small initial attempts, with Claude Code for larger or later attempts and fallback rules. The system binds generated work to a candidate copy and evidence checks.
+| Parameter | Value |
+| --- | --- |
+| Completion rule | target metrics on two consecutive observations |
+| Regression | goal reopens on later contrary evidence |
+| Bounds | retries, action count, runtime, token use |
+| Failure handling | reproducible code failures separated from flaky, timeout and environment failures |
+| Application | exact candidate binding, allowed paths, digest checks, rollback hooks |
+| Authorisation | owner signature required for non-fixture repositories |
+| Stack | Python, pytest, SQLite-backed state, Git, deterministic metrics |
 
-## Technologies & methodologies
+## Evidence
 
-Python; pytest; SQLite-backed state; Git; deterministic metrics; candidate copies; repository fingerprints; bounded agent tasks; owner authorization.
+| Date | Result | Scope |
+| --- | --- | --- |
+| 20 Oct 2026 | acceptance record: 29-second tick, one action, zero tokens | single historical tick on the then-deployed commit |
+| 26 Nov 2026 | source inspection counted 24 Director and 46 repository-health test functions | inventory count, not executions |
 
-## Significant engineering decisions
+## What I did
 
-- Completion requires target metrics on two consecutive observations, not an agent’s self-report.
-- Reproducible code failures are separated from flaky, timeout, and environment failures.
-- Candidate changes are constrained to allowed paths and rechecked against repository state before application.
-- When the host could not create the required sandbox during a historical acceptance exercise, unattended candidate execution stopped; the system did not bypass the gate.
+I defined the goal and resource constraints, set the approval boundaries, directed the implementation and reviewed the evidence model. The two-consecutive-observations rule and the decision to stop rather than relax the sandbox are mine.
 
-## Security & reliability
+Claude Code and Codex contributed implementation and review under that direction. For scoped repair, Codex takes small first attempts and Claude Code the larger or later ones, with fallback rules. The source history is mixed and I do not claim sole authorship.
 
-Documented controls include opt-in repair, allowed-path limits, digest checks, regression/objective reruns, exact candidate binding, owner approval, and rollback hooks. They do not establish safe autonomous production remediation.
+## Limits
 
-## Testing methodology
+- No current host schedule, deployed-code fingerprint, repair success rate, false-positive rate, or monitoring coverage is established.
+- The 24 and 46 figures count test functions, not test runs.
+- No unattended production patch application is evidenced, and production repair stays owner-gated.
+- A separate VM-line deployment appears in a pull request description but is not operationally verified.
+- The documented controls do not establish safe autonomous production remediation.
 
-Historical tests and controlled acceptance exercises cover selected coordination and approval paths. Static function counts are inventory figures, not executed-test totals. No current full suite, scheduled tick, or deployment fingerprint was checked for this case study.
+## Source
 
-## Measurable outcomes (dated)
+The implementation repository and its review records are private; there is no public link.
 
-- One Oct 20, 2026 acceptance record reports a 29-second tick, one action, and zero tokens. This is a single historical tick on the then-deployed commit.
-- Source inspection of the Nov 26, 2026 phase-two tree counted 24 Director and 46 repository-health test functions; these were not execution counts.
+## Where else this applies
 
-## Current implementation status
-
-The Director and bounded repair logic are **implemented**, **committed**, and **tested** in recorded revisions; related changes are **merged** in the private project repository. A separate VM-line deployment was reported in a pull request description, but is not currently **operationally verified**. Production repair remains owner-gated.
-
-## Limitations
-
-No current host schedule, deployed-code fingerprint, repair success rate, false-positive rate, or broad monitoring coverage is established. The 24/46 counts describe test functions, not test executions. No unattended production patch application is evidenced.
-
-## Supporting public evidence
-
-The implementation repository and its review records are private; no public implementation link is available.
-
-## Potential practical applications
-
-The pattern suits internal backlogs where teams need evidence-weighted prioritization, bounded automation, reproducible failure triage, and human approval before repository changes.
+Internal backlogs that need evidence-weighted prioritisation, bounded automation, reproducible failure triage, and a person signing off before anything touches a repository.

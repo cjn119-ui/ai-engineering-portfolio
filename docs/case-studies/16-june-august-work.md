@@ -1,14 +1,18 @@
-# June–August 2026: Reality Offset and creator tooling
+# June–August 2026: Reality Offset
 
-## Problem addressed
+Earlier work, before the AI agent systems. Software for a product business called Reality Offset: tools for making products, learning about its audience, tracking what sold, and publishing content. I later split the code into two parts, one for the learning side and one for content.
 
-Reality Offset work combined product production, audience learning, analytics, and publishing workflows. As the tooling expanded, keeping the intelligence and content systems separable became useful for ongoing development.
+This page is built from dated Git history and nothing else. Repository activity proves code was written. It does not prove anything was deployed, published, adopted or sold, and this window has no customer, revenue or audience metric attached to it.
 
-## Design requirements & constraints
+## What the history shows
 
-Describe only work supported by dated repository history. Distinguish implemented and committed components from in-progress migrations and concepts. Repository activity does not prove deployment, publication, customer adoption, or sales.
+Commits on 26 Jul added a recommendation engine based on weight changes, with tracked score history. On 30 Jul, production tooling covering 30 products, white-background processing, an Etsy carousel, and an EPUB workflow for the Field Manual line — 30 is a tooling scope count, not a published catalogue.
 
-## System architecture (Mermaid)
+From 31 Jul the learning engine took shape: schema and migrations, content experiment tracking, audience-language memory, analytics ingestion, derived metrics, weekly reporting, an approval ledger, a watchdog, a heartbeat CLI and OpenClaw wrappers.
+
+On 19 Aug the intelligence and content repositories were split, with Instagram Studio and a script-tracker PWA landing in content tooling. A write-capable YouTube metadata tool was committed on 20 Aug — committed, with no evidence it was ever invoked or used to publish. Pin Studio had an implemented checkpoint and a styling refactor between 26 and 28 Aug, with a later item explicitly marked work in progress.
+
+The KDP opportunity repository has activity on 25 Aug. That establishes repository work; the reviewed evidence does not establish what the features do.
 
 ```mermaid
 flowchart LR
@@ -18,46 +22,31 @@ flowchart LR
   L --> C
 ```
 
-## My engineering contributions
+## Evidence
 
-I shaped product and workflow requirements and directed the split between intelligence and content tooling. The dated Git record shows owner-attributed commits alongside AI co-author metadata in the related repositories; it does not establish unaided line-level implementation.
+| Date | Result | Scope |
+| --- | --- | --- |
+| 26 Jul – 20 Aug 2026 | continuous commit activity across the Reality Offset family | repository history only |
+| 30 Jul 2026 | production tooling describing 30 products in pipeline context | tooling scope count, not a verified catalogue or sales result |
+| 26–28 Aug 2026 | Pin Studio checkpoint and styling refactor | later item explicitly WIP |
 
-## AI-assisted implementation
+## What I did
 
-Repository history records Claude co-authorship on measured feature work. The work should be described as AI-assisted implementation under my product direction and review, not as code authored solely by me.
+I shaped the product and workflow requirements and directed the split between intelligence and content tooling. The Git record shows owner-attributed commits alongside Claude co-author metadata on measured feature work, which is AI-assisted implementation under my direction and review — not code authored solely by me.
 
-## Technologies & methodologies
+## Limits
 
-Python and web tooling across a production/content pipeline, a separate intelligence repository, analytics ingestion, derived metrics, score history, approval records, watchdogs, and creator workflow tools.
+- A historical activity window, not a current health review.
+- Commit records do not prove features stayed active, that YouTube publishing was ever used, that a product was published, or that anyone adopted the tools.
+- Repository split and migration work was partly in progress.
+- Approval and watchdog components evidence implementation, not deployment or continuous operation.
+- August archive and screenshot evidence was not used to support any implementation claim.
+- No new tests were run; no June–August test totals are claimed.
 
-## Significant engineering decisions (incl. rejected approaches)
+## Source
 
-On Jul 26, 2026, commits added a Reality Offset Intelligence Engine recommendation based on weight changes and tracked score history. Jul 30 commits recorded production tooling for 30 products, white-background processing, and an Etsy carousel, plus an EPUB workflow for the Field Manual line. From Jul 31, commits added learning-engine schema and migrations, content experiment tracking, audience-language memory, analytics ingestion and derived metrics, weekly reporting, an approval ledger, watchdog, heartbeat CLI, and OpenClaw wrappers. On Aug 19, the work split intelligence and content repositories; Instagram Studio and a script-tracker PWA appeared in content tooling. A write-capable YouTube metadata tool was committed Aug 20, but invocation or publication is not evidenced. Pin Studio had an implemented checkpoint and styling refactor Aug 26–28; a later item was explicitly WIP. The KDP opportunity repository's Aug 25 activity establishes repository work only; feature scope was not established in the reviewed evidence.
+No public repository links, because the reviewed evidence does not establish that the relevant repositories are public.
 
-## Security & reliability
+## Where else this applies
 
-Approval and watchdog components are evidence of implementation, not proof of deployment or continuous operation. No credentials, personal records, private links, screenshots, or raw conversations are included. 
-
-## Testing methodology
-
-This case is based on dated Git history; no new test run is included. No June–August test totals or operational checks are claimed. In-progress migration and analytics work is not described as fully accepted.
-
-## Measurable outcomes (dated)
-
-The Jul 30, 2026 production-tooling commit described 30 products in its pipeline context; this is a tooling scope count, not a verified published catalog or sales result. Repository history shows activity in the Reality Offset family from Jul 26 through Aug 20, with Pin Studio work Aug 26–28. No customer, revenue, or audience-growth metric was established for Jun–Aug 2026.
-
-## Current implementation status
-
-The recommendation/score-history engine, production and EPUB tooling, learning-engine components, YouTube metadata tool, and Pin Studio checkpoint are **implemented** and **committed** in dated history. Repository split and migration work was partly in progress. Instagram Studio and script-tracker PWA code were added; deployment and user operation are not verified. The Aug 25, 2026 KDP opportunity repository activity is recorded, but feature implementation status is not established by the reviewed evidence.
-
-## Limitations
-
-This is a historical activity window, not a current health review. Commit records do not prove every feature remained active, that YouTube publishing was used, that a product was published, or that a customer adopted the tools. August archive and screenshot evidence was not used to make implementation claims.
-
-## Supporting public evidence
-
-- No public repository links are included because the reviewed evidence does not establish that the relevant Reality Offset repositories are public.
-
-## Potential practical applications
-
-The separation of audience learning, product decisions, and content production can support small creator operations that want to record experiments and recommendations alongside their publishing workflow.
+Small creator operations that want their experiments and recommendations recorded alongside the publishing workflow, rather than remembered.

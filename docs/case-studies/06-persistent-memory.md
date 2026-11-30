@@ -1,18 +1,14 @@
-# Persistent memory with correction-aware lexical retrieval
+# A project memory that shows where every fact came from
 
-## Problem addressed
+A saved note is only useful if you can tell whether it still holds, or has since been corrected, withdrawn, or was only ever a suggestion. The reviewed notes are the official record here. Everything else, including the search index, is a copy that points back to them.
 
-Agent workflows need durable project knowledge with provenance while distinguishing current records from corrections, withdrawals, proposals, and historical material that may be stale.
+## How retrieval stays honest
 
-## Design requirements & constraints
+Search runs over a SQLite FTS5 index built from an approved snapshot. Every hit carries a citation back to the canonical record, and the hit is meant to be checked against that record rather than quoted on its own. Retrieval is bounded and read-only, and it fails closed rather than inventing a citation it cannot support.
 
-- Keep reviewed Markdown as the canonical source and indexes as derived views.
-- Return citations to source records and respect supersession and withdrawal.
-- Stage proposals separately; require owner review before promoting durable decisions or preferences.
-- Keep retrieval bounded and read-only, and fail closed instead of inventing citations.
-- Synchronize derived search data across devices without treating it as authoritative.
+Corrections and withdrawals affect what comes back. A proposal does not become durable memory by default — staged proposals stay private until I review and promote them, and sensitive preferences, policy, permissions and deployment decisions stay owner-gated.
 
-## System architecture (Mermaid)
+To be explicit about what this is not: FTS5 is lexical search. There is no embedding or vector retrieval here, and none is claimed.
 
 ```mermaid
 flowchart TD
@@ -28,55 +24,53 @@ flowchart TD
 
 Illustrative data flow; it does not show a live system trace.
 
-## My engineering contributions
+## Dreaming and promotion
 
-I set the canonical-source, privacy, and review boundaries; supplied direction and review; and retained authority over admission of durable decisions and sensitive memory. The project records attribute search, transport, validation, and test implementation to AI-agent work.
+OpenClaw's memory core runs light, REM and deep Dreaming stages alongside the Markdown vault. New capture stays a pending proposal until review and promotion gates check provenance and scope; corrections and withdrawals are kept as history rather than erased. Verified lessons are held apart from model-suggested candidates and need mechanically checkable evidence to cross over. Provisional technical admissions carry provenance and review or expiry dates.
 
-## AI-assisted implementation
+A bounded synthetic holdout recorded 9/9 exact answers with gated lessons, against 0/9 with no experience and 0/9 with misleading experience. Fully specified problems scored 9/9 in every arm, which is the control that stops the first number meaning more than it should. This is a constrained transfer result, not evidence of sustained production benefit.
 
-AI-assisted implementation: agents built and documented indexing, retrieval, transport, and validation components under owner direction. Agent-generated proposals remain separate from owner-reviewed canonical records.
+The latest recorded Dreaming Promotion job was skipped on 29 Nov 2026, so I am not claiming current scheduled operation.
 
-## Technologies & methodologies
+## Specification
 
-Markdown; Git; SQLite FTS5; source hashes and line citations; bounded CLI/MCP search; privacy screening; cross-device synchronization; validation and retrieval checks.
+| Parameter | Value |
+| --- | --- |
+| Canonical source | reviewed Markdown in Git |
+| Index | SQLite FTS5, derived, non-authoritative |
+| Retrieval | bounded, read-only, citation-backed, fails closed |
+| Supersession | corrections and withdrawals affect retrieval |
+| Proposals | staged privately; owner review before promotion |
+| Interfaces | bounded CLI and MCP search and passage operations |
+| Not implemented | embedding or vector retrieval |
 
-## Dreaming and verified-knowledge promotion
+## Evidence
 
-OpenClaw’s existing memory-core runs light, REM, and deep Dreaming stages alongside the canonical Markdown memory vault. New capture remains a pending proposal until review and promotion gates check provenance and scope; corrections and withdrawals are retained as history. Verified lessons are separated from model-suggested candidates and require mechanically checkable evidence. Sensitive preferences, policy, permissions, and deployment decisions remain owner-gated; provisional technical admissions carry provenance and review/expiry dates. Dreaming and promotion have implementation, test, and historical scheduled-run evidence. The latest recorded Dreaming Promotion job was skipped on Nov 29, 2026, so current scheduled operation is not claimed. A bounded synthetic holdout recorded 9/9 exact answers with gated lessons versus 0/9 without experience and 0/9 with misleading experience; fully specified problems scored 9/9 in all arms. This is a constrained transfer result, not evidence of sustained production benefit.
+| Date | Result | Scope |
+| --- | --- | --- |
+| 27 Nov 2026 | four targeted checks passing on the recall integration | dated scoped check, not current availability |
+| 22 Nov 2026 | successful owner retrieval and synchronisation flow with source citation | historical production lifecycle record |
+| — | synthetic holdout: 9/9 with gated lessons, 0/9 without, 0/9 with misleading experience | bounded; fully specified problems scored 9/9 in all arms |
 
-## Significant engineering decisions
+## What I did
 
-- Canonical Markdown remains the source of truth; SQLite FTS5 is a derived lexical index.
-- Search hits include source citations and must be checked against the canonical record.
-- Corrections and withdrawals affect retrieval; proposals do not become durable memory by default.
-- FTS5 is not embedding or vector search. No vector retrieval implementation is evidenced.
-- Dreaming complements the canonical reviewed Markdown vault; it does not make every candidate verified or owner-approved.
+I set the canonical-source, privacy and review boundaries, and I kept authority over what gets admitted as a durable decision or sensitive memory. Deciding that an index is never authoritative — that a hit is a pointer, not an answer — is the constraint everything else hangs off.
 
-## Security & reliability
+Agents built and documented the indexing, retrieval, transport and validation components under my direction. Agent-generated proposals stay separate from owner-reviewed canonical records.
 
-The documented flow stages proposals privately, validates them, and keeps owner review for durable decisions and preferences. MCP integrations expose bounded search/passage operations; access is read-only and privacy-scoped. Historical sync and health records do not establish current device availability or freshness. Dreaming’s latest recorded promotion job was skipped; sustained current operation is not verified.
+## Limits
 
-## Testing methodology
+- FTS5 is lexical and will miss semantically related wording.
+- Hits require source verification; they are not quotable on their own.
+- Historical chat retrieval is separately screened and never bulk-promoted into canonical memory.
+- Export coverage uses differing denominators that are not reconciled.
+- Current sync freshness, remote availability, archive freshness and scheduled Dreaming are unverified.
+- A later restricted-worker test attempt hit inaccessible host paths; that does not establish a host defect.
 
-Evidence includes validation/index tests, bounded retrieval checks, and dated synchronization and retrieval records. A later restricted-worker test attempt encountered inaccessible host paths; that does not establish a host application defect. Tests and live services were not re-run for this portfolio revision.
+## Source
 
-## Measurable outcomes (dated)
+Implementation and operational records are in private repositories; there is no public link.
 
-- A Nov 27, 2026 history-recall health record reports four targeted checks passing on the recall integration. This is a dated scoped check, not a current availability check.
-- A Nov 22, 2026 production lifecycle record documents a successful owner retrieval and synchronization flow with source citation. It is historical evidence, not a Nov 30 live check.
+## Where else this applies
 
-## Current implementation status
-
-SQLite FTS5 retrieval, correction-aware filtering, proposal review, MCP integration, and Dreaming/promotion mechanisms are **implemented** and **tested** in the documented system. Selected sync, retrieval, and scheduled Dreaming flows have historical operational evidence. The latest recorded Dreaming Promotion job was skipped on Nov 29, 2026. Current sync freshness, remote availability, archive freshness, and scheduled Dreaming are not **operationally verified**.
-
-## Limitations
-
-FTS5 is lexical and can miss semantically related language. Search hits require source verification. Historical chat retrieval is separately screened and is not bulk-promoted into canonical memory. Export coverage uses differing denominators that are not reconciled. No embedding or vector search is evidenced.
-
-## Supporting public evidence
-
-The implementation and operational records are in private repositories; no public memory implementation link is available.
-
-## Potential practical applications
-
-This design can support engineering teams that need citation-backed project recall, correction handling, private proposal review, and synchronized lexical search across authorized devices.
+Teams that need citation-backed project recall, correction handling, private proposal review, and lexical search synchronised across authorised devices.

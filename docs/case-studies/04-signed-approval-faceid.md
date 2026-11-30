@@ -1,18 +1,14 @@
-# Risk-tiered approvals and scheduler authorization
+# Making AI ask permission
 
-## Problem addressed
+If software can approve its own risky actions, then nobody has really approved them. So approval here takes two separate keys. The first is a passkey, the face or fingerprint unlock on my phone, and it proves I personally said yes. The second is an SSH key, a secret file held off the automation host where no agent can reach it, and it signs the exact command I agreed to. If either one is missing or does not match, nothing runs.
 
-Agent and scheduler workflows need approval controls proportional to the action’s authority. A biometric prompt, a WebAuthn assertion, and a cryptographic command authorization are distinct steps with different trust roles.
+## How the two factors differ
 
-## Design requirements & constraints
+The passkey answers "did a person authorise this?" The signature answers "authorise *what*, exactly?" Keeping them apart matters, because a session that proves someone was present proves nothing about scope. The SSH signature covers the specific action and its evidence hash, is single-use, and expires. Stored decisions get re-verified every time they are read, not trusted because they were valid once.
 
-- Use risk-tiered approval: authority-granting actions require passkey verification; deny/reject actions may be unsigned.
-- Bind WebAuthn verification to its challenge, origin, relying-party ID, user-presence/user-verification flags, and public-key signature.
-- Require an off-host owner SSH signature over the exact action and evidence hash; agents cannot approve their own work. Stored decisions are re-verified on every read and are single-use for the bound action.
-- Keep biometric processing on the device; do not claim the server identifies a face or the biometric modality.
-- Keep the public standalone package distinct from the deployed scheduler workflow.
+Approval is also tiered by risk. Granting authority needs the passkey; declining something does not — a rejection that is hard to give is a rejection that gets skipped.
 
-## System architecture (Mermaid)
+One thing worth stating plainly, because the phrase "Face ID" invites the wrong reading: the server never sees a face. Face ID is one way the local authenticator may unlock the key. What reaches the server is a WebAuthn assertion, checked against its challenge, origin, relying-party ID, and user-presence and user-verification flags.
 
 ```mermaid
 sequenceDiagram
@@ -33,50 +29,45 @@ sequenceDiagram
 
 Illustrative authorization sequence; not a live trace.
 
-## My engineering contributions
+## Specification
 
-I specified risk tiers, approval boundaries, and the distinction between device user verification and scheduler authority; directed and reviewed the implementation; and retained owner control over authorization. The project provenance record describes requirements, architecture, and test direction; it does not establish line-by-line authorship.
+| Parameter | Value |
+| --- | --- |
+| Decision factor | WebAuthn passkey assertion |
+| Authorisation factor | SSH signature from an off-host key |
+| Signature binds | exact action, evidence hash, single use, expiry |
+| Assertion checked against | challenge, origin, relying-party ID, UP and UV flags |
+| Stored decisions | re-verified on every read |
+| Low-risk path | deny and reject actions may be unsigned |
+| Failure mode | fail closed |
+| Biometric processing | stays on device; server verifies WebAuthn, not a face |
+| Implementation | Python, SQLite ledger in the standalone package, pytest |
 
-## AI-assisted implementation
+## Evidence
 
-AI-assisted implementation: Claude Code and Codex contributed implementation and tests under owner direction. Available records do not establish a reliable line-by-line split.
+| Date | Result | Scope |
+| --- | --- | --- |
+| 30 Nov 2026 | 42 PWA, WebAuthn and scheduler-adapter tests passed in 13.03s | synthetic credentials and fakes |
+| 30 Nov 2026 | 28 scheduler-guard tests passed | separate suite |
 
-## Technologies & methodologies
+The two suites are separate and are deliberately not added into one headline number.
 
-WebAuthn passkeys; public-key assertions; SSH signatures; canonical challenges; single-use authorization and expiry checks; Python; SQLite ledger in the standalone package; pytest.
+## What I did
 
-## Significant engineering decisions
+I set the risk tiers and the approval boundaries, and I drew the line between device user verification and scheduler authority — which is the decision the whole design rests on. I directed and reviewed the implementation and kept authorisation in my own hands. Claude Code and Codex wrote implementation and tests under that direction; the records do not support a line-by-line split, so I am not claiming one.
 
-- Face ID is a possible local authenticator user-verification method; the server verifies WebAuthn, not a face or a specific biometric modality.
-- WebAuthn user verification gates the PWA action; a separate SSH signature authorizes the exact scheduler action.
-- The run-now guard checks the signed job request and runtime conditions, then consumes one-time authorization before invocation.
-- A public standalone extraction was kept distinct from the private deployed workflow.
+## Limits
 
-## Security & reliability
+- No physical-device Face ID acceptance has been performed.
+- No completed owner-approved production run; the live request was still waiting on owner action in the dated deployment record.
+- No independent security audit.
+- Remaining risks are tracked privately and accepted by me; details withheld.
+- The public package is a standalone extraction, not the running guard.
 
-The documented flow checks challenge binding, relying-party/origin values, signatures, expiry, and one-time use, and fails closed on invalid authorization. Approval counts only when a key held off the automation host signs the exact action and evidence hash; stored decisions are re-verified on every read. Residual risks are tracked privately; no independent security audit is claimed. End-to-end owner acceptance remained pending in the dated deployment record.
+## Source
 
-## Testing methodology
+- [Signed Approval Gate](https://github.com/cjn119-ui/signed-approval-gate) — public extraction; its README states it is not the running production code.
 
-On Nov 30, 2026, a local suite using synthetic credentials and fakes recorded 42 passing PWA/WebAuthn/scheduler-adapter tests. A separate scheduler-guard suite recorded 28 tests completed successfully the same date. No physical-device Face ID interaction or full owner-approved production run was performed.
+## Where else this applies
 
-## Measurable outcomes (dated)
-
-- On Nov 30, 2026, the PWA/WebAuthn/scheduler-adapter suite recorded 42 passed in 13.03 seconds using synthetic credentials and fakes.
-- On Nov 30, 2026, the separate scheduler-guard suite recorded 28 tests completed successfully. These are separate suites and are not combined into a single total.
-
-## Current implementation status
-
-The private PWA and scheduler guard are **implemented**, **committed**, and **tested**; dated records say they were **deployed**. The live request awaited owner action, so end-to-end owner acceptance is not **operationally verified**. The public standalone package is **committed** and is not the deployed guard.
-
-## Limitations
-
-Known limits are documented and accepted by the owner; details are withheld. No independent audit, physical-device acceptance, or completed owner-approved production run is evidenced.
-
-## Supporting public evidence
-
-- [Signed Approval Gate](https://github.com/cjn119-ui/signed-approval-gate) — standalone public extraction; its README states it is not the running production code.
-
-## Potential practical applications
-
-The pattern can protect internal administrative actions and scheduler run-now controls by separating user verification, application assertion checks, and cryptographic authorization of the exact operation.
+The same split works for any internal action where "someone approved it" is too weak a claim: admin operations, scheduler run-now controls, anything where the question is not whether a human was present but which exact operation they agreed to.

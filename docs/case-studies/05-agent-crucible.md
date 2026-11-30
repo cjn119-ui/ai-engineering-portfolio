@@ -1,18 +1,16 @@
-# Agent Crucible: bounded adversarial evaluation
+# Testing whether AI fixes actually work
 
-## Problem addressed
+An AI wrote a fix. It passed every test I had. Then I checked it against a known-good version the AI had never seen, across 4,000 generated cases, and 374 came back wrong. The tests I could see had been green the entire time.
 
-Model-generated fixes can pass ordinary examples while missing behavioral mismatches. Model-written tests can also be invalid or tailored to a candidate. Crucible tested a bounded builder/challenger method against held-out reference behavior.
+That gap is the reason this harness exists. A fix that passes the tests in front of it has demonstrated that it passes the tests in front of it, and a model asked to write its own tests will happily write ones its candidate already satisfies.
 
-## Design requirements & constraints
+## How it works
 
-- Use isolated fixtures and a held-out reference implementation.
-- Have one agent propose a change and another generate adversarial tests.
-- Validate generated tests against the reference oracle.
-- Run deterministic differential fuzzing over bounded seeded inputs.
-- Separate candidate lessons from mechanically verified lessons; keep the pilot unscheduled and away from live systems.
+One agent proposes a change. A second writes adversarial tests against it. Before any of those tests count, they are checked against a held-out reference the builder never sees — because a test that is simply wrong is worse than no test, and models produce those. Three of the generated tests in the pilot were invalid and were recorded as such.
 
-## System architecture (Mermaid)
+On top of that, deterministic differential fuzzing runs candidate and reference over bounded seeded inputs. Fixed seeds, stated sample sizes; I would rather report a boundary than imply exhaustive search.
+
+Lessons only get promoted when an oracle-validated test or a deterministic measurement supports them. Everything else stays a candidate.
 
 ```mermaid
 flowchart TD
@@ -31,52 +29,48 @@ flowchart TD
 
 Illustrative evaluation flow, not a captured run trace.
 
-## My engineering contributions
+## Specification
 
-I directed the experiment, reviewed what the evidence could support, and maintained the distinction between test-strength scores and claims about real defects. Commit metadata identifies my account as author with Claude Sonnet co-author metadata; it does not establish who typed individual lines.
+| Parameter | Value |
+| --- | --- |
+| Method | builder proposes, challenger attacks, hidden reference arbitrates |
+| Fuzzing | deterministic differential, bounded seeded inputs |
+| Test validation | challenger tests checked against the oracle before scoring |
+| Invalid tests | recorded explicitly, not silently dropped |
+| Run records | append-only JSONL, derived Markdown scoreboard |
+| Isolation | fixture copies only; no live systems; scheduling off |
+| Implementation | Python, pytest, held-out reference functions, mutation variants |
 
-## AI-assisted implementation
+## Evidence
 
-AI-assisted implementation: Claude Sonnet proposed candidate fixes and Codex generated adversarial tests. The pilot report does not show that Codex added value beyond fuzzing: it caught zero oracle-confirmed defects in the scored summary.
+| Date | Result | Scope |
+| --- | --- | --- |
+| — | fix passed visible tests; seeded fuzz found 374 mismatches in 4,000 cases | one fixture, bounded sample |
+| — | after revision, 0 mismatches in 4,000 recorded | same fixture and seeds |
+| 16 Nov 2026 | 67 of 71 listed mutants killed, five-run pilot | 3 generated tests invalid |
+| — | one run voided: oracle and specification contradicted each other | ground truth itself was inconsistent |
+| — | Codex caught zero oracle-confirmed defects beyond fuzzing | negative result, retained deliberately |
 
-## Technologies & methodologies
+Mutant kill rate measures how well the tests catch variants I broke on purpose. It is not real-defect recall, and the two should not be confused.
 
-Python; pytest; held-out reference functions; isolated fixture copies; deterministic differential fuzzing; mutation variants; append-only JSONL run records; derived Markdown scoreboard.
+## What I did
 
-## Significant engineering decisions
+I ran the experiment and, more to the point, decided what the evidence could and could not support. The distinction between test-strength scores and claims about real defects is mine to hold, and it would have been easy to report the mutation number alone and let it imply more. Commit metadata lists my account as author with Claude Sonnet co-author metadata, which says nothing about who typed individual lines.
 
-- Keep the reference oracle hidden from the builder and validate challenger tests against it before scoring.
-- Use fixed seeded samples instead of implying exhaustive exploration.
-- Record invalid tests and voided runs explicitly.
-- Promote lessons only when supported by an oracle-validated test or deterministic measurement.
-- Void a run when the oracle and specification conflict; do not force a score from inconsistent ground truth.
+The negative result stayed in the record. Codex generating adversarial tests did not beat plain fuzzing in the scored runs, and that is worth knowing.
 
-## Security & reliability
+## Limits
 
-The pilot used safe fixtures and did not touch live systems. Isolation and oracle checks improve the experiment’s validity but cannot establish that an oracle or specification is complete or unbiased. A voided run demonstrates that ground truth itself can be inconsistent.
+- Five scored runs on small fixtures. This establishes nothing about general model reliability.
+- Mutation counts score deliberately broken variants, not naturally occurring defects.
+- Codex's incremental value over fuzzing was not demonstrated.
+- Oracle checks improve validity but cannot prove an oracle or specification is complete or unbiased — the voided run is the proof of that.
+- Tests were not re-run for this revision.
 
-## Testing methodology
+## Source
 
-The harness compared candidate and reference behavior on visible tests, oracle-validated adversarial tests, seeded fuzz cases, and deliberately broken variants. The scores apply only to the listed fixtures, variants, and seeds. Tests were not re-run for this case study revision.
+Harness and pilot artifacts are in a private repository; there is no public Crucible implementation to link.
 
-## Measurable outcomes (dated)
+## Where else this applies
 
-- A model-proposed fix passed visible tests, but seeded fuzz found 374 mismatches in 4,000 cases; after revision, the recorded sample had 0 mismatches in 4,000. This is fixture-bounded, not exhaustive.
-- One run was voided because the oracle and specification contradicted each other. In scored runs, Codex caught zero oracle-confirmed defects beyond fuzzing; that negative result is retained.
-- In the Nov 16, 2026 five-run pilot, 67 of 71 listed mutants were killed. Three generated tests were invalid; mutant kill rate is not real-defect recall.
-
-## Current implementation status
-
-The harness and fixtures are **implemented**, **committed**, and **tested** as a historical pilot. Scheduling was intentionally off. No active evaluation service or deployment is evidenced.
-
-## Limitations
-
-Five scored runs on small fixtures do not establish general model reliability, real-world defect recall, broad adversarial coverage, or production safety. Mutation counts score deliberately broken variants, not naturally occurring defects. Codex’s incremental value over fuzzing was not demonstrated.
-
-## Supporting public evidence
-
-The harness and pilot artifacts are in a private repository; no public Crucible implementation link is available.
-
-## Potential practical applications
-
-This method can help teams compare candidate changes against a frozen reference on well-scoped pure functions, provided they report invalid cases, oracle limits, and sample boundaries.
+Useful wherever a candidate change can be compared against a frozen reference on well-scoped pure functions — provided invalid cases, oracle limits and sample boundaries are reported rather than rounded away.

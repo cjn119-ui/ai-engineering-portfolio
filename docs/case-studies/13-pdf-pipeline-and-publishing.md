@@ -1,14 +1,8 @@
 # PDF book pipeline
 
-## Problem addressed
+A command-line tool that turns a structured file into the inside pages of a book as a PDF, plus a report on what might be wrong with it. Laying out the pages and checking them are two separate steps, so the result can be inspected rather than taken on trust.
 
-Preparing a book interior as PDF involves layout generation and checks for common text and readability issues. A repeatable local process can make the output easier to inspect.
-
-## Design requirements & constraints
-
-Describe the tool and artifacts without claiming publisher acceptance, production use, or customer outcomes. Generated output is not external validation.
-
-## System architecture (Mermaid)
+The scope stops at a local artifact. No publisher has accepted anything produced by it, and the page does not imply otherwise.
 
 ```mermaid
 flowchart LR
@@ -17,46 +11,40 @@ flowchart LR
   C --> Q[QA report]
 ```
 
-## My engineering contributions
+## Specification
 
-The initial commit is attributed to my GitHub account. The available evidence does not verify who authored individual implementation lines or establish sustained project ownership.
+| Parameter | Value |
+| --- | --- |
+| Input | structured book content, with an example included |
+| Output | interior PDF and a QA report |
+| Checks | text and readability |
+| Packaging | Python package and CLI |
+| Tests | one test module present |
 
-## AI-assisted implementation
+## Evidence
 
-No supported AI contribution attribution was found for this repository, so feature-level AI authorship is not claimed.
+| Result | Scope |
+| --- | --- |
+| public repository initial commit recorded | evidence snapshot |
+| no QA score, publishing metric or customer outcome measured | — |
 
-## Technologies & methodologies
+The test suite was not run in the documented review period.
 
-Python package and CLI, PDF layout, text checks, readability checks, QA report generation, example structured input, and a test module.
+## What I did
 
-## Significant engineering decisions (incl. rejected approaches)
+The initial commit is attributed to my GitHub account. The available evidence does not verify who wrote individual lines or establish sustained ownership, and unlike the other projects here, no supported AI contribution attribution was found for this repository — so I am claiming neither unaided authorship nor AI authorship for it.
 
-Generation and QA are separate repeatable steps. The available scope stops at a local artifact; no KDP-specific or publisher acceptance result is inferred.
+## Limits
 
-## Security & reliability
+- Generated PDF and QA report are output artifacts, nothing more.
+- No full-suite execution, publisher validation, or production use.
+- No security audit or customer-document workflow.
+- Publishing status unverified; no KDP-specific result is inferred.
 
-No security audit, customer-document workflow, or external publisher validation is evidenced.
+## Source
 
-## Testing methodology
+- [PDF Book Pipeline](https://github.com/cjn119-ui/pdf-book-pipeline)
 
-One test module is present. The suite was not run in the documented review period.
+## Where else this applies
 
-## Measurable outcomes (dated)
-
-The public repository's initial commit is recorded in the evidence snapshot. No QA score, publishing metric, or customer outcome was measured for this portfolio.
-
-## Current implementation status
-
-The repository is **implemented** and **committed**. Publishing status is not verified.
-
-## Limitations
-
-The generated PDF and QA report establish output artifacts only. Full-suite execution, representative publisher validation, and production use are not evidenced.
-
-## Supporting public evidence
-
-- [PDF Book Pipeline repository](https://github.com/cjn119-ui/pdf-book-pipeline)
-
-## Potential practical applications
-
-The modular CLI could support repeatable interior generation and preflight checks for independent publishing workflows, subject to publisher-specific review.
+Independent publishing workflows that want repeatable interior generation with a preflight step, subject to whatever the publisher actually checks.

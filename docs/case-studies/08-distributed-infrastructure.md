@@ -1,14 +1,20 @@
-# Distributed agent infrastructure and recovery
+# Backups I tested by actually restoring them
 
-## Problem addressed
+My AI agents, their schedules and their stored memory run across three machines. Linking two machines makes people assume the second takes over if the first fails. It does not here, and I have not built that.
 
-Agent workloads, scheduling, and recovery data spanned a primary host, paired client, and recall node. The design needed clear ownership and recoverability without implying automatic failover.
+## What the restore drill proved, and what it didn't
 
-## Design requirements & constraints
+On 25 Nov 2026 I ran a scratch restore from the offsite snapshot: 8,329 files, 4.7 GB, the global database plus 12 agent database exports. Manifest and hash checks, row counts and SQLite integrity all passed.
 
-Keep hostnames, addresses, paths, and credentials private. Distinguish historical operational checks from present state. Avoid concurrent polling owners and distinguish a scratch restore from full disaster recovery.
+That is a scratch restore, not disaster recovery. Application-level recovery was not exercised, and the drill says nothing about whether every backup tier is currently fresh. A restore that passes integrity checks has proved the bytes survived — not that the system would come back.
 
-## System architecture (Mermaid)
+## Decisions
+
+The topology was simplified in October 2026 around a cloud primary and a paired recovery client, and polling ownership was consolidated to one owner. Two concurrent pollers is a class of bug that is miserable to diagnose and trivial to prevent.
+
+An inefficient watcher with no delivery was replaced by a deterministic one. Readiness alerts fire after three consecutive failures and again on recovery, and they are alert-only — nothing restarts a service on their behalf.
+
+System Gardener's signed run-now guard was deployed on 29 Nov. Its request was still waiting on my tap; end-to-end approval stayed pending.
 
 ```mermaid
 flowchart LR
@@ -20,46 +26,44 @@ flowchart LR
 
 Illustrative system diagram; not a captured production trace.
 
-## My engineering contributions
+## Specification
 
-I directed topology and recovery requirements, operated the infrastructure, coordinated backup verification, and consolidated polling ownership. Records do not assign every implementation change to one author.
+| Parameter | Value |
+| --- | --- |
+| Topology | cloud primary, paired recovery client, recall node |
+| Polling ownership | consolidated to one owner |
+| Failover | none; pairing does not imply automatic failover |
+| Snapshots | encrypted, offsite |
+| Restore checks | manifest and hash, row counts, SQLite integrity |
+| Alerting | after three consecutive failures and on recovery; alert-only, no restart |
 
-## AI-assisted implementation
+Hostnames, addresses, paths, credentials, vendor and alert-channel details are deliberately omitted.
 
-Infrastructure changes and investigations were substantially AI-assisted with Claude Code and Codex under my direction. I reviewed operational evidence and made the recovery and rollback decisions; no unaided coding claim is made.
+## Evidence
 
-## Technologies & methodologies
+| Date | Result | Scope |
+| --- | --- | --- |
+| 25 Nov 2026 | scratch restore: 8,329 files (4.7 GB), global plus 12 agent database exports; manifest/hash, row-count and integrity checks passed | that drill only; no application-level recovery |
+| 29 Nov 2026 | System Gardener signed run-now guard deployed | request still awaiting owner tap |
 
-Multi-host agent operations, encrypted snapshots, and manifest/hash plus database-integrity checks. Messaging integrations supported scoped alerting.
+## What I did
 
-## Significant engineering decisions (incl. rejected approaches)
+I set the topology and recovery requirements, operated the infrastructure, coordinated the backup verification and consolidated polling ownership. The recovery and rollback decisions were mine.
 
-The topology was simplified in October 2026 around a cloud primary and a paired recovery client. Polling ownership was consolidated; the public account omits vendor, device, and alert-channel details. System Gardener's signed run-now guard was deployed Nov 29, but its request still awaited owner tap; end-to-end approval remained pending. Readiness alerts were documented as firing after three consecutive failures and on recovery, with alert-only behavior and no restart. An inefficient watcher without delivery was replaced by a deterministic watcher.
+Infrastructure changes and investigations were substantially AI-assisted with Claude Code and Codex under my direction. The records do not assign every change to one author, and I make no unaided coding claim.
 
-## Security & reliability
+## Limits
 
-The topology is generalized to omit operational identifiers. No automatic gateway failover is evidenced. Redundancy work was partially complete in the dated record. Alerting and signed authorization do not prove recovery actions ran successfully.
+- The drill does not establish that every backup tier is current or recoverable.
+- No automatic failover, no complete recovery rehearsal, no 30 Nov runtime check.
+- Recall redundancy was partially implemented; refresh and weekly verification were not completed in the evidence.
+- Current topology and backup freshness are unverified.
+- Alerting and signed authorisation do not prove a recovery action ran successfully.
 
-## Testing methodology
+## Source
 
-On Nov 25, 2026, a scratch restore checked the offsite snapshot manifest and hashes, row counts for the global database and 12 agent database exports, and SQLite integrity. The check did not include full application-level recovery. No live infrastructure, scheduler, alert delivery, or current backup check was performed alongside this dated restore record.
+No public repository or sanitised restore artifact.
 
-## Measurable outcomes (dated)
+## Where else this applies
 
-The Nov 25 scratch restore covered 8,329 files (4.7 GB) and the global plus 12 agent database exports. Manifest/hash, row-count, and SQLite integrity checks passed in that drill only.
-
-## Current implementation status
-
-Topology and restore are **historically operational** based on dated records. The scratch restore was **tested**. Recall redundancy was partially implemented; refresh and weekly verification were not completed in the evidence. Current topology and backup freshness are unverified.
-
-## Limitations
-
-The drill does not establish that every backup tier is current or recoverable. Application-level recovery was not fully exercised. No automatic failover, complete recovery rehearsal, or Nov 30 runtime check is evidenced.
-
-## Supporting public evidence
-
-- No public repository or sanitized restore artifact is included here.
-
-## Potential practical applications
-
-The role separation, single-owner polling, and manifest-backed scratch restore pattern can help small distributed agent systems plan recovery without overstating high availability.
+Small distributed agent systems that need honest recovery planning: role separation, one polling owner, and a manifest-backed restore drill — without overstating it as high availability.
