@@ -45,6 +45,8 @@ The public engine suite recorded 65 passing tests in 2.71 seconds in the histori
 
 ## Measurable outcomes (dated)
 
+One historical evaluation narrowed roughly 17,000 postings to roughly 5,200 and then 59 surfaced for review; no accuracy or time-saved claim.
+
 The historical private baseline recorded 82 verified sources and 22 not found among 104 configured candidate boards, 634–700 open postings kept, 21 actions, 386 seconds, zero tokens, and about 660 GET requests in one run. The 104 entries are configuration candidates, not verified sources. An Oct 26, 2026 partial report listed four postings without refreshing discovery.
 
 ## Current implementation status

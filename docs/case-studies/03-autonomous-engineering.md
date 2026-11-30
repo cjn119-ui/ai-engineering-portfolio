@@ -27,13 +27,29 @@ flowchart TD
 
 Illustrative lifecycle based on documented repair components.
 
+## Lifecycle at a glance
+
+Illustrative sequence; it summarizes a controlled repair workflow, not an autonomous production remediation claim.
+
+```mermaid
+flowchart LR
+    Detect[Detect] --> Classify[Classify]
+    Classify --> Evidence[Gather evidence]
+    Evidence --> Goal[Scoped repair goal]
+    Goal --> Delegate[Delegate]
+    Delegate --> Review[Independent review]
+    Review --> Tests[Run tests]
+    Tests --> Verify[Verify candidate]
+    Verify --> Resume[Resume workflow]
+```
+
 ## My engineering contributions
 
 I set the repair lifecycle, risk boundaries, opt-in rules, and authorization requirements; directed and reviewed implementation; and retained control over candidate acceptance. I reviewed failure classification and application evidence rather than treating generated patches as self-validating.
 
 ## AI-assisted implementation
 
-AI-assisted implementation: Claude Code and Codex contributed code, tests, and review. Repair agents work on bounded tasks in candidate copies. The documented delivery model assigns Codex as the first choice for small initial repairs and Claude Code for larger or later attempts. Task continuity depends on recorded failure identity, candidate state, and handoff evidence; available records do not establish native Codex child-execution runtime behavior as a verified feature.
+Christian Nuñez designed and directed the lifecycle, specified constraints, reviewed test evidence, and verified outcomes from controlled repair exercises. Test runs were largely agent/CI-executed. Claude Code and Codex wrote substantial portions of the code and contributed tests and review. Repair agents work on bounded tasks in candidate copies. Task continuity depends on recorded failure identity, candidate state, and handoff evidence; the isolated native Codex child runs documented in the OpenClaw case do not establish general delivery guarantees.
 
 ## Technologies & methodologies
 

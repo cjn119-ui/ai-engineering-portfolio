@@ -1,43 +1,47 @@
-# Christian Nunez
+# Christian Nuñez
 
-I bring an analytics background to AI engineering: define measurable objectives, trace the evidence, and check whether automation behaves as intended. My work spans agent systems, evaluation, reliability, retrieval, and data products.
+**AI systems engineer · intelligent automation · applied analytics**
 
-## Selected work
+I build AI systems you can verify. I turn ambiguous goals into bounded workflows, make agent work safe to approve and straightforward to check, evaluate AI outputs against evidence, and turn messy public data into useful products. My work combines an established applied-analytics background with hands-on systems design, integration, AI-assisted implementation, testing and operational review.
 
-- **Multi-agent orchestration:** I set the operating model, delegation boundaries, evidence requirements, and approval controls for custom workflows built around OpenClaw, an open-source AI-agent gateway. Fork implementation is private; upstream work is reported separately.
-- **Goal Director and repair controls:** objective tracking, deterministic checks, bounded candidate repair, and owner approval.
-- **Agent Crucible:** a historical, bounded builder/challenger pilot with held-out references and deterministic fuzzing.
-- **Persistent memory:** cited SQLite/FTS5 retrieval, correction-aware records, and review-gated capture.
-- **Flagler Fishing Report:** deployed public data product; 47 PRs merged (#2–26, #28–42, #45–51; Oct 4–Nov 26, 2026), with nested leave-one-year-out evaluation and weak species skill reported transparently.
+## Flagship work
 
-## Dated results
+- **Passkey-gated Approvals PWA (Face ID on supported devices) and signed authorization** — WebAuthn-gated owner action followed by a distinct SSH-signed, scoped, single-use and expiring scheduler authorization. Risk checks and replay protections are covered by targeted local tests. Physical-device acceptance is pending. [Case study](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/04-signed-approval-faceid/)
+- **Autonomous engineering and controlled repair** — an evidence-led cycle from failure detection and classification through scoped repair, delegation, independent review, testing and verification. Controlled repairs demonstrated; not unattended production remediation. [Case study](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/03-autonomous-engineering/)
+- **Agent Crucible** — bounded evaluation using hidden references, deliberate mutations and deterministic fuzz to challenge proposed fixes. [Case study](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/05-agent-crucible/)
+- **Multi-agent orchestration and persistent memory** — coordinated specialist work with a documented isolated Codex child-result run, plus cited retrieval and review-gated memory. [Architecture](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/01-openclaw-architecture/) · [Memory](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/06-persistent-memory/)
 
-- Seeded fuzz found 374/4,000 mismatches in a model-proposed fix that passed visible tests, then 0/4,000 after revision; one run was voided for conflicting oracle/specification, and Codex caught no defect beyond fuzzing. **Scope: Agent Crucible pilot, Nov 16, 2026.**
-- A reboot trace showed the 120-second startup budget ending about 8 seconds before readiness; the PR author raised it to 300 seconds citing the trace, and the fix shipped in 2026.10.1. **Scope: one reboot on another contributor’s build.**
-- Approval requires an off-host SSH signature over the exact action and evidence hash; stored decisions are re-verified on every read. **Scope: public signed-approval-gate reference implementation.**
-- On Nov 30, five latest Pages runs succeeded; the live feed timestamp was 06:03Z. This snapshot does not establish ongoing freshness. **Scope: Flagler Pages/feed snapshot.**
+## Selected results
+
+- **67 of 71 deliberate mutants killed** in a five-run Agent Crucible fixture pilot (Nov 16, 2026). This measures fixture test strength, not real-defect recall. [Evaluation](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/05-agent-crucible/)
+- **One isolated live run showed a Codex child complete and a resumed parent retrieve its result.** This does not establish exactly-once delivery. [Orchestration](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/01-openclaw-architecture/)
+- **42 PWA/WebAuthn/adapter tests and 28 scheduler-guard tests passed as separate suites** on Nov 30, 2026, using synthetic credentials and fakes. [Approval controls](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/04-signed-approval-faceid/)
+- **One historical evaluation narrowed roughly 17,000 postings to roughly 5,200 and then 59 surfaced for review; no accuracy or time-saved claim.** [Career Intelligence](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/10-career-intelligence/)
+- Correcting old Type-A-only catch to personal Type A/B1/B2 changed historical ocean estimates from .1303 to 585/931 = .6284 and inland estimates from .1149 to 770/1,742 = .4420. These are historical dataset estimates, not forecasts. [Flagler Fishing](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/11-flagler-fishing/)
 
 ## Public projects
 
-- [job-scoring-engine](https://github.com/cjn119-ui/job-scoring-engine)
-- [flagler-fishing-report](https://github.com/cjn119-ui/flagler-fishing-report)
-- [signed-approval-gate](https://github.com/cjn119-ui/signed-approval-gate)
-- [pdf-book-pipeline](https://github.com/cjn119-ui/pdf-book-pipeline)
-- [ai-engineering-portfolio](https://github.com/cjn119-ui/ai-engineering-portfolio)
+- [Flagler Fishing Report](https://cjn119-ui.github.io/flagler-fishing-report/) · [analysis](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/11-flagler-fishing/)
+- [Job Scoring Engine](https://github.com/cjn119-ui/job-scoring-engine)
+- [Signed Approval Gate](https://github.com/cjn119-ui/signed-approval-gate) — a public standalone extraction, not the running scheduler guard.
+- [AI Engineering Portfolio](https://cjn119-ui.github.io/ai-engineering-portfolio/) · [all project deep dives](https://cjn119-ui.github.io/ai-engineering-portfolio/docs/project-index/)
 
-## Skills
+## Skills and technologies
 
-- **Analytics:** nested leave-one-year-out evaluation, source quality, statistical calibration, deterministic scoring, evidence reporting.
-- **AI systems:** agent orchestration, goal tracking, model evaluation, retrieval, MCP integrations, bounded automation.
-- **Reliability & security:** test methodology, adversarial fixtures, CI, approval controls, incident analysis, operational review.
-- **Product delivery:** Python and JavaScript workflows, PWAs, document pipelines, data products.
+- **AI systems:** agent orchestration, model routing, context management, tool and API integration, persistent memory
+- **Safety and verification:** approval design, WebAuthn, SSH signatures, deterministic checks, adversarial testing, fuzzing, incident analysis
+- **Analytics and data products:** applied analytics, SQL, Python, Excel, ETL, public-data evaluation, decision support
+- **Workflow engineering:** bounded automation, reporting pipelines, document extraction, GitHub workflows, human review loops
 
-The case studies describe the contribution class and evidence for each area.
+See the [skills matrix](https://cjn119-ui.github.io/ai-engineering-portfolio/docs/skills-matrix/) for evidence and experience classifications.
 
 ## How I work
 
-I make success observable, keep authority explicit, record uncertainty, and use failed experiments to revise system boundaries. I distinguish implemented code, tests, deployment records, and operational verification.
+I make requirements concrete, choose an implementation path, direct AI coding agents, inspect integrations and keep each result’s status clear. AI-assisted implementation helps me move quickly; generated code still needs review and verification. AI-assisted implementation: I designed, directed and reviewed the systems. Claude Code and Codex wrote substantial portions of the code; test runs were largely agent/CI-executed, and I reviewed key outcomes.
 
-Implementation was substantially AI-assisted with Claude Code and Codex. I set requirements and architecture, directed agents, reviewed changes, and operated selected systems. I do not claim unaided authorship of agent-written code.
+## Connect
 
-[Portfolio site](https://cjn119-ui.github.io/ai-engineering-portfolio/) · [Evidence-backed skills matrix](https://github.com/cjn119-ui/ai-engineering-portfolio/blob/main/docs/skills-matrix.md)
+- [Portfolio](https://cjn119-ui.github.io/ai-engineering-portfolio/)
+- [GitHub](https://github.com/cjn119-ui)
+- [LinkedIn](https://www.linkedin.com/in/cjn119)
+- Email: reveal on the [portfolio contact section](https://cjn119-ui.github.io/ai-engineering-portfolio/#contact)

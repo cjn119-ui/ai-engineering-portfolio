@@ -157,20 +157,18 @@ def validate() -> list[str]:
     site = ROOT / "site" / "index.html"
     if site.exists():
         html = site.read_text(encoding="utf-8")
-        for heading in REQUIRED_FLAGSHIP_HEADINGS:
-            if f">{heading}</h3>" not in html:
-                errors.append(f"site/index.html: missing flagship heading: {heading}")
-        case_links = set(re.findall(r"docs/case-studies/(\d{2}-[^\"?#]+\.md)", html))
+        case_links = set(re.findall(r"case-studies/(\d{2}-[^/\"?#]+)(?:/|\.md)", html))
         case_files = {p.name for p in (ROOT / "docs" / "case-studies").glob("*.md")}
-        missing = sorted(case_links - case_files)
+        case_slugs = {name[:-3] for name in case_files}
+        missing = sorted(case_links - case_slugs)
         if missing:
             errors.append("site/index.html: case-study links reference missing files: " + ", ".join(missing))
-        if len(case_files) != 16:
-            errors.append(f"expected 16 existing case studies, found {len(case_files)}")
-        unlinked = sorted(case_files - case_links)
+        if len(case_files) != 17:
+            errors.append(f"expected 17 existing case studies, found {len(case_files)}")
+        unlinked = sorted(case_slugs - case_links)
         if unlinked:
             errors.append("site/index.html: case studies not linked: " + ", ".join(unlinked))
-        flagship_case = ROOT / "docs" / "case-studies" / "16-june-august-work.md"
+        flagship_case = ROOT / "docs" / "case-studies" / "17-deterministic-workflows-lobster.md"
         if flagship_case.exists():
             case_text = flagship_case.read_text(encoding="utf-8")
             for heading in REQUIRED_FLAGSHIP_HEADINGS:
@@ -185,6 +183,10 @@ def validate() -> list[str]:
 
 
 def check_link(source: Path, target: str, allowed: set[str], errors: list[str]) -> None:
+    if source.is_relative_to(ROOT / "site" / "templates"):
+        return
+    if "{{" in target or "}}" in target:
+        return
     parts = urlsplit(target)
     if parts.scheme in {"http", "https"}:
         if parts.hostname and parts.hostname.lower() in {"github.com", "www.github.com"}:
@@ -197,6 +199,11 @@ def check_link(source: Path, target: str, allowed: set[str], errors: list[str]) 
     if parts.scheme or target.startswith("mailto:"):
         return
     path_text = unquote(parts.path)
+    if path_text.startswith("/ai-engineering-portfolio/"):
+        path_text = path_text.removeprefix("/ai-engineering-portfolio/")
+    elif path_text.startswith("/"):
+        errors.append(f"{source.relative_to(ROOT)}: root-relative link outside site base path: {target}")
+        return
     if not path_text:
         if parts.fragment and source.suffix.lower() == ".html":
             parser = LinkParser()
@@ -204,7 +211,11 @@ def check_link(source: Path, target: str, allowed: set[str], errors: list[str]) 
             if parts.fragment not in parser.anchors:
                 errors.append(f"{source.relative_to(ROOT)}: missing anchor #{parts.fragment}")
         return
-    resolved = (source.parent / path_text).resolve()
+    if path_text.startswith("case-studies/") and path_text.endswith("/"):
+        path_text = "docs/case-studies/" + path_text.removeprefix("case-studies/").removesuffix("/") + ".md"
+    elif path_text.startswith("docs/") and path_text.endswith("/"):
+        path_text = "docs/" + path_text.removeprefix("docs/").removesuffix("/") + ".md"
+    resolved = (ROOT / path_text if target.startswith("/") else source.parent / path_text).resolve()
     try:
         resolved.relative_to(ROOT)
     except ValueError:

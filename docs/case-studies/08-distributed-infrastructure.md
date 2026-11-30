@@ -22,7 +22,7 @@ Illustrative system diagram; not a captured production trace.
 
 ## My engineering contributions
 
-I directed topology and recovery requirements, operated the infrastructure, coordinated backup verification, and made the single-owner polling decision after conflicts and duplicate sends. Records do not assign every implementation change to one author.
+I directed topology and recovery requirements, operated the infrastructure, coordinated backup verification, and consolidated polling ownership. Records do not assign every implementation change to one author.
 
 ## AI-assisted implementation
 
@@ -34,7 +34,7 @@ Multi-host agent operations, encrypted snapshots, and manifest/hash plus databas
 
 ## Significant engineering decisions (incl. rejected approaches)
 
-The Mac gateway role was retired in October 2026; a dated topology record describes Oracle as primary and the Mac as paired recovery/client. Duplicate polling of a shared alert channel caused conflicts and duplicate sends, so concurrent polling was rejected. System Gardener's signed run-now guard was deployed Nov 29, but its request still awaited owner tap; end-to-end approval remained pending. Readiness alerts were documented as firing after three consecutive failures and on recovery, with alert-only behavior and no restart. An inefficient watcher without delivery was replaced by a deterministic watcher.
+The topology was simplified in October 2026 around a cloud primary and a paired recovery client. Polling ownership was consolidated; the public account omits vendor, device, and alert-channel details. System Gardener's signed run-now guard was deployed Nov 29, but its request still awaited owner tap; end-to-end approval remained pending. Readiness alerts were documented as firing after three consecutive failures and on recovery, with alert-only behavior and no restart. An inefficient watcher without delivery was replaced by a deterministic watcher.
 
 ## Security & reliability
 

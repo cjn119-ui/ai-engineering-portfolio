@@ -36,7 +36,7 @@ I specified the operating model, delegation boundaries, owner-control requiremen
 
 ## AI-assisted implementation
 
-AI-assisted implementation: Claude Code and Codex contributed code, investigation, documentation, and delivery under scoped direction. Records do not support line-by-line authorship claims. Codex was assigned bounded child delivery work, but the available project evidence does not establish native Codex child-execution runtime behavior as a verified feature.
+AI-assisted implementation: Christian Nuñez designed and directed the system, specified its boundaries, reviewed test evidence, and verified selected outcomes. Test runs were largely agent/CI-executed. Claude Code and Codex wrote substantial portions of the code and contributed investigation and documentation. Codex child-session behavior is described below with the scope of the observed run; it does not establish a general delivery guarantee.
 
 ## Technologies & methodologies
 
@@ -47,11 +47,15 @@ OpenClaw; chief/specialist delegation; Codex task handoffs; Git; SQLite-backed c
 - Pending child work blocks completion; collect child output before synthesis.
 - Use current-cycle evidence instead of accepting an agent’s completion assertion.
 - Separate workspaces and repository ownership guidance reduce checkout conflicts.
-- A duplicate-polling experiment on two gateways caused conflicts and duplicate activity; the operating model retained a single active gateway instead of assuming automatic failover.
+- The operating model retained a single active polling owner and did not assume automatic failover.
 
 ## Security & reliability
 
-Approval gates retain owner authority. Work fingerprints, leases, repository-state checks, and current-cycle checks address selected stale or duplicate-work risks. These controls do not establish universal conflict freedom or current runtime health.
+Approval gates retain owner authority. Work fingerprints, leases, repository-state checks, and current-cycle checks address selected stale or duplicate-work risks. A fork-local cycle guard keeps work open while children are pending, collects child results on a later cycle, and bounds stale-child abandonment. This does not establish universal conflict freedom or current runtime health.
+
+## Native Codex child-result delivery
+
+The native lifecycle spawns a child session, waits for completion, wakes the parent, and lets the parent retrieve the child thread history. A fork-local scope-exit overlay covers hook relay and completion delivery when the upstream plugin invocation scope closes too early; a separate Chief cycle guard governs pending-child collection and completion. In an isolated live Chief-session run on Nov 16, child hooks succeeded, one completion wake-up was delivered, and the parent resumed. The wake-up carried a continuation event, so the parent needed thread history to obtain the result. A separate Nov 18 isolated run recorded the parent retrieving and returning the child result. These observations verify those runs only: general exactly-once delivery, universal payload delivery, and automatic redelivery of old children are not established.
 
 ## Testing methodology
 
@@ -64,11 +68,11 @@ Evidence consists of fork commits, project records, bounded tests, and dated ope
 
 ## Current implementation status
 
-Fork-local orchestration changes are **committed**; selected changes are **merged** within the fork. Historical checks exist for specific workflows. Current deployment and runtime health are not **operationally verified**.
+Fork-local orchestration changes are **committed**; selected changes are **merged** within the fork. Native child wake/resume and result retrieval were **historically operational** in isolated Nov 16 and 18 runs. Current deployment and runtime health are not **operationally verified**.
 
 ## Limitations
 
-The custom fork is not publicly inspectable. Native Codex child execution and delivery are not independently established by the available evidence. There is no demonstrated automatic gateway failover or full end-to-end multi-device concurrency evaluation.
+The custom fork is not publicly inspectable. The isolated runs do not establish exactly-once semantics, broad workload reliability, or recovery across restart and rotation. There is no demonstrated automatic gateway failover or full end-to-end multi-device concurrency evaluation.
 
 ## Supporting public evidence
 

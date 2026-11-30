@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="icon" type="image/png" sizes="32x32" href="/ai-engineering-portfolio/assets/favicon.png">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:site_name" content="Christian Nuñez · AI Engineering Portfolio">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <link rel="stylesheet" href="/ai-engineering-portfolio/assets/style.css">
+  <link rel="stylesheet" href="/ai-engineering-portfolio/assets/article.css">
+  {{MERMAID_HEAD}}
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="/ai-engineering-portfolio/" aria-label="Christian Nuñez home">CN<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="/ai-engineering-portfolio/#work">Work</a><a href="/ai-engineering-portfolio/docs/project-index/">Project index</a><a href="/ai-engineering-portfolio/docs/skills-matrix/">Skills</a><a href="/ai-engineering-portfolio/#contact">Contact</a></nav>
+  </header>
+  <main class="article-shell" id="article">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/ai-engineering-portfolio/">Home</a><span aria-hidden="true">/</span>{{BREADCRUMB}}</nav>
+    <article class="article-content">
+      <h1>{{HEADING}}</h1>
+      {{CONTENT}}
+      <div class="source-link"><a href="{{SOURCE_URL}}">View source on GitHub ↗</a></div>
+    </article>
+    {{PAGINATION}}
+  </main>
+  <footer><a class="wordmark" href="/ai-engineering-portfolio/">CN<span>.</span></a><span>Christian Nuñez · AI Engineering Portfolio · 2026</span><a href="https://github.com/cjn119-ui/ai-engineering-portfolio">Source ↗</a></footer>
+  {{MERMAID_BODY}}
+</body>
+</html>

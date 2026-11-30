@@ -22,4 +22,7 @@ Dates below are taken from repository/issue/PR/runtime evidence. A dated milesto
 | Nov 26–27 | Intelligence Lab PR #3 merged; career and repository-health changes landed. | CI success reported on a later commit; deployment in PR description is reported, not live-verified here. |
 | Nov 28 | Context-efficiency audit measured repeated tool-output costs and tested an output cap/compaction threshold. | Output cap kept based on dated check; compaction threshold rolled back after thrashing. |
 | Nov 29 | Signed run-now guard deployment recorded with a pending owner action. | Deployed; final end-to-end owner acceptance remained pending. |
+| Nov 29 | Latest recorded Dreaming Promotion job closed as skipped. | Dreaming and promotion have implementation and historical run evidence; current scheduled operation is not claimed. |
+| Nov 16–18 | Isolated native Codex child lifecycle runs recorded completion wake-up and parent resumption; a separate run recorded parent result retrieval. | Scoped historical operational verification; general exactly-once delivery is not established. |
+| Nov 2026 | Lobster workflow and Intelligence Lab components received bounded test and synthetic evidence checks. | Implemented and tested in parts; foundation shadow acceptance remains pending and no production promotion is established. |
 | Nov 30 | Public repositories, PRs, issues, and selected current workflows were checked. | Five recent Flagler Pages runs succeeded; other live infrastructure was not checked. |

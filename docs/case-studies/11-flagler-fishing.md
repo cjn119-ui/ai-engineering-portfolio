@@ -45,6 +45,8 @@ Historical modeling used 2,673 non-proxy NOAA MRIP shore interviews from 2015–
 
 ## Measurable outcomes (dated)
 
+Correcting the catch definition changed historical primary rates from .1303 to 585/931 = .6284 for ocean and from .1149 to 770/1,742 = .4420 inland. The older estimates used Type-A-only catch; the corrected outcome includes personal Type A/B1/B2 catch. These are historical dataset estimates, not forecasts.
+
 In the historical evaluation, `any_fish` had Brier 0.2252, Brier skill 0.0861, AUC 0.6815 (n=2,673; 1,355 positives). `whiting` had Brier 0.1258, skill 0.0562, AUC 0.7175 (n=2,673; 425 positives). A perfect-observation sensitivity hindcast covered 1,095 builds from 2025-10-01 to 2026-09-30: best-anywhere GO was 111/364 (30.5%); two inshore cells were 3/357 (0.8%) and 9/358 (2.5%), below the 3% floor. It is not forecast-accuracy evidence.
 
 ## Current implementation status

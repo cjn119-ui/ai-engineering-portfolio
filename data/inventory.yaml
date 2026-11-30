@@ -26,7 +26,7 @@ accomplishments:
     case_study: docs/case-studies/01-openclaw-architecture.md
     evidence_urls: [https://github.com/openclaw/openclaw/issues/158936, https://github.com/openclaw/openclaw/pull/158954]
     public_disclosure: true
-    skills: [agent orchestration, workflow design, evidence-based completion, operations]
+    skills: [agent orchestration, native child sessions, workflow design, evidence-based completion, operations]
     contribution_classes: [architecture, requirements and direction, AI-assisted implementation, review, operations]
   - id: goal-directed-automation
     title: Goal Director and bounded engineering repair
@@ -140,3 +140,19 @@ accomplishments:
     public_disclosure: true
     skills: [analytics workflows, product tooling, content production, publishing automation]
     contribution_classes: [product direction, analytical design, AI-assisted implementation, review]
+  - id: lobster-deterministic-workflows
+    title: Lobster deterministic workflows and Intelligence Lab
+    status: tested
+    case_study: docs/case-studies/17-deterministic-workflows-lobster.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [workflow orchestration, deterministic evaluation, evidence envelopes, approval checkpoints]
+    contribution_classes: [architecture, requirements and direction, AI-assisted implementation, testing methodology, review]
+  - id: integration-inventory
+    title: Bounded integrations and automation
+    status: implemented
+    case_study: docs/integrations.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [MCP, messaging integrations, workflow adapters, browser automation]
+    contribution_classes: [architecture, requirements and direction, AI-assisted implementation, review]

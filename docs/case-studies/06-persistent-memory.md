@@ -40,17 +40,21 @@ AI-assisted implementation: agents built and documented indexing, retrieval, tra
 
 Markdown; Git; SQLite FTS5; source hashes and line citations; bounded CLI/MCP search; privacy screening; cross-device synchronization; validation and retrieval checks.
 
+## Dreaming and verified-knowledge promotion
+
+OpenClaw’s existing memory-core runs light, REM, and deep Dreaming stages alongside the canonical Markdown memory vault. New capture remains a pending proposal until review and promotion gates check provenance and scope; corrections and withdrawals are retained as history. Verified lessons are separated from model-suggested candidates and require mechanically checkable evidence. Sensitive preferences, policy, permissions, and deployment decisions remain owner-gated; provisional technical admissions carry provenance and review/expiry dates. Dreaming and promotion have implementation, test, and historical scheduled-run evidence. The latest recorded Dreaming Promotion job was skipped on Nov 29, 2026, so current scheduled operation is not claimed. A bounded synthetic holdout recorded 9/9 exact answers with gated lessons versus 0/9 without experience and 0/9 with misleading experience; fully specified problems scored 9/9 in all arms. This is a constrained transfer result, not evidence of sustained production benefit.
+
 ## Significant engineering decisions
 
 - Canonical Markdown remains the source of truth; SQLite FTS5 is a derived lexical index.
 - Search hits include source citations and must be checked against the canonical record.
 - Corrections and withdrawals affect retrieval; proposals do not become durable memory by default.
 - FTS5 is not embedding or vector search. No vector retrieval implementation is evidenced.
-- Existing OpenClaw Dreaming is documented as a neighboring memory system, not replaced or independently verified by this work.
+- Dreaming complements the canonical reviewed Markdown vault; it does not make every candidate verified or owner-approved.
 
 ## Security & reliability
 
-The documented flow stages proposals privately, validates them, and keeps owner review for durable decisions and preferences. MCP integrations expose bounded search/passage operations; access is read-only and privacy-scoped. Historical sync and health records do not establish current device availability or freshness. Dreaming’s behavior and current operation were not inspected.
+The documented flow stages proposals privately, validates them, and keeps owner review for durable decisions and preferences. MCP integrations expose bounded search/passage operations; access is read-only and privacy-scoped. Historical sync and health records do not establish current device availability or freshness. Dreaming’s latest recorded promotion job was skipped; sustained current operation is not verified.
 
 ## Testing methodology
 
@@ -63,7 +67,7 @@ Evidence includes validation/index tests, bounded retrieval checks, and dated sy
 
 ## Current implementation status
 
-SQLite FTS5 retrieval, correction-aware filtering, proposal review, and MCP integration are **implemented**, **committed**, and **tested** in the documented system. Selected sync and retrieval flows were **historically operational**. Current sync freshness, remote availability, archive freshness, and Dreaming status are not **operationally verified**.
+SQLite FTS5 retrieval, correction-aware filtering, proposal review, MCP integration, and Dreaming/promotion mechanisms are **implemented** and **tested** in the documented system. Selected sync, retrieval, and scheduled Dreaming flows have historical operational evidence. The latest recorded Dreaming Promotion job was skipped on Nov 29, 2026. Current sync freshness, remote availability, archive freshness, and scheduled Dreaming are not **operationally verified**.
 
 ## Limitations
 
