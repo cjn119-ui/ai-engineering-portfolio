@@ -1,81 +1,66 @@
 # Model routing and context engineering
 
-## Problem
+## Problem addressed
 
-An agent system spanning several providers and machines needed predictable routing, bounded context use, and cost controls. Model choices and context settings changed over time; snapshots must not be mistaken for today's live configuration.
+An agent system spanning cloud providers and local machines needed bounded context, predictable routing, and evidence-based cost controls. Provider and model settings changed over time, so dated records must not be presented as live configuration.
 
-## Why it mattered
+## Design requirements & constraints
 
-Provider failures, oversized prompts, and repeated tool output affected reliability and cost. Changes needed measurement and rollback criteria.
+Separate configuration snapshots, historical provider trials, and local benchmarks. Do not promote a benchmark to production routing without representative task evidence. Preserve rollback criteria and avoid risky gateway reloads without a measured reason.
 
-## Requirements & constraints
-
-Keep dated configurations distinct; do not promote benchmark results to production claims. Preserve bounded outputs and avoid risky gateway reloads without evidence.
-
-## Architecture
+## System architecture (Mermaid)
 
 ```mermaid
 flowchart LR
-  A[Agent task] --> R[Model router]
-  R --> C[Cloud providers]
-  R --> L[Local model experiments]
-  A --> X[Context and tool-output controls]
+  A[Agent task] --> R[Model routing]
+  R --> C[Cloud provider]
+  R --> L[Ollama local inference trials]
+  A --> X[Context and output controls]
   X --> A
 ```
 
-## Implementation
+Illustrative system diagram; not a captured production trace.
 
-- **Current in dated record (Nov 21; live state not rechecked):** NVIDIA Nemotron configured for default and agent entries; 30 agent-turn jobs were pinned after an inference-account issue. Main/research heartbeat and research tools were verified, while one Chief tool call rendered as plain text. Treat this as the record’s current config, not a Nov 30 live check. [Evidence: dated routing/infrastructure operations records.]
-- **Historical:** Nov 23 cost pass used Luna with DeepSeek v4.1 Flash and Nemotron fallbacks; `openrouter/auto` was removed after billing failover. Gemini decision provider was trialed then removed after 26+24+23 failures versus 10 successes over seven days.
-- **Experimental:** Qwen 3 4B benchmark measured 25 cases, 88.0% accuracy, 92.0% JSON validity, 1.603s average latency, and 23.7 tokens/sec; agent-routing category scored 66.7%. It was not promoted. Qwen 2.5 0.5B observer run produced schema-valid output in 0/3 cases and was not promoted. These are separate benchmark reports.
-- **Context audit:** a chars/4.18 proxy was calibrated against a 30,014-token first request. Disabling Codex-local memories reduced the first request from 29,817 to 23,557 tokens (about 6.3k, 21%); shared recall was unaffected. Chief audit counted 1,407 resent tool outputs (~30.4M tokens, 28% of 110M cumulative input).
-- **Kept optimization:** 4,000-token tool-output cap truncated a 51KB output and next-request growth was 792 tokens.
-- **Rejected/rolled back optimizations:** 110,000-token auto-compaction threshold caused 16 compactions in 10 minutes with ~112k retained context and 1.8M input over 32 requests; it was removed. TokenJuice `tj-run` trial was not recommended because a ~30k fixed prefix erased savings. Trimming Chief's dynamic tool surface was deferred over gateway reload risk. Per-tool compaction and session rotation remained recommendations, not deployed changes.
+## My engineering contributions
 
-## My contributions
+I set routing and cost requirements, directed provider changes, designed evaluation questions, reviewed results, and operated the environment. Records identify owner-requested configuration decisions; they do not establish line-by-line authorship.
 
-The owner designed and specified the system, directed and reviewed changes, and operated the environment. Attribution of individual routing edits is not established line by line.
+## AI-assisted implementation
 
-## AI agent contributions
+Implementation was substantially AI-assisted with Claude Code and Codex. I directed and reviewed changes and performed operational decisions; this is not a claim of unaided coding proficiency.
 
-Implementation was substantially AI-assisted using Claude Code and Codex. Operational records credit agents for investigations and deployment work in some cases, but do not support precise per-change authorship.
+## Technologies & methodologies
 
-## Technologies
+OpenClaw routing, NVIDIA Nemotron, Gemini, OpenRouter, Ollama/Qwen, TokenJuice, context audits, and a local benchmark harness. Benchmarks used separate observer and non-observer runs.
 
-OpenClaw routing, OpenRouter, NVIDIA/Nemotron, Gemini, Ollama/Qwen, TokenJuice, context and token audits, local benchmark harness.
+## Significant engineering decisions (incl. rejected approaches)
 
-## Key decisions
-
-Separate current-in-record, historical, and experimental configurations. Keep benchmark runs distinct, including observer and non-observer results. Prefer measured output caps; roll back compaction settings when observed behavior worsens.
+The Nov 21, 2026 record names Nemotron as the default and says 30 agent-turn jobs were pinned after an inference-account issue; live configuration was not rechecked afterward. Gemini decision assistance was removed after a seven-day November 2026 trial logged 73 failures and 10 successes. In a single Qwen 3 4B benchmark within the Jun–Nov 2026 evidence period, 25 cases measured 88.0% accuracy, 92.0% JSON validity, 1.603 s mean latency, and 23.7 tokens/s; agent-routing accuracy was 66.7%, so it was not promoted. Qwen 2.5 0.5B observer output was schema-valid in 0/3 cases; a distinct non-observer run had mixed recommendations. On Nov 28, 2026, a 4,000-token output cap was retained after one 51 KB result led to 792 tokens of next-request growth. A 110,000-token compaction threshold was rolled back after 16 compactions in 10 minutes. The TokenJuice wrapper trial was rejected because its roughly 30,000-token fixed prefix erased savings; dynamic tool trimming was deferred over reload risk.
 
 ## Security & reliability
 
-No provider health, live route, or present configuration was queried for this case study. Provider fallback and model selection are not evidence of reliable task completion.
+No current provider health or live route was checked. Fallbacks and model selection do not prove reliable task completion. Context totals and token estimates are dated audit measurements, not universal counters.
 
-## Testing & evaluation
+## Testing methodology
 
-Benchmark values above come from dated reports; no suite or benchmark was run for this portfolio draft. Historical audits measured context use; they are not universal token counters.
+Local inference results came from dated benchmark reports with stated denominators. No benchmark or test suite was rerun for this revision. Context audits compared specific requests and sessions rather than claiming general savings.
 
-## Verified results
+## Measurable outcomes (dated)
 
-The supplied evidence records reduced first-request context, bounded tool output, failed compaction threshold behavior, and local model scores. None establishes current production routing quality.
+In a Nov 28, 2026 context audit, one first request fell from 29,817 to 23,557 tokens (about 21%) after disabling Codex-local memories. The same audit counted 1,407 resent tool outputs, about 30.4 million tokens or 28% of 110 million cumulative input. These are historical measurements, not current system totals.
 
-## Failed experiments & lessons
+## Current implementation status
 
-Gemini had a high observed failure count; the Qwen observer run failed schema validation; the compaction threshold thrashed; the small-output TokenJuice wrapper's fixed prefix erased savings. Experimental results did not justify production promotion.
+Routing configuration is **historical** as of the Nov 21, 2026 record; Gemini and Qwen trials are **tested** and not promoted. Current live routing and provider health are not verified.
 
-## Current status
+## Limitations
 
-Model labels are **current in dated record**, **historical**, or **experimental** as stated above. Current live routing is **Not evidenced**.
+No Nov 30 live configuration check, broad model-quality benchmark, or end-to-end task-success comparison is available. The small benchmark samples do not establish production quality.
 
-## Limitations & future work
+## Supporting public evidence
 
-No live Nov 30 configuration/provider check, broad model-quality benchmark, or end-to-end task success comparison is evidenced. Reassess any route against current provider health and representative task evaluations before reuse.
+- No public repository or artifact for the private routing and benchmark work is included here.
 
-## Competencies demonstrated
+## Potential practical applications
 
-Model routing analysis, cost and context measurement, benchmark interpretation, rollback discipline, and separation of experimental results from operational evidence.
-
-## Public evidence
-
-- OpenClaw fork: private repository (not public).
+The evaluation and rollback approach can help teams compare hosted and local inference, cap tool-output growth, and reject optimizations whose measured overhead exceeds their benefit.

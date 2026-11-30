@@ -1,93 +1,78 @@
 # Persistent memory with correction-aware lexical retrieval
 
-## Problem
+## Problem addressed
 
-Agent workflows need to retrieve durable, current project knowledge with provenance while handling corrections, withdrawals, privacy boundaries, and historical material that may be stale or untrusted.
+Agent workflows need durable project knowledge with provenance while distinguishing current records from corrections, withdrawals, proposals, and historical material that may be stale.
 
-## Why it mattered
+## Design requirements & constraints
 
-An unqualified memory result can turn an old proposal into a current instruction or expose private source material. The design treats a cited source record as authoritative and indexes as derived retrieval aids.
+- Keep reviewed Markdown as the canonical source and indexes as derived views.
+- Return citations to source records and respect supersession and withdrawal.
+- Stage proposals separately; require owner review before promoting durable decisions or preferences.
+- Keep retrieval bounded and read-only, and fail closed instead of inventing citations.
+- Synchronize derived search data across devices without treating it as authoritative.
 
-## Requirements & constraints
-
-- Keep an owner-reviewed, versioned Markdown vault as the canonical source.
-- Return citations to source records and respect correction, supersession, and withdrawal state.
-- Stage proposals separately from approved durable records.
-- Keep private material outside shared snapshots and indexes unless explicitly admitted.
-- Make retrieval bounded and read-only; fail closed instead of fabricating citations.
-- Use only retrieval mechanisms evidenced in the implementation.
-
-## Architecture
+## System architecture (Mermaid)
 
 ```mermaid
 flowchart TD
-    Owner[Owner-reviewed Markdown records] --> Snapshot[Approved snapshot]
+    Source[Reviewed Markdown records] --> Snapshot[Approved snapshot]
     Snapshot --> Index[SQLite FTS5 index]
-    Query[Bounded query] --> Index
-    Index --> Hits[Lexical matches with source lines]
-    Hits --> Verify[Read and verify canonical source]
-    Proposal[Private staged proposal] --> Review[Owner review]
-    Review --> Owner
+    Query[Bounded search request] --> Index
+    Index --> Hits[Lexical hits and citations]
+    Hits --> Verify[Verify canonical source]
+    Proposal[Staged proposal] --> Review[Owner review]
+    Review --> Source
+    Index --> Sync[Cross-device sync]
 ```
 
-## Implementation
+Illustrative data flow; it does not show a live system trace.
 
-The canonical memory is a Git-backed Markdown vault. The implemented search path uses SQLite FTS5 over approved Markdown, with source hashes, line citations, bounded lexical search, and correction-aware current-record filtering. Indexes and remote search copies are derived views; a hit should be checked against the canonical source.
+## My engineering contributions
 
-A proposal workflow supports validation, owner review, promotion, supersession, and withdrawal. Historical-chat retrieval is a separate screened archive path and is not automatically promoted into canonical memory. Evidence also describes a restricted read-only remote search wrapper and dated synchronization and health checks; these records are historical and do not constitute a current live health check.
+I set the canonical-source, privacy, and review boundaries; supplied direction and review; and retained authority over admission of durable decisions and sensitive memory. The project records attribute search, transport, validation, and test implementation to AI-agent work.
 
-No embedding generation or vector-search backend was found in the reviewed implementation. The retrieval described here is lexical FTS5, not semantic vector search.
+## AI-assisted implementation
 
-## My contributions
+AI-assisted implementation: agents built and documented indexing, retrieval, transport, and validation components under owner direction. Agent-generated proposals remain separate from owner-reviewed canonical records.
 
-I supplied direction and review, performed owner-controlled installation and acceptance steps, and retained authority over durable decisions and sensitive memory admission. The source records attribute technical implementation to AI-agent-assisted work; exact line-level attribution is not established.
+## Technologies & methodologies
 
-## AI agent contributions
+Markdown; Git; SQLite FTS5; source hashes and line citations; bounded CLI/MCP search; privacy screening; cross-device synchronization; validation and retrieval checks.
 
-AI agents substantially assisted with the indexing, retrieval, transport, validation, testing, and documentation tools. The workflow permits staging technical proposals but keeps owner review for durable decisions and preferences.
+## Significant engineering decisions
 
-## Technologies
-
-Markdown; Git; SQLite FTS5; source hashes and line citations; bounded CLI/MCP search wrappers; privacy screening; automated validation tests.
-
-## Key decisions
-
-- Store canonical records in reviewed Markdown and treat search indexes as derived views.
-- Return source citations so retrieved claims can be checked.
-- Apply correction and withdrawal state during retrieval.
-- Keep proposal staging separate from promotion.
-- Do not describe lexical FTS as embeddings or semantic vector search.
+- Canonical Markdown remains the source of truth; SQLite FTS5 is a derived lexical index.
+- Search hits include source citations and must be checked against the canonical record.
+- Corrections and withdrawals affect retrieval; proposals do not become durable memory by default.
+- FTS5 is not embedding or vector search. No vector retrieval implementation is evidenced.
+- Existing OpenClaw Dreaming is documented as a neighboring memory system, not replaced or independently verified by this work.
 
 ## Security & reliability
 
-The documented pipeline includes private proposal staging, validation, owner-gated promotion, and privacy exclusions. A narrow read-only search wrapper and fail-closed citation behavior limit access and unsupported claims. Historical synchronization and latency measurements are dated; this portfolio draft does not verify present availability, freshness, or full system health. Search results can still include sensitive historical content in the separately screened archive path, so that content is not reproduced here.
+The documented flow stages proposals privately, validates them, and keeps owner review for durable decisions and preferences. MCP integrations expose bounded search/passage operations; access is read-only and privacy-scoped. Historical sync and health records do not establish current device availability or freshness. Dreaming’s behavior and current operation were not inspected.
 
-## Testing & evaluation
+## Testing methodology
 
-Evidence includes unit tests for memory validation, snapshotting, and pipeline behavior, plus dated targeted health checks and a recorded successful retrieval lifecycle. The evidence also records a later worker-environment test run with three errors caused by an inaccessible host path; that result is not evidence of a host application defect. No test or live service was run while preparing this case study.
+Evidence includes validation/index tests, bounded retrieval checks, and dated synchronization and retrieval records. A later restricted-worker test attempt encountered inaccessible host paths; that does not establish a host application defect. Tests and live services were not re-run for this portfolio revision.
 
-## Verified results
+## Measurable outcomes (dated)
 
-- **implemented / committed / tested:** SQLite FTS5 indexing and correction-aware lexical retrieval are present with related tests.
-- **operationally-verified:** a dated owner retrieval and sync lifecycle was recorded, including source citations and measured propagation/latency. This is historical evidence, not a current check.
-- No embeddings or vector search are evidenced.
+- A Nov 27, 2026 history-recall health record reports four targeted checks passing on the recall integration. This is a dated scoped check, not a current availability check.
+- A Nov 22, 2026 production lifecycle record documents a successful owner retrieval and synchronization flow with source citation. It is historical evidence, not a Nov 30 live check.
 
-## Failed experiments & lessons
+## Current implementation status
 
-An earlier stale fallback was recorded and later fixed. A worker-environment test attempt could not access a host path and failed closed; that was classified as an environment limitation. The archive inventory and screened-conversation counts use different bases and are not reconciled, so neither is presented as a unified coverage figure.
+SQLite FTS5 retrieval, correction-aware filtering, proposal review, and MCP integration are **implemented**, **committed**, and **tested** in the documented system. Selected sync and retrieval flows were **historically operational**. Current sync freshness, remote availability, archive freshness, and Dreaming status are not **operationally verified**.
 
-## Current status
+## Limitations
 
-The FTS5 retrieval path and memory review controls are **implemented**, **committed**, and **tested**. Selected sync and retrieval workflows were historically **operationally-verified**. Current infrastructure health and archive freshness are not verified. Vector search is not evidenced as implemented.
+FTS5 is lexical and can miss semantically related language. Search hits require source verification. Historical chat retrieval is separately screened and is not bulk-promoted into canonical memory. Export coverage uses differing denominators that are not reconciled. No embedding or vector search is evidenced.
 
-## Limitations & future work
+## Supporting public evidence
 
-FTS5 is lexical; it can miss semantically related language. A result requires source verification. Current remote availability, synchronization freshness, and archive-export freshness need a live check before being described as current. No broad claim of complete archive coverage or universal recall reliability is supported.
+The implementation and operational records are in private repositories; no public memory implementation link is available.
 
-## Competencies demonstrated
+## Potential practical applications
 
-Analytics engineering; source lineage; data quality and correction handling; retrieval evaluation; privacy-conscious data pipelines; owner review controls; cautious use of AI-generated memory; environment-aware test diagnosis.
-
-## Public evidence
-
-- The canonical memory, index, and retrieval implementation are in a **private repository (not public)**. No public memory implementation repository, PR, or issue was identified in the supplied inventory.
+This design can support engineering teams that need citation-backed project recall, correction handling, private proposal review, and synchronized lexical search across authorized devices.

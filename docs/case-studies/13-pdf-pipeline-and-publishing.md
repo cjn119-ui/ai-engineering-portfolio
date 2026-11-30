@@ -1,18 +1,14 @@
 # PDF book pipeline
 
-## Problem
+## Problem addressed
 
-Preparing a book interior as PDF involves layout generation and checks for common text and readability issues.
+Preparing a book interior as PDF involves layout generation and checks for common text and readability issues. A repeatable local process can make the output easier to inspect.
 
-## Why it mattered
+## Design requirements & constraints
 
-A repeatable CLI can make document preparation easier to inspect, while publisher acceptance requires separate validation.
+Describe the tool and artifacts without claiming publisher acceptance, production use, or customer outcomes. Generated output is not external validation.
 
-## Requirements & constraints
-
-Describe the artifact and QA tooling without claiming publication, publisher acceptance, or production readiness absent evidence.
-
-## Architecture
+## System architecture (Mermaid)
 
 ```mermaid
 flowchart LR
@@ -21,54 +17,46 @@ flowchart LR
   C --> Q[QA report]
 ```
 
-## Implementation
+## My engineering contributions
 
-A public Python repository contains a CLI/package for generating book interiors and QA. Components include layout, QA, text checks, readability checks, an example input, one test module, and generated PDF/report artifacts. The evidence snapshot identifies the initial commit; no broader release history is claimed.
+The initial commit is attributed to my GitHub account. The available evidence does not verify who authored individual implementation lines or establish sustained project ownership.
 
-## My contributions
+## AI-assisted implementation
 
-The initial commit is attributed to the owner's GitHub account. The supplied evidence does not verify who authored individual implementation lines.
+No supported AI contribution attribution was found for this repository, so feature-level AI authorship is not claimed.
 
-## AI agent contributions
+## Technologies & methodologies
 
-The broader portfolio disclosure applies: implementation was substantially AI-assisted with Claude Code and Codex where documented, while the owner designed, specified, directed, reviewed, and operated. Feature-specific AI attribution for this repository is **Not evidenced**.
+Python package and CLI, PDF layout, text checks, readability checks, QA report generation, example structured input, and a test module.
 
-## Technologies
+## Significant engineering decisions (incl. rejected approaches)
 
-Python, command-line interface, PDF layout and QA utilities.
-
-## Key decisions
-
-Keep generation and QA available as repeatable local steps. Treat generated artifacts as evidence of output existence, not external acceptance.
+Generation and QA are separate repeatable steps. The available scope stops at a local artifact; no KDP-specific or publisher acceptance result is inferred.
 
 ## Security & reliability
 
-No security audit, external publisher validation, or customer-document workflow is evidenced.
+No security audit, customer-document workflow, or external publisher validation is evidenced.
 
-## Testing & evaluation
+## Testing methodology
 
-One test module exists; the suite was not run in the evidence audit or for this draft.
+One test module is present. The suite was not run in the documented review period.
 
-## Verified results
+## Measurable outcomes (dated)
 
-The repository snapshot includes a generated interior PDF and QA report. KDP acceptance, production use, and successful full-suite execution are **Not evidenced**.
+The public repository's initial commit is recorded in the evidence snapshot. No QA score, publishing metric, or customer outcome was measured for this portfolio.
 
-## Failed experiments & lessons
+## Current implementation status
 
-Not evidenced.
+The repository is **implemented** and **committed**. Publishing status is not verified.
 
-## Current status
+## Limitations
 
-Repository is **implemented** and **committed**. Publishing status is **Not evidenced**.
+The generated PDF and QA report establish output artifacts only. Full-suite execution, representative publisher validation, and production use are not evidenced.
 
-## Limitations & future work
-
-Run the suite and validate representative interiors against target publisher requirements before making acceptance claims. No customer, sales, or publishing outcomes are available in the evidence.
-
-## Competencies demonstrated
-
-Document pipeline design, modular QA, command-line tooling, and careful separation of artifact generation from external acceptance.
-
-## Public evidence
+## Supporting public evidence
 
 - [PDF Book Pipeline repository](https://github.com/cjn119-ui/pdf-book-pipeline)
+
+## Potential practical applications
+
+The modular CLI could support repeatable interior generation and preflight checks for independent publishing workflows, subject to publisher-specific review.

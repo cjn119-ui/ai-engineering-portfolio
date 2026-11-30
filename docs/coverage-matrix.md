@@ -1,30 +1,68 @@
 # Capability coverage matrix
 
-The A–T identifiers map capability groups to documentation locations. Each row points to a documentation location or records why the capability is not documented as a full case study.
+Each category row summarizes a portfolio area. Capability rows map capability groups to documentation locations. Status labels follow the portfolio vocabulary; a case-study link is a public summary, not proof beyond the stated note. **Not documented** identifies an explicit evidence gap.
 
-| ID | Capability | Documentation location | Coverage |
+## Original categories
+
+| ID | Category | Doc location | Status label | Note |
 |---|---|---|---|
-| A | OpenClaw multi-agent | [OpenClaw architecture](case-studies/01-openclaw-architecture.md), [open-source](open-source.md) | Full case study |
-| B | Goal Director | [Goal Director](case-studies/02-goal-director.md), [skills matrix](skills-matrix.md) | Evidence summarized with bounded action scope |
-| C | Autonomous Engineering | [Autonomous engineering](case-studies/03-autonomous-engineering.md), [methodology](methodology.md) | Evidence summarized with production-autonomy limits |
-| D | Face ID | [Signed approval](case-studies/04-signed-approval-faceid.md), [methodology](methodology.md) | Biometric/passkey and server-side cryptographic verification distinguished |
-| E | Crucible | [Agent Crucible](case-studies/05-agent-crucible.md), [skills matrix](skills-matrix.md) | Pilot results scoped |
-| F | Memory | [Persistent memory](case-studies/06-persistent-memory.md), [skills matrix](skills-matrix.md) | Privacy and lexical-search limits stated |
-| G | Routing | [Model routing and context](case-studies/07-model-routing-context.md), [skills matrix](skills-matrix.md) | Historical model/provider trials only |
-| H | Context | [Model routing and context](case-studies/07-model-routing-context.md), [skills matrix](skills-matrix.md) | Measurements and rolled-back optimization recorded |
-| I | Infrastructure | [Distributed infrastructure](case-studies/08-distributed-infrastructure.md), [skills matrix](skills-matrix.md) | Dated backup/topology evidence; current state not verified |
-| J | Reliability | [Reliability incidents](case-studies/09-reliability-incidents.md), [timeline](timeline.md) | Upstream reports and bounded recovery work covered |
-| K | Career | [Career Intelligence](case-studies/10-career-intelligence.md), [skills matrix](skills-matrix.md) | Public job-scoring project linked; private workflows summarized without records |
-| L | Flagler | [Flagler Fishing](case-studies/11-flagler-fishing.md), [timeline](timeline.md) | Public project linked; evidence and limitations summarized |
-| M | Trawl | [Trawl and LeadForge](case-studies/12-data-extraction-leadforge-cash-radar.md), [skills matrix](skills-matrix.md) | Summary only; no active collection claim |
-| N | LeadForge | [Trawl and LeadForge](case-studies/12-data-extraction-leadforge-cash-radar.md), [skills matrix](skills-matrix.md) | Private repository (not public); historical mocked-test evidence |
-| O | Cash Task Radar | [Trawl and LeadForge](case-studies/12-data-extraction-leadforge-cash-radar.md), [methodology](methodology.md) | Paused; Upwork disabled; no promotion or live status claim |
-| P | PDF Book | [PDF pipeline](case-studies/13-pdf-pipeline-and-publishing.md) | Public repository linked; tests and publisher acceptance not evidenced |
-| Q | TRO/commercial | [Commercial products](case-studies/14-commercial-products.md), [skills matrix](skills-matrix.md) | Mixed implementation/user-reported publication |
-| R | GitHub engineering | [GitHub engineering](case-studies/15-github-engineering.md), [open-source](open-source.md) | Fork-local tooling distinguished from upstream |
-| S | Upstream | [Open-source](open-source.md) | Public issues/PRs and exact reported/reproduced/merged distinctions |
-| T | Additional | [Skills matrix](skills-matrix.md), [project index](project-index.md) | Additional capabilities summarized; no unsupported standalone claims |
+| A | OpenClaw multi-agent | [OpenClaw multi-agent](case-studies/01-openclaw-architecture.md) | committed | Fork-local orchestration and child handling; present operation not checked. |
+| B | Goal Director | [Goal Director](case-studies/02-goal-director.md) | historically operational | One Oct 20 tick is historical evidence, not recurring operation. |
+| C | Autonomous Engineering | [Autonomous Engineering](case-studies/03-autonomous-engineering.md) | tested | Approval-gated repair proposals; no autonomous production remediation demonstrated. |
+| D | Face ID | [Face ID](case-studies/04-signed-approval-faceid.md) | tested | WebAuthn user verification and SSH authorization are distinct. |
+| E | Crucible | [Crucible](case-studies/05-agent-crucible.md) | tested | Finite pilot results; no general defect-recall claim. |
+| F | Memory | [Memory](case-studies/06-persistent-memory.md) | historically operational | Lexical retrieval and privacy boundaries; current service not checked. |
+| G | Routing | [Routing](case-studies/07-model-routing-context.md) | tested | Historical provider trials; current route not checked. |
+| H | Context | [Context](case-studies/07-model-routing-context.md) | tested | Dated measurements include a rolled-back compaction trial. |
+| I | Infrastructure | [Infrastructure](case-studies/08-distributed-infrastructure.md) | tested | Nov 25 scratch restore only; current topology and backup health not checked. |
+| J | Reliability | [Reliability](case-studies/09-reliability-incidents.md) | reported | Upstream reports and bounded incident evidence. |
+| K | Career | [Career](case-studies/10-career-intelligence.md) | tested | Public scoring project and private workflows; no personal records. |
+| L | Flagler | [Flagler](case-studies/11-flagler-fishing.md) | deployed | Public PWA is deployed; workflow success does not establish freshness. |
+| M | Trawl | [Trawl](case-studies/12-data-extraction-leadforge-cash-radar.md) | committed | Committed extraction code; current collection not verified. |
+| N | LeadForge | [LeadForge](case-studies/12-data-extraction-leadforge-cash-radar.md) | tested | Historical mocked tests; current activity not evidenced. |
+| O | Cash Task Radar | [Cash Task Radar](case-studies/12-data-extraction-leadforge-cash-radar.md) | paused | Paused research prototype. |
+| P | PDF Book | [PDF Book](case-studies/13-pdf-pipeline-and-publishing.md) | committed | Committed package; test and publisher acceptance limits remain. |
+| Q | TRO/commercial | [TRO/commercial](case-studies/14-commercial-products.md) | implemented | Mixed implementation and owner-reported publication evidence. |
+| R | GitHub engineering | [GitHub engineering](case-studies/15-github-engineering.md) | committed | Private fork work kept distinct from public repository activity. |
+| S | Upstream | [Upstream](open-source.md) | reported | Reports, reproductions, and contributor fixes separately attributed. |
+| T | Additional | [Additional](skills-matrix.md) | implemented | Additional capability summaries; gaps remain explicit. |
+
+## Individual capabilities
+
+| Capability | Doc location | Status label | Note |
+|---|---|---|---|
+| Chief + specialist agents | [Case study](case-studies/01-openclaw-architecture.md) | implemented | Chief and specialist orchestration is described; current operation was not checked. |
+| Native Codex child delivery | [Case study](case-studies/01-openclaw-architecture.md) | Not documented | Evidence does not establish specifically native Codex child delivery. |
+| Task continuity / recovery | [Case study](case-studies/02-goal-director.md) | implemented | Leases, retry and recovery are covered across the linked cases. |
+| WebAuthn / platform auth | [Case study](case-studies/04-signed-approval-faceid.md) | tested | WebAuthn user verification is distinct from identity and SSH authorization. |
+| Risk-based approvals | [Case study](case-studies/04-signed-approval-faceid.md) | implemented | Risk gates are covered, but the tier design is not separately detailed. |
+| Secure scheduler run-now | [Case study](case-studies/04-signed-approval-faceid.md) | deployed | End-to-end owner acceptance remained pending. |
+| Fuzz / mutation / adversarial | [Case study](case-studies/05-agent-crucible.md) | tested | Historical pilot; finite fixtures do not establish general defect recall. |
+| MCP servers / custom integrations | [Case study](case-studies/06-persistent-memory.md) | implemented | Integrations described; current availability not checked. |
+| Cross-device sync | [Case study](case-studies/06-persistent-memory.md) | historically operational | Dated sync evidence; current live sync not checked. |
+| Memory dreaming + verified promotion | [Case study](case-studies/06-persistent-memory.md) | Not documented | Owner-gated promotion is described; Dreaming implementation and live status were not inspected. |
+| Gemini structured decision provider | [Case study](case-studies/07-model-routing-context.md) | prototyped | Experimental provider was removed after a failure-heavy trial. |
+| Ollama local inference | [Case study](case-studies/07-model-routing-context.md) | tested | Historical benchmark only; not promoted to production routing. |
+| Token optimization / inference benchmarks | [Case study](case-studies/07-model-routing-context.md) | tested | Dated experiments; no production performance claim. |
+| System Gardener | [Case study](case-studies/08-distributed-infrastructure.md) | prototyped | Approval was pending; end-to-end action was not accepted. |
+| Backup / recovery | [Case study](case-studies/08-distributed-infrastructure.md) | tested | Nov 25, 2026 scratch restore only; not a current infrastructure check. |
+| Slack & Telegram integrations | [Case study](case-studies/08-distributed-infrastructure.md) | historically operational | Selected dated use is evidenced; broad current integration health was not checked. |
+| Job Scoring Engine | [Case study](case-studies/10-career-intelligence.md) | committed | PR #1 (README and CI workflow) merged; engine history is not PR-evidenced. |
+| Statistical modeling | [Case study](case-studies/11-flagler-fishing.md) | tested | Historical NOAA-derived evaluation; metrics are species- and sample-specific. |
+| Trawl | [Case study](case-studies/12-data-extraction-leadforge-cash-radar.md) | committed | Code is committed; current collection was not verified. |
+| LeadForge | [Case study](case-studies/12-data-extraction-leadforge-cash-radar.md) | tested | Historical mocked suite; deployment and current activity are not evidenced. |
+| Cash Task Radar | [Case study](case-studies/12-data-extraction-leadforge-cash-radar.md) | paused | Paused; no active collection is claimed. |
+| Lobster deterministic workflows | [Case study](case-studies/03-autonomous-engineering.md) | Not documented | Relevant implementation is private, so no public technical evidence is linked. |
+| TRO Intelligence | [Case study](case-studies/14-commercial-products.md) | implemented | Commercial tracker/product evidence is summarized; artifacts are not linked. |
+| Digital products | [Case study](case-studies/13-pdf-pipeline-and-publishing.md) | implemented | PDF and workbook artifacts; customer or publisher acceptance is not evidenced. |
+| PWAs | [Case study](case-studies/11-flagler-fishing.md) | deployed | Web deployment is evidenced; workflow results do not establish source-data freshness. |
+| Mobile (Capacitor / iOS) | [Case study](case-studies/11-flagler-fishing.md) | implemented | Simulator/native work is evidenced; App Store or TestFlight distribution is not. |
+| ghx CLI | [Case study](case-studies/15-github-engineering.md) | committed | Tooling is private; no public source link is offered. |
+| GitHub Actions / CI | [Case study](case-studies/15-github-engineering.md) | tested | Evidence is scoped to named workflow runs and revisions. |
+| Upstream investigations | [Case study](case-studies/09-reliability-incidents.md) | reported | Reports, reproductions, diagnostics, and other contributors’ fixes are separated in open-source.md. |
+
+| June–August activity | [Case study](case-studies/16-june-august-work.md) | committed | Selected repository history, Jul 26–Aug 28; operation not established. |
 
 ## Coverage limits
 
-All fifteen requested case-study pages are present under `docs/case-studies/` and linked in the index. Public links do not include private repositories or private operational artifacts. More detail is intentionally withheld where publication would expose sensitive records or infrastructure.
+A documentation link does not imply current operation. Status is limited to the date and scope in the linked case. Cash Task Radar is a paused research prototype. Drafted Supabase changes were not applied; browser automation is not documented.

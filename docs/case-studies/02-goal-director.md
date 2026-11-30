@@ -1,93 +1,76 @@
 # Goal Director: evidence-based prioritization and coordination
 
-## Problem
+## Problem addressed
 
-Long-running agent work needs a way to decide what to do next, avoid duplicate or conflicting actions, recover interrupted work, and determine when an objective is actually complete. Free-form agent status claims alone are not reliable completion evidence.
+Long-running agent work needs prioritization, duplicate suppression, interruption recovery, bounded execution, and objective completion checks. Model status claims alone are not reliable evidence of progress.
 
-## Why it mattered
+## Design requirements & constraints
 
-Without explicit state and completion rules, a goal system can loop, starve other work, exceed resource limits, or mark success after a transient result. The Director was designed to make progress measurable and bounded.
+- Score goals from defined signals and fresh evidence; coordinate dependencies and active work.
+- Bound retries, action count, runtime, and token use.
+- Require repeated target evidence for completion and reopen a goal if later evidence regresses.
+- Send unsafe interrupted work to owner review; require authorization before applying changes to non-fixture repositories.
 
-## Requirements & constraints
-
-- Score and prioritize goals using defined signals and evidence modifiers.
-- Suppress duplicate or already-running work and coordinate dependencies.
-- Bound retries, runtime, action count, and token use.
-- Require target metrics on consecutive observations; reopen completed goals if later evidence regresses.
-- Route unsafe interrupted work to owner review.
-- Keep production repository changes behind candidate validation and owner authorization.
-
-## Architecture
+## System architecture (Mermaid)
 
 ```mermaid
 flowchart TD
     Goals[Configured goals] --> Director[Goal Director]
-    Evidence[Fresh objective evidence] --> Director
+    Evidence[Objective evidence] --> Director
     Director --> Queue[Prioritized actions]
     Queue --> Lease[Lease and duplicate checks]
-    Lease --> Action[Bounded action or delegated work]
-    Action --> Measure[Deterministic measurement]
+    Lease --> Work[Bounded action or delegated task]
+    Work --> Measure[Deterministic measurement]
     Measure --> Director
     Director --> Review[Owner review when required]
 ```
 
-## Implementation
+Illustrative architecture based on documented components.
 
-The Goal Director implements goal scoring and prioritization, evidence modifiers, action-input fingerprints, duplicate/running-work suppression, dependencies, leases and recovery, cooldowns, bounded retries, and action/runtime/token budgets. Engineering work adds concurrency checks. Completion requires target metrics on two consecutive ticks; a completed goal can be re-sensed and reopened if its metric regresses.
+## My engineering contributions
 
-A separate repository-health path is opt-in and repo-scoped. It shards configured tests, fingerprints failures, repeats checks before creating repair goals, classifies operational failures separately from code failures, and applies daily caps. Reproducible failures can create bounded repair work. Timeouts, flaky results, and environment failures are excluded from the reproducible-code-failure path.
+I defined goal and resource constraints, directed implementation, set approval boundaries, and reviewed the evidence model. The source history is mixed; I do not claim sole authorship.
 
-## My contributions
+## AI-assisted implementation
 
-I defined goals and operating constraints, directed implementation, reviewed decision and approval boundaries, and supplied owner authorization where required. The source history is mixed; I do not claim sole authorship of the implementation.
+AI-assisted implementation: Claude Code and Codex contributed implementation and review under owner direction. For scoped engineering repair, Codex is documented as the first choice for small initial attempts, with Claude Code for larger or later attempts and fallback rules. The system binds generated work to a candidate copy and evidence checks.
 
-## AI agent contributions
+## Technologies & methodologies
 
-Claude Code and Codex substantially assisted with implementation and review. Codex is the documented first choice for small initial repair attempts; Claude Code handles larger or later attempts, with fallback rules. Agents propose candidate work; deterministic checks and owner authorization govern whether it may be applied.
+Python; pytest; SQLite-backed state; Git; deterministic metrics; candidate copies; repository fingerprints; bounded agent tasks; owner authorization.
 
-## Technologies
+## Significant engineering decisions
 
-Python; pytest; SQLite-backed application components; Git; GitHub Actions; Claude Code; Codex; deterministic test and metric evaluation.
-
-## Key decisions
-
-- Measure objective state instead of accepting a model’s self-report as progress.
-- Require repeated evidence before completion to reduce transient false positives.
-- Distinguish reproducible code defects from flaky, timeout, and operational failures.
-- Bind candidate changes to allowed paths and repository state, then rerun checks before application.
-- Require owner authorization for non-fixture repositories; keep repair opt-in and bounded.
+- Completion requires target metrics on two consecutive observations, not an agent’s self-report.
+- Reproducible code failures are separated from flaky, timeout, and environment failures.
+- Candidate changes are constrained to allowed paths and rechecked against repository state before application.
+- When the host could not create the required sandbox during a historical acceptance exercise, unattended candidate execution stopped; the system did not bypass the gate.
 
 ## Security & reliability
 
-Candidate work is isolated from the target repository. Path limits, digest checks, regression/objective reruns, exact candidate binding, and rollback hooks are documented. Production fixes are approval requests, not silently applied. If required sandboxing is unavailable, unattended candidate execution fails closed. These controls are not evidence of autonomous production remediation.
+Documented controls include opt-in repair, allowed-path limits, digest checks, regression/objective reruns, exact candidate binding, owner approval, and rollback hooks. They do not establish safe autonomous production remediation.
 
-## Testing & evaluation
+## Testing methodology
 
-Source inspection found 24 test functions for the Director and 46 for repository-health sensing in the recorded phase-two tree; these are static function counts, not executed-test totals. Historical CI runs for merged private-repository pull requests succeeded. A historical October acceptance run exercised one unattended Director tick and a controlled approval demonstration. No current full suite, live scheduled tick, or current deployment fingerprint was checked for this portfolio draft.
+Historical tests and controlled acceptance exercises cover selected coordination and approval paths. Static function counts are inventory figures, not executed-test totals. No current full suite, scheduled tick, or deployment fingerprint was checked for this case study.
 
-## Verified results
+## Measurable outcomes (dated)
 
-- **implemented / committed / tested:** Director coordination and bounded repair logic have corresponding source and regression tests.
-- **merged:** engineering and repository-health changes were merged in the private Intelligence Lab repository; listed CI runs succeeded for the recorded commits.
-- **operationally-verified:** one historical tick and controlled demonstrations are documented. This does not establish current operation or broad autonomy.
-- **deployed:** a pull request description reports a separate VM-line deployment. This is deployment evidence from a pull request description, not a fresh host verification.
+- One Oct 20, 2026 acceptance record reports a 29-second tick, one action, and zero tokens. This is a single historical tick on the then-deployed commit.
+- Source inspection of the Nov 26, 2026 phase-two tree counted 24 Director and 46 repository-health test functions; these were not execution counts.
 
-## Failed experiments & lessons
+## Current implementation status
 
-The historical acceptance record notes that the host security configuration prevented sandbox creation, so unattended model-written candidate execution failed closed and validation waited for an attended run. This exposed an environment constraint rather than evidence that the Director could safely bypass its gate. Candidate application remains gated on the required validation and authorization.
+The Director and bounded repair logic are **implemented**, **committed**, and **tested** in recorded revisions; related changes are **merged** in the private project repository. A separate VM-line deployment was reported in a pull request description, but is not currently **operationally verified**. Production repair remains owner-gated.
 
-## Current status
+## Limitations
 
-The Director and controlled repair pathways are **implemented**, **committed**, and **tested**. Relevant pull requests are **merged** in a **private repository (not public)**. A separate VM-line revision is **deployed** according to its pull request description; its current live status is not **operationally-verified**. Autonomous production remediation is not evidenced.
+No current host schedule, deployed-code fingerprint, repair success rate, false-positive rate, or broad monitoring coverage is established. The 24/46 counts describe test functions, not test executions. No unattended production patch application is evidenced.
 
-## Limitations & future work
+## Supporting public evidence
 
-No current deployed-code fingerprint, live schedule check, broad monitoring coverage, repair success rate, or false-positive rate is available. Test totals quoted from source are inventory counts. The evidence does not show unattended production code changes without owner approval.
+The implementation repository and its review records are private; no public implementation link is available.
 
-## Competencies demonstrated
+## Potential practical applications
 
-Goal and KPI design; state-machine reasoning; resource-bounded agent workflows; objective evaluation; failure classification; approval-gated repair; test strategy; deployment-evidence discipline; AI-assisted engineering direction.
-
-## Public evidence
-
-- The implementation is in a **private repository (not public)**. Public PR and CI evidence was not found for this private project.
+The pattern suits internal backlogs where teams need evidence-weighted prioritization, bounded automation, reproducible failure triage, and human approval before repository changes.

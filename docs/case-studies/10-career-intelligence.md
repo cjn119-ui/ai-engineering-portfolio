@@ -1,77 +1,65 @@
 # Career intelligence and job scoring
 
-## Problem
+## Problem addressed
 
-Job discovery across public ATS boards can produce stale, duplicated, low-evidence, or unsuitable postings. Career research also needs clear separation from application decisions.
+Public ATS discovery can return stale, duplicated, low-evidence, or unsuitable postings. Scoring must remain separate from personal application decisions and private career records.
 
-## Why it mattered
+## Design requirements & constraints
 
-Trustworthy shortlists require evidence-backed scoring, source verification, closure tracking, and privacy-conscious handling of application data.
+Keep the public Job Scoring Engine distinct from the private Career Intelligence system. Use synthetic public fixtures, preserve evidence and unknowns, and omit employer-specific applications, personal records, and resume content.
 
-## Requirements & constraints
-
-This public case study uses aggregate figures only. It excludes employer names tied to personal applications, records, and resume content. The public repository omits application/submission workflows.
-
-## Architecture
+## System architecture (Mermaid)
 
 ```mermaid
 flowchart LR
   A[Allowlisted ATS sources] --> I[Ingestion and normalization]
-  I --> D[Dedupe and closure tracking]
+  I --> D[Deduplication and closure tracking]
   D --> S[Deterministic scoring]
   S --> R[Evidence report]
   R --> H[Human review]
 ```
 
-## Implementation
+## My engineering contributions
 
-The private Intelligence Lab contains ATS adapters, deterministic posting evaluation, reporting, and closure tracking. A separate public `job-scoring-engine` repository provides sanitized extraction, scoring, deduplication, closure tracking, and regression tests. Source requests are allowlisted HTTPS GETs. Posting text is treated as untrusted data; hidden/script content is removed and instruction-like content is excluded from model prompts. The response classifier maps normalized replies to status categories and routes uncertain matches for owner review; it does not fetch mail itself.
+I defined career requirements and scoring constraints, directed architecture and test scope, supplied the career profile and goal, and made deployment decisions. GitHub attribution and project records do not establish that I personally authored every implementation line.
 
-## My contributions
+## AI-assisted implementation
 
-The owner designed requirements, architecture, test scope, career profile/goal, and deployment decisions, and directed Claude Code/Codex. This attribution is stated in the public repository README.
+Implementation was substantially AI-assisted with Claude Code and Codex under my direction. I reviewed outputs and design decisions; this is not a claim of unaided coding proficiency.
 
-## AI agent contributions
+## Technologies & methodologies
 
-Implementation was substantially AI-assisted using Claude Code and Codex. The repository provenance describes the owner directing code generation; it does not imply the owner personally authored all implementation code.
+The public Job Scoring Engine uses Python, Greenhouse/Ashby/Lever source adapters, deterministic scoring, deduplication, closure tracking, pytest, and synthetic fixtures. The private Career Intelligence system includes broader reporting and owner-gated decisions; its aggregates are described here without personal data.
 
-## Technologies
+## Significant engineering decisions (incl. rejected approaches)
 
-Python, ATS adapters (Greenhouse, Ashby, Lever), deterministic scoring, pytest, structured evidence reports.
-
-## Key decisions
-
-Treat candidate-board counts as candidates rather than verified sources; preserve evidence and unknowns; mark a posting closed only after a successful source list omits it; keep application decisions owner-gated.
+Only allowlisted HTTPS GET source requests are used. A posting is marked closed only when it is absent from a successful source listing; duplicates collapse by normalized company/title/description fingerprint. Hidden or script content and instruction-like posting text are excluded from model prompts. Response-status classification is routed to owner review. Application decisions stay owner-gated. A historical broad test checkpoint had a failure during source edits; an isolated rerun passed, but no uninterrupted all-green broad suite was recorded.
 
 ## Security & reliability
 
-The public repo uses synthetic profile/board/fixture data and contains no personal application data. Injection-like posting text is treated as data. The response exporter is documented as read-only and strips message bodies, IDs, and sender addresses. No duplicate-submission code is evidenced.
+Public examples use synthetic data and omit application/submission workflows. Posting text is treated as untrusted input. The response exporter is documented as read-only and strips message bodies, IDs, and sender addresses. No duplicate-submission code is evidenced.
 
-## Testing & evaluation
+## Testing methodology
 
-The public engine suite passed **65 tests in 2.71 seconds**. Private focused career tests recorded **106 collected; command exited 0**. A separate local approvals prototype recorded 17 tests passed with temporary files/fake confirmation; it was uncommitted and does not prove a live application flow. These are evidence-file results, not tests run for this draft.
+The public engine suite recorded 65 passing tests in 2.71 seconds in the historical evidence snapshot. Private focused tests recorded 106 collected with the command exiting 0; a separate local approvals prototype recorded 17 passing tests using temporary files and fake confirmation. These historical results were not rerun for this revision and do not represent a live application flow.
 
-## Verified results
+## Measurable outcomes (dated)
 
-At the evidence snapshot, configuration contained 104 candidate board entries and 3 ATS adapters. A historical baseline recorded 82 verified, 22 not found, 634–700 open postings kept, 21 actions, 386 seconds, 0 tokens, and approximately 660 GET requests. On Oct 26, a scheduled-context run delivered a four-posting list, but discovery did not refresh and the report was partial/dirty. All counts are historical and have distinct meanings.
+The historical private baseline recorded 82 verified sources and 22 not found among 104 configured candidate boards, 634–700 open postings kept, 21 actions, 386 seconds, zero tokens, and about 660 GET requests in one run. The 104 entries are configuration candidates, not verified sources. An Oct 26, 2026 partial report listed four postings without refreshing discovery.
 
-## Failed experiments & lessons
+## Current implementation status
 
-Historical broad test checkpoints included one failure during source edits; an isolated rerun passed, but no uninterrupted all-green broad suite was recorded. Successful parsing and scoring do not verify current source coverage or live job freshness.
+The public Job Scoring Engine is **committed** and historically **tested**; PR #1 is **merged**. Private discovery and scheduled operation are mixed and current status is unverified. The Oct 26 report is historical, not current job freshness.
 
-## Current status
+## Limitations
 
-Public repository is **committed** and **tested**. Private discovery changes and deployment status are mixed; current scheduled operation is **Not evidenced**.
+No live posting count, current source health, current scheduler check, or code-level duplicate application-submission guard is evidenced. The private aggregate measures are historical and not additive measures of success.
 
-## Limitations & future work
+## Supporting public evidence
 
-The 104 count is configuration candidates, not verified sources. Current live job counts, current scheduler health, resume tailoring, and code-level duplicate submission prevention are **Not evidenced**. Application workflows are intentionally not part of the public repo.
-
-## Competencies demonstrated
-
-Analytics engineering, source quality controls, deterministic ranking, deduplication, evaluation, prompt-injection resistance, and privacy-aware publication.
-
-## Public evidence
-
-- [Public job-scoring-engine repository](https://github.com/cjn119-ui/job-scoring-engine)
+- [Public Job Scoring Engine](https://github.com/cjn119-ui/job-scoring-engine)
 - [Merged PR #1: README and test workflow](https://github.com/cjn119-ui/job-scoring-engine/pull/1)
+
+## Potential practical applications
+
+Evidence-preserving scoring and closure tracking can help researchers triage public job feeds while keeping application choices under human control.

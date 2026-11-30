@@ -1,0 +1,142 @@
+status_vocabulary:
+  - conceptual
+  - prototyped
+  - implemented
+  - tested
+  - committed
+  - merged
+  - deployed
+  - operationally verified
+  - historically operational
+  - paused
+  - under development
+
+public_github_repositories:
+  - cjn119-ui/ai-engineering-portfolio
+  - cjn119-ui/job-scoring-engine
+  - cjn119-ui/flagler-fishing-report
+  - cjn119-ui/signed-approval-gate
+  - cjn119-ui/pdf-book-pipeline
+  - openclaw/openclaw
+
+accomplishments:
+  - id: multi-agent-orchestration
+    title: Multi-agent orchestration and operating architecture
+    status: implemented
+    case_study: docs/case-studies/01-openclaw-architecture.md
+    evidence_urls: [https://github.com/openclaw/openclaw/issues/158936, https://github.com/openclaw/openclaw/pull/158954]
+    public_disclosure: true
+    skills: [agent orchestration, workflow design, evidence-based completion, operations]
+    contribution_classes: [architecture, requirements and direction, AI-assisted implementation, review, operations]
+  - id: goal-directed-automation
+    title: Goal Director and bounded engineering repair
+    status: tested
+    case_study: docs/case-studies/02-goal-director.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [goal tracking, deterministic validation, bounded repair, approval design]
+    contribution_classes: [architecture, requirements and direction, AI-assisted implementation, testing methodology, operational administration]
+  - id: self-healing-engineering
+    title: Evidence-gated engineering repair
+    status: implemented
+    case_study: docs/case-studies/03-autonomous-engineering.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [failure classification, candidate validation, bounded retries, rollback]
+    contribution_classes: [architecture, requirements and direction, AI-assisted implementation, testing methodology]
+  - id: signed-approval
+    title: Face ID and cryptographic action authorization
+    status: tested
+    case_study: docs/case-studies/04-signed-approval-faceid.md
+    evidence_urls: [https://github.com/cjn119-ui/signed-approval-gate]
+    public_disclosure: true
+    skills: [WebAuthn, signed approvals, security boundaries, PWA]
+    contribution_classes: [security architecture, requirements and direction, AI-assisted implementation, testing methodology]
+  - id: adversarial-evaluation
+    title: Agent Crucible evaluation pilot
+    status: tested
+    case_study: docs/case-studies/05-agent-crucible.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [held-out evaluation, mutation testing, deterministic fuzzing, experiment design]
+    contribution_classes: [evaluation design, analytical methodology, AI-assisted implementation, testing methodology]
+  - id: persistent-memory
+    title: Cited persistent memory and lexical retrieval
+    status: historically operational
+    case_study: docs/case-studies/06-persistent-memory.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [SQLite, FTS5, MCP, retrieval, privacy controls]
+    contribution_classes: [architecture, requirements and direction, AI-assisted implementation, operational administration]
+  - id: model-routing
+    title: Model routing and context experiments
+    status: tested
+    case_study: docs/case-studies/07-model-routing-context.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [model evaluation, routing, context measurement, rollback]
+    contribution_classes: [experiment design, analytical methodology, AI-assisted implementation, operational review]
+  - id: distributed-infrastructure
+    title: Distributed node operations and restore verification
+    status: historically operational
+    case_study: docs/case-studies/08-distributed-infrastructure.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [Linux, systemd, launchd, cron, SSH, Oracle, ARM64, SQLite]
+    contribution_classes: [operations, recovery planning, AI-assisted implementation, verification]
+  - id: reliability-engineering
+    title: Reliability incidents and upstream issue investigation
+    status: historically operational
+    case_study: docs/case-studies/09-reliability-incidents.md
+    evidence_urls: [https://github.com/openclaw/openclaw/issues/202772, https://github.com/openclaw/openclaw/issues/142770]
+    public_disclosure: true
+    skills: [incident analysis, reproducible reports, bounded verification, attribution]
+    contribution_classes: [analysis, issue reporting, testing methodology, operational verification]
+  - id: applied-analytics-products
+    title: Applied analytics, scoring, and public data products
+    status: deployed
+    case_study: docs/case-studies/11-flagler-fishing.md
+    evidence_urls: [https://github.com/cjn119-ui/flagler-fishing-report, https://github.com/cjn119-ui/job-scoring-engine]
+    public_disclosure: true
+    skills: [statistical calibration, SQL, deterministic scoring, data quality, PWA]
+    contribution_classes: [analytical modeling, product requirements, AI-assisted implementation, testing methodology, operations]
+  - id: data-extraction-tools
+    title: Data extraction tools and paused opportunity automation
+    status: paused
+    case_study: docs/case-studies/12-data-extraction-leadforge-cash-radar.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [data extraction, source validation, deterministic workflows]
+    contribution_classes: [requirements and direction, analytical design, AI-assisted implementation, review]
+  - id: document-pipeline
+    title: PDF book processing and publishing pipeline
+    status: implemented
+    case_study: docs/case-studies/13-pdf-pipeline-and-publishing.md
+    evidence_urls: [https://github.com/cjn119-ui/pdf-book-pipeline]
+    public_disclosure: true
+    skills: [document processing, Python, publishing workflows]
+    contribution_classes: [product direction, AI-assisted implementation, review]
+  - id: commercial-products
+    title: Commercial workflow and digital products
+    status: implemented
+    case_study: docs/case-studies/14-commercial-products.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [product analytics, workflow design, digital publishing]
+    contribution_classes: [product direction, analytical design, AI-assisted implementation, operations]
+  - id: engineering-coordination
+    title: GitHub-based engineering coordination
+    status: implemented
+    case_study: docs/case-studies/15-github-engineering.md
+    evidence_urls: [https://github.com/cjn119-ui/job-scoring-engine/pull/1, https://github.com/cjn119-ui/flagler-fishing-report/pull/11]
+    public_disclosure: true
+    skills: [Git, GitHub, CI, issue triage, attribution]
+    contribution_classes: [engineering coordination, review, requirements and direction, AI-assisted implementation]
+  - id: june-august-creator-systems
+    title: Reality Offset and creator tooling, June–August 2026
+    status: implemented
+    case_study: docs/case-studies/16-june-august-work.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [analytics workflows, product tooling, content production, publishing automation]
+    contribution_classes: [product direction, analytical design, AI-assisted implementation, review]
