@@ -1,104 +1,82 @@
-# Signed approval gate: passkey UX and cryptographic authorization
+# Risk-tiered approvals and scheduler authorization
 
-## Problem
+## Problem addressed
 
-Agent and scheduler workflows can request consequential actions. A visible approval interaction is useful, but an approval must also be bound cryptographically to the exact action and protected against tampering, expiration, and replay.
+Agent and scheduler workflows need approval controls proportional to the action’s authority. A biometric prompt, a WebAuthn assertion, and a cryptographic command authorization are distinct steps with different trust roles.
 
-## Why it mattered
+## Design requirements & constraints
 
-A biometric prompt by itself does not prove that a server verified the person’s face, nor does it authorize a specific command. The design separates local device user verification from server-side public-key assertion verification and from a separate owner signature used by the scheduler guard.
+- Use risk-tiered approval: authority-granting actions require passkey verification; deny/reject actions may be unsigned.
+- Bind WebAuthn verification to its challenge, origin, relying-party ID, user-presence/user-verification flags, and public-key signature.
+- Require an off-host owner SSH signature over the exact action and evidence hash; agents cannot approve their own work. Stored decisions are re-verified on every read and are single-use for the bound action.
+- Keep biometric processing on the device; do not claim the server identifies a face or the biometric modality.
+- Keep the public standalone package distinct from the deployed scheduler workflow.
 
-## Requirements & constraints
-
-- Bind authorization to the exact action or job request.
-- Reject missing, invalid, changed, expired, or replayed authorization.
-- Keep the biometric local to the device authenticator.
-- Verify a WebAuthn assertion at the application/server boundary.
-- For scheduler execution, require a separate owner SSH signature over the exact authorization challenge.
-- Keep the public standalone repository distinct from production scheduler code.
-
-## Architecture
+## System architecture (Mermaid)
 
 ```mermaid
 sequenceDiagram
     participant Owner
-    participant Device as Device authenticator
+    participant Device as Passkey authenticator
     participant PWA as Approval PWA
     participant Guard as Scheduler guard
-    participant Scheduler
-    Owner->>PWA: Review exact request
+    participant Job as Scheduled job
+    Owner->>PWA: Review requested action
     PWA->>Device: WebAuthn challenge
     Device-->>PWA: Signed assertion after local verification
-    PWA->>PWA: Verify challenge, origin, RP ID, flags, signature
-    PWA->>Owner: Request separate SSH authorization
-    Owner-->>PWA: Sign exact one-run challenge
-    PWA->>Guard: Signed authorization
-    Guard->>Guard: Verify signature, expiry, nonce, job and state
-    Guard->>Scheduler: Run if all checks pass
+    PWA->>PWA: Verify WebAuthn assertion
+    Owner->>PWA: Sign exact run-now challenge with SSH key
+    PWA->>Guard: Submit signed authorization
+    Guard->>Guard: Check signature, expiry, job and state
+    Guard->>Job: Invoke when checks pass
 ```
 
-## Implementation
+Illustrative authorization sequence; not a live trace.
 
-The private OpenClaw Approvals PWA uses WebAuthn passkeys for authority-granting actions. The server verifies the challenge, origin, relying-party ID, user-presence and user-verification flags, and public-key assertion. The biometric itself is not sent to or verified by the server; the server cannot infer whether Face ID or another platform-supported user-verification method unlocked the authenticator.
+## My engineering contributions
 
-For scheduler run-now, passkey verification gates the PWA action. A separate owner SSH key signs a challenge bound to the action, job, command hash, nonce, and expiry. The guard verifies the signature and runtime conditions, consumes a nonce before invoking the job, and fails closed when authorization is absent or invalid.
+I specified risk tiers, approval boundaries, and the distinction between device user verification and scheduler authority; directed and reviewed the implementation; and retained owner control over authorization. The project provenance record describes requirements, architecture, and test direction; it does not establish line-by-line authorship.
 
-The public `signed-approval-gate` repository is a standalone extraction and rewrite. Its README says it is not the running production code. It demonstrates a related high-level decision-integrity design; it must not be presented as identical to the private scheduler guard.
+## AI-assisted implementation
 
-## My contributions
+AI-assisted implementation: Claude Code and Codex contributed implementation and tests under owner direction. Available records do not establish a reliable line-by-line split.
 
-I designed and specified the approval boundaries and directed Claude Code and Codex in building the implementation. The public repository’s provenance statement says I wrote requirements, architecture, and tests and directed the agents to write code. This is a project provenance statement, not independently verified line-level authorship.
+## Technologies & methodologies
 
-## AI agent contributions
+WebAuthn passkeys; public-key assertions; SSH signatures; canonical challenges; single-use authorization and expiry checks; Python; SQLite ledger in the standalone package; pytest.
 
-Claude Code and Codex substantially assisted with implementation and tests. The evidence does not provide a dependable line-by-line attribution split.
+## Significant engineering decisions
 
-## Technologies
-
-WebAuthn; passkeys; SSH signatures; canonical authorization challenges; nonces and expiry; Python; SQLite ledger in the standalone public project; pytest.
-
-## Key decisions
-
-- Treat device biometric/passkey unlock as a local authenticator step, not server-side face recognition.
-- Verify a WebAuthn public-key assertion at the server.
-- Use a distinct owner SSH signature for scheduler authorization.
-- Bind the signature to the specific action and consume one-time authorization before execution.
-- Publish a standalone implementation with a clear boundary from the production system.
+- Face ID is a possible local authenticator user-verification method; the server verifies WebAuthn, not a face or a specific biometric modality.
+- WebAuthn user verification gates the PWA action; a separate SSH signature authorizes the exact scheduler action.
+- The run-now guard checks the signed job request and runtime conditions, then consumes one-time authorization before invocation.
+- A public standalone extraction was kept distinct from the private deployed workflow.
 
 ## Security & reliability
 
-The private implementation checks challenge binding, origin, relying-party ID, signatures, user-verification flags, expiry, and nonce use. Targeted local suites passed for WebAuthn/PWA behavior and scheduler guard behavior using synthetic credentials and fakes. No physical-device Face ID test was performed. Residual risks remain in the live approval flow and are tracked privately; no independent audit is claimed and end-to-end owner acceptance is pending.
+The documented flow checks challenge binding, relying-party/origin values, signatures, expiry, and one-time use, and fails closed on invalid authorization. Approval counts only when a key held off the automation host signs the exact action and evidence hash; stored decisions are re-verified on every read. Residual risks are tracked privately; no independent security audit is claimed. End-to-end owner acceptance remained pending in the dated deployment record.
 
-## Testing & evaluation
+## Testing methodology
 
-- **tested:** 42 targeted PWA/WebAuthn/scheduler-adapter tests passed using synthetic credentials and fakes.
-- **tested:** 28 scheduler-guard tests completed successfully, including tampering, expiry, principal mismatch, replay, ownership, and fail-closed cases.
-- The standalone public package’s tests are described in its README; no public test run was performed as part of this evidence audit.
-- No physical authenticator interaction or full owner-approved production run was completed in the cited evidence.
+On Nov 30, 2026, a local suite using synthetic credentials and fakes recorded 42 passing PWA/WebAuthn/scheduler-adapter tests. A separate scheduler-guard suite recorded 28 tests completed successfully the same date. No physical-device Face ID interaction or full owner-approved production run was performed.
 
-## Verified results
+## Measurable outcomes (dated)
 
-- **implemented / committed:** the private PWA and scheduler guard are present in the private OpenClaw repository.
-- **deployed:** the guard and PWA were recorded as deployed in dated current-state notes; a live request was awaiting owner action, so end-to-end owner acceptance was not established.
-- **tested:** targeted local suites passed with synthetic/fake credentials.
-- **committed:** the standalone public repository exists and contains the documented design; its README states it is not the running code.
+- On Nov 30, 2026, the PWA/WebAuthn/scheduler-adapter suite recorded 42 passed in 13.03 seconds using synthetic credentials and fakes.
+- On Nov 30, 2026, the separate scheduler-guard suite recorded 28 tests completed successfully. These are separate suites and are not combined into a single total.
 
-## Failed experiments & lessons
+## Current implementation status
 
-A pending live approval request did not establish owner acceptance or a completed run. The design distinguishes what the test suite covers from what remains operationally unverified. Residual risks remain in the live approval flow and are tracked privately; no independent audit is claimed and end-to-end owner acceptance is pending.
+The private PWA and scheduler guard are **implemented**, **committed**, and **tested**; dated records say they were **deployed**. The live request awaited owner action, so end-to-end owner acceptance is not **operationally verified**. The public standalone package is **committed** and is not the deployed guard.
 
-## Current status
+## Limitations
 
-The private passkey and signed scheduler workflow is **implemented**, **committed**, **tested**, and recorded as **deployed**. Full owner acceptance and live end-to-end operation are not evidenced. The standalone public gate is **committed** and public, but is not the deployed scheduler guard.
+Known limits are documented and accepted by the owner; details are withheld. No independent audit, physical-device acceptance, or completed owner-approved production run is evidenced.
 
-## Limitations & future work
+## Supporting public evidence
 
-No device-specific proof identifies Face ID as the authenticator’s user-verification method. No production e2e acceptance or independent audit is evidenced. Keep the public package’s scope and deployment status explicit.
+- [Signed Approval Gate](https://github.com/cjn119-ui/signed-approval-gate) — standalone public extraction; its README states it is not the running production code.
 
-## Competencies demonstrated
+## Potential practical applications
 
-Human-in-the-loop system design; cryptographic authorization boundaries; WebAuthn threat modeling; replay and tamper controls; test interpretation; safe public/private artifact separation; AI-assisted implementation direction.
-
-## Public evidence
-
-- [cjn119-ui/signed-approval-gate](https://github.com/cjn119-ui/signed-approval-gate) — public standalone extraction and rewrite; README states it is not the running production code.
+The pattern can protect internal administrative actions and scheduler run-now controls by separating user verification, application assertion checks, and cryptographic authorization of the exact operation.

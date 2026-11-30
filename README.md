@@ -2,9 +2,9 @@
 
 **Christian Nunez · Analytics → AI engineering · June–November 2026**
 
-A documented portfolio of AI-enabled automation, agent orchestration, evaluation, reliability, and data products. I bring an analytics background to systems that need clear objectives, traceable evidence, bounded authority, and honest verification.
+Selected work, June–November 2026, across AI-enabled automation, agent orchestration, evaluation, reliability, and data products. I apply nested leave-one-year-out evaluation, source-quality checks, and statistical calibration to systems that need clear objectives, traceable evidence, bounded authority, and honest verification.
 
-> These systems were substantially AI-assisted using Claude Code and Codex. I designed and specified work, directed agents, reviewed changes, and operated selected systems. This portfolio does not present the work as unaided hands-on coding.
+> Built with Claude Code and Codex under my specifications, architecture, evaluation design, and review; ownership and verification are documented per case.
 
 ## Start here
 
@@ -21,11 +21,11 @@ A documented portfolio of AI-enabled automation, agent orchestration, evaluation
 
 | System | What it demonstrates | Evidence status |
 | --- | --- | --- |
-| OpenClaw custom engineering | Multi-agent orchestration, bounded automation, signed approvals, and operational tooling around an upstream project | Custom fork work includes committed changes; not all capabilities are live-verified |
+| OpenClaw custom engineering | Multi-agent orchestration, bounded automation, signed approvals, and operational tooling around OpenClaw, an open-source AI-agent gateway | Custom fork work includes committed changes; not all capabilities are live-verified |
 | Goal Director and autonomous engineering | Evidence-based goal tracking and approval-gated repair proposals | Implemented, committed, tested; production autonomy is not established |
 | Agent Crucible | Builder/challenger experiments with held-out references and deterministic fuzzing | Historical pilot tested; not an operating evaluation service |
 | Persistent memory | Cited, review-gated memory capture and lexical retrieval | Historical operational verification; current availability not freshly checked |
-| Flagler Fishing Report | Public data-driven fishing decision PWA | Deployed; recent Pages workflow runs succeeded as of Nov 30, 2026 |
+| Flagler Fishing Report | Public data-driven fishing decision PWA; 47 merged public PRs (#2–26, #28–42, #45–51; Oct 4–Nov 26, 2026) | Deployed; five latest Pages workflow runs succeeded Nov 30, 2026; feed freshness was not established by run status |
 | Career Intelligence | Deterministic job evidence extraction and scoring | Historical tests and operational runs; no personal application data included |
 
 ## Public projects
@@ -33,13 +33,13 @@ A documented portfolio of AI-enabled automation, agent orchestration, evaluation
 - [job-scoring-engine](https://github.com/cjn119-ui/job-scoring-engine) — deterministic scoring from public job data, with evidence reports.
 - [flagler-fishing-report](https://github.com/cjn119-ui/flagler-fishing-report) — public First Coast fishing report PWA.
 - [pdf-book-pipeline](https://github.com/cjn119-ui/pdf-book-pipeline) — Python PDF generation and QA tooling.
-- [signed-approval-gate](https://github.com/cjn119-ui/signed-approval-gate) — standalone example of signed, replay-resistant approval decisions; README says it is not the running production guard.
+- [signed-approval-gate](https://github.com/cjn119-ui/signed-approval-gate) — standalone reference: agents cannot self-approve; approval requires an off-host SSH signature over the exact action and evidence hash, re-verified on every read. It is not the running production guard.
 
-Private systems are identified as **private repository (not public)**. Public evidence links point to public repositories, issues, and pull requests.
+Private systems are identified as **private repository (not public)**. Links point to public repositories, issues, and pull requests.
 
 ## How to read the claims
 
-Status words are used literally: a passing test does not establish deployment or production behavior. Historical operational verification is dated and is not a claim about present health. Missing evidence is labeled **Not evidenced**. See [methodology](docs/methodology.md) for details.
+Status words are used literally: a passing test does not establish deployment or production behavior. Historical operational verification is dated and is not a claim about present health. Missing evidence is labeled **Not documented**. See [methodology](docs/methodology.md) for details.
 
 ## Case studies
 

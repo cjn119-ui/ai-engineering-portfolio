@@ -1,85 +1,65 @@
 # Reliability incidents and operational learning
 
-## Problem
+## Problem addressed
 
-Agent and gateway workflows encountered startup loops, state rollback defects, long-context failures, worker leaks, and scheduled-job failures.
+Agent and gateway workflows encountered startup loops, state rollback defects, long-context failures, worker leaks, and scheduled-job failures. Completion and delivery signals needed to remain distinct from actual recovery.
 
-## Why it mattered
+## Design requirements & constraints
 
-Failures could interrupt work or produce misleading completion and delivery signals. Incident handling needed reproducible reports, bounded mitigations, and careful distinction between upstream and fork-local changes.
+Record reproducible symptoms, scope, and bounded mitigations. Separate upstream fixes from private changes, avoid exploitable detail, and do not claim a partial fix resolved an entire incident class.
 
-## Requirements & constraints
-
-Report only evidenced outcomes. Do not expose exploitable security details. Do not claim authorship of upstream OpenClaw or treat a partial fix as a complete resolution.
-
-## Architecture
+## System architecture (Mermaid)
 
 ```mermaid
 flowchart LR
   I[Incident signal] --> T[Triage and reproduce]
   T --> U[Upstream report or local mitigation]
-  U --> V[Verification evidence]
-  V --> L[Ledger and follow-up]
+  U --> V[Bounded verification]
+  V --> L[Follow-up record]
 ```
 
-## Implementation
+## My engineering contributions
 
-- **Upstream:** issue #158936 recorded a macOS readiness watchdog restart loop; the owner reported five consecutive killed starts and a workaround. Upstream PR #158954 merged Oct 9. The owner tested the PR build after reboot and recorded a continuous run with one PID and no SIGTERM. The PR author later reported it shipped in 2026.10.1 with a 300-second startup budget. This is one bounded verification, not a fleet-wide claim.
-- **Upstream partial fix:** issue #202772 reported rollback restoring SQLite databases in DELETE journal mode, causing a later Doctor maintenance-lease busy failure. Maintainer reproduced Linux behavior; PR #203024 merged Nov 21 for Doctor-side retry behavior. The evidence explicitly says remaining rollback journal-mode behavior needed a separate fix.
-- **Open report:** #201107 reports a package-swap failure and redacted diagnostic; independent reproduction and fix are **Not evidenced**.
-- **Open report:** #142770 combines rollback/state incompatibility and an ACP conversation-binding issue; later reports by others reproduced part of it. A complete fix is **Not evidenced**. #142771 was closed as a duplicate.
-- **Local incidents:** a Nov 9 context preparation/compaction incident involved a 101MB transcript and a supported compaction failure; direct DB editing was avoided. A separate Nov 28 compaction-threshold trial was rolled back after repeated compactions. Do not conflate these incidents.
-- **Mitigations:** local records describe a catalog-worker watchdog with fail-closed classification, ownership rechecks, health verification, and rollback paths; its current activation and recovery outcome are **Not evidenced**. A deterministic availability alert was documented as alert-only, with no restart.
+I reported upstream defects with reproduction context, tested a contributor's macOS startup fix in one reboot trace, directed local incident work, and chose supported recovery over direct database edits. Individual code authorship is not established by the incident records.
 
-## My contributions
+## AI-assisted implementation
 
-The owner reported upstream defects, supplied reproduction context, tested a proposed upstream fix in the bounded watchdog case, and directed local incident work. Repository evidence does not prove who typed individual code lines.
+Investigation and local implementation were substantially AI-assisted with Claude Code and Codex under my direction. I reviewed incident evidence and set verification boundaries.
 
-## AI agent contributions
+## Technologies & methodologies
 
-Implementation and investigation were substantially AI-assisted using Claude Code and Codex. Agent involvement is documented in local operations notes, but incident-by-incident line attribution is **Not evidenced**.
+OpenClaw, Linux and macOS startup/update paths, SQLite rollback behavior, incident ledgers, deterministic watchdogs, alert-only monitors, and bounded reproduction traces.
 
-## Technologies
+## Significant engineering decisions (incl. rejected approaches)
 
-OpenClaw, SQLite, macOS readiness watchdog, Linux update/rollback paths, incident ledgers, deterministic watchdog and alert scripts.
-
-## Key decisions
-
-Separate upstream fixes from fork-local changes; retain unresolved portions in the incident record; avoid direct database edits when supported recovery failed.
+For upstream issue #158936, I reported a macOS readiness-watchdog loop and workaround after five consecutive killed starts. Contributor-authored PR #158954 merged Oct 9, 2026; I recorded one post-reboot trace with one PID and no SIGTERM. The PR author cited my trace when raising the startup budget from 120 to 300 seconds; the 120-second budget expired about 8 seconds before readiness. The change shipped in 2026.10.1. For #202772, a maintainer reproduced Linux rollback behavior; merged PR #203024 added Doctor-side retry behavior, while separate rollback journal-mode behavior remained unresolved. A Nov 9 context incident involved a 101 MB transcript and failed supported compaction; direct database editing was avoided. A separate Nov 28 compaction-threshold trial was rolled back after repeated compactions. A watchdog design uses fail-closed classification and ownership checks; current activation and recovery outcome were not verified.
 
 ## Security & reliability
 
-Sensitive paths, host identifiers, and exploit details are omitted. Alert-only behavior and approval-gated recovery constrain automated action. No broad production reliability rate is evidenced.
+Host details, sensitive paths, and exploit mechanics are omitted. Restart and repair automation is bounded; alert-only behavior does not restart services. No broad reliability rate or complete resolution of the open reports is claimed.
 
-## Testing & evaluation
+## Testing methodology
 
-The watchdog issue has one post-reboot PR-build verification. For #202772, maintainer reproduction supports the report; for #158936 only the owner's own trace is recorded. No tests or live systems were exercised for this portfolio draft.
+The macOS fix has one owner-recorded post-reboot trace on the contributor's PR build. The #202772 maintainer reproduction is separate evidence. Tests and live systems were not re-run for this portfolio revision.
 
-## Verified results
+## Measurable outcomes (dated)
 
-PR #158954 merged upstream and the bounded post-reboot verification was recorded. PR #203024 merged upstream for a limited retry fix. Other listed reports remain unresolved or incompletely verified in the supplied evidence.
+The #158936 report recorded five consecutive killed starts; one later reboot trace recorded a continuous run with one PID and no SIGTERM. These are observations from one system and build, not a fleet-wide result. The Nov 9 context incident recorded a 101 MB transcript.
 
-## Failed experiments & lessons
+## Current implementation status
 
-Compaction threshold behavior worsened under the observed session; reverting it was appropriate. Large context, environment-specific update failures, and stale feeds require separating workload faults from infrastructure faults.
+PR #158954 and PR #203024 are **merged** upstream with the limited scopes above. The reboot trace was **verified** on the contributor’s PR build for one reboot; this is not owner-system operation. Issues #201107 and #142770 remain unresolved or incompletely verified in the supplied record. Current service health is not verified.
 
-## Current status
+## Limitations
 
-Incident findings are historical. Current service health and issue resolution state beyond the cited evidence are **Not evidenced**.
+No Nov 30 live service check, recurrence analysis, complete fix for all reported behavior, or broad production validation was performed.
 
-## Limitations & future work
+## Supporting public evidence
 
-No Nov 30 live service checks, full upstream defect resolution, or broad incident recurrence analysis was performed.
+- [Upstream issue #158936](https://github.com/openclaw/openclaw/issues/158936) and [contributor-authored PR #158954](https://github.com/openclaw/openclaw/pull/158954)
+- [Upstream issue #202772](https://github.com/openclaw/openclaw/issues/202772) and [PR #203024](https://github.com/openclaw/openclaw/pull/203024)
+- [Upstream issue #201107](https://github.com/openclaw/openclaw/issues/201107) and [issue #142770](https://github.com/openclaw/openclaw/issues/142770)
 
-## Competencies demonstrated
+## Potential practical applications
 
-Incident reporting, reproducibility reasoning, upstream collaboration, mitigation design, and precise closure criteria.
-
-## Public evidence
-
-- [Upstream issue #158936](https://github.com/openclaw/openclaw/issues/158936)
-- [Upstream PR #158954](https://github.com/openclaw/openclaw/pull/158954)
-- [Upstream issue #202772](https://github.com/openclaw/openclaw/issues/202772)
-- [Upstream PR #203024](https://github.com/openclaw/openclaw/pull/203024)
-- [Upstream issue #201107](https://github.com/openclaw/openclaw/issues/201107)
-- [Upstream issue #142770](https://github.com/openclaw/openclaw/issues/142770)
+This incident method applies to agent gateways and scheduled services where restart loops, database recovery, or context failures can produce false completion signals.

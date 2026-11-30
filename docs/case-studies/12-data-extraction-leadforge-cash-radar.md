@@ -1,18 +1,14 @@
-# Data extraction, lead research, and paused opportunity tooling
+# Data extraction, LeadForge, and opportunity tooling
 
-## Problem
+## Problem addressed
 
-Web research workflows need repeatable discovery, extraction, evidence capture, and contact verification. Separate scoring tools explored whether collected signals could support a usable lead or opportunity workflow.
+Research workflows need repeatable discovery, extraction, evidence capture, verification, and classification. Separate scoring tools explored whether collected signals were sufficiently reliable for review.
 
-## Why it mattered
+## Design requirements & constraints
 
-Scraped records can be incomplete, stale, or misclassified. A collector or dataset count does not prove lead quality, current operation, or commercial value.
+Keep collection distinct from verification and commercial value. Do not claim current collection, accuracy, or service operation without evidence. Cash Task Radar is **paused** and related platform access is disabled.
 
-## Requirements & constraints
-
-Do not claim current collection runs or accuracy without evidence. Cash Task Radar is **paused**. Upwork is disabled and is mentioned only as historical context.
-
-## Architecture
+## System architecture (Mermaid)
 
 ```mermaid
 flowchart LR
@@ -20,63 +16,49 @@ flowchart LR
   T --> X[Extraction and evidence]
   X --> V[Verification and classification]
   V --> L[LeadForge review and export]
-  D[Historical opportunity scoring] -. paused .-> O[Owner review]
+  D[Historical scoring] -. paused .-> O[Owner review]
 ```
 
-## Implementation
+## My engineering contributions
 
-Trawl exists as committed OpenClaw package code for discovery, fetch, extraction, contact parsing, verification, batching, CLI, and a LeadForge bridge. A separate multiscraper implementation is also recorded. No Trawl run or current scheduler state was verified.
+I specified workflow requirements, directed development, and reviewed evidence and status. Git author metadata records my account on portions of the repositories but does not establish feature-level authorship.
 
-LeadForge is a local lead research app with CLI/dashboard, evidence extraction, classification, CSV import/export, and job configurations. Its evidence snapshot records a SQLite dataset of 1,973 lead rows across 20 job keys, 22 stage rows, and 769 stage-resume markers; no personal records are reproduced. A historical mocked test suite recorded 72 passed. A dated live smoke against public OSM data recorded 19 results and 9 usable websites. These are historical results and not a current full-workflow verification.
+## AI-assisted implementation
 
-Supabase schema/permissions were not migrated; a draft sync was reverted and no LeadForge data remained in Supabase. Real-key provider/phone verification behavior is unvalidated.
+Implementation and testing were substantially AI-assisted with Claude Code and Codex under my direction. I set scope and reviewed outputs; this is not a claim of unaided coding proficiency.
 
-Cash Task Radar has collector, scoring, alert, and Market Gap Intelligence code, but is **paused** and was not run for this work. Historical source verification found 373 unique IDs, 15 closed primary-source items, 358 unverified, and 0 actionable. A separate historical run yielded 0 new pursue alerts. These do not indicate present opportunity or active collection. Upwork removal is historical; it remains disabled.
+## Technologies & methodologies
 
-## My contributions
+Python, HTTP extraction, structured evidence, classification, CSV, SQLite, CLI/dashboard interfaces, and mocked HTTP tests.
 
-The owner specified and directed these projects and reviewed outputs. Repository commit metadata records the owner's account on portions of code; precise feature-level authorship is not evidenced.
+## Significant engineering decisions (incl. rejected approaches)
 
-## AI agent contributions
-
-Implementation was substantially AI-assisted using Claude Code and Codex. Project records attribute some test/implementation work across those agents; they do not support precise per-feature attribution.
-
-## Technologies
-
-Python, HTTP scraping, extraction/classification, CSV, SQLite, CLI/browser dashboard, pytest, historical scoring and alerting.
-
-## Key decisions
-
-Separate collection from verification and evidence. Keep LeadForge's local database integration separate from an unapplied Supabase proposal. Pause Cash Task Radar; do not interpret unverified records as actionable opportunities.
+Trawl was built as reusable discovery, fetch, extraction, contact parsing, verification, batching, CLI, and LeadForge bridge code. LeadForge's draft Supabase sync was reverted; its schema and permissions were not migrated. Cash Task Radar's historical source verification found weak or unverified signals and no actionable result, so the project remains paused.
 
 ## Security & reliability
 
-This publication omits contact details and underlying rows. No source URLs or live scraping targets are included. The supplied evidence does not establish current provider validation, scheduler state, or live operational controls.
+This case omits contact details, source URLs, and underlying rows. Real-key provider and phone verification behavior is unvalidated. No current scheduler, scraper, or service health was checked.
 
-## Testing & evaluation
+## Testing methodology
 
-LeadForge's project state records 72 tests passed with HTTP mocked; the OSM smoke is dated. Cash Task Radar's prior 61-test and 13/13 counts are historical and the current tree was dirty; no tests or collector were run for this case study.
+LeadForge's historical project state records 72 passing tests with HTTP mocked and a dated public OSM smoke of 19 results, 9 with usable websites. Cash Task Radar has separate historical records of 61 prior tests and 13/13 Market Gap tests; its current tree was dirty and neither suite was rerun here.
 
-## Verified results
+## Measurable outcomes (dated)
 
-Evidence supports committed Trawl code, historical LeadForge tests/smoke, and a Cash Task Radar snapshot with no actionable result in that verification. Current Trawl collection, LeadForge deployment, and Cash Task Radar activity are **Not evidenced**.
+A historical LeadForge database snapshot held 1,973 lead rows across 20 job keys, 22 stage rows, and 769 stage-resume markers. The snapshot is dated evidence, not a current dataset measure. Cash Task Radar's dated verification counted 373 unique IDs: 15 closed primary-source items, 358 unverified, and 0 actionable. A separate historical run produced 0 new pursue alerts.
 
-## Failed experiments & lessons
+## Current implementation status
 
-LeadForge's Supabase draft was reverted and the schema/permissions were not migrated. Historical Cash Task Radar verification produced no actionable items; a pause avoids overstating weak signals.
+Trawl is **implemented** and **committed**; current collection is unverified. LeadForge is **implemented** with historical **tested** evidence; current operation is unverified. Cash Task Radar is **paused**.
 
-## Current status
+## Limitations
 
-Trawl and LeadForge are **implemented**; Trawl is **committed**, LeadForge has historical **tested** evidence but current operation is unverified. Cash Task Radar is **paused**. Upwork is disabled.
+No current output census, precision/recall, freshness audit, live provider validation, or LeadForge deployment check is evidenced. Historical test counts do not prove current code health or actionable lead quality.
 
-## Limitations & future work
+## Supporting public evidence
 
-No current scraper output census, precision/recall, freshness check, LeadForge live-provider verification, or active service check is evidenced. Collection is paused; no restart is planned or claimed.
+- Trawl and LeadForge implementation details are in private repositories; no private repository links are provided.
 
-## Competencies demonstrated
+## Potential practical applications
 
-Data extraction design, evidence-aware lead workflows, status classification, data quality, integration boundary management, and restraint in opportunity claims.
-
-## Public evidence
-
-- Trawl code is in a private repository (not public).
+The separation of extraction, evidence, verification, and owner review can inform research tools that must handle uncertain web data without converting collection volume into unsupported leads.

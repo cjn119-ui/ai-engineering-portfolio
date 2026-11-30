@@ -1,80 +1,65 @@
 # GitHub engineering and repository operations
 
-## Problem
+## Problem addressed
 
-Work across a fork, private repositories, and upstream projects needed clear ownership, safe change tracking, CI signals, and accurate reporting of where a change landed.
+Work across private forks, public projects, and upstream repositories needed clear ownership, CI signals, and accurate reporting of where changes landed. Parallel work also required safe coordination across checkouts.
 
-## Why it mattered
+## Design requirements & constraints
 
-Fork-local engineering, upstream contributions, and private operational changes are different evidence classes. Confusing them can overstate impact or authorship.
+Separate private fork work from public repositories and upstream contributions. Do not claim owner-authored upstream OpenClaw code. Public evidence links must resolve to public repositories, issues, or pull requests.
 
-## Requirements & constraints
-
-Do not claim upstream OpenClaw authorship. Keep private work described as “private repository (not public).” Public evidence links must point only to extant public repositories, PRs, or issues.
-
-## Architecture
+## System architecture (Mermaid)
 
 ```mermaid
 flowchart LR
-  W[Working checkout] --> G[GitHub engineering tools]
-  G --> P[Fork pull request]
-  P --> C[CI and review evidence]
-  I[Upstream issue report] --> U[Upstream maintainer workflow]
+  W[Working tree] --> G[Git and GitHub tools]
+  G --> P[Pull request]
+  P --> C[Actions and review evidence]
+  I[Upstream issue report] --> U[Upstream contribution]
 ```
 
-## Implementation
+## My engineering contributions
 
-The OpenClaw fork contains custom local engineering and tools, including a GitHub CLI workflow, opt-in oversight hook, CI, secret checks, drift reporting, and deployment-record tooling. Eight of nine fork PRs in the evidence inventory were merged; one was closed without merge. A separate fork PR records reconciliation of host-only commits. This is fork engineering and does not imply upstream acceptance.
+I designed repository workflows, directed and reviewed changes, reported upstream issues, and coordinated work across worktrees and contributors. GitHub account and co-author metadata are attribution signals, not proof of unaided authorship of every line.
 
-The owner also reported issues to upstream OpenClaw. The evidence found no owner-authored upstream PR in the queried search. Issue #158936 led to a separate contributor-authored upstream PR; issue #202772 led to a limited upstream retry change. Other open reports remain distinct and do not establish fixes.
+## AI-assisted implementation
 
-The public `job-scoring-engine` repository provides an example of sanitized, product-focused open-source engineering, with a test workflow and README describing synthetic data and omitted application workflow.
+Implementation was substantially AI-assisted with Claude Code and Codex. I specified requirements, coordinated agent work, reviewed diffs and CI, and managed repository operations. This is not a claim of unaided coding proficiency.
 
-## My contributions
+## Technologies & methodologies
 
-The owner designed, specified, directed, reviewed, and operated the work. GitHub account authorship records are not sufficient to assign line-level human versus AI authorship.
+Git, GitHub issues and pull requests, GitHub Actions, the `ghx` command-line workflow, worktrees, CI, secret checks, drift reporting, and deployment-record tooling.
 
-## AI agent contributions
+## Significant engineering decisions (incl. rejected approaches)
 
-Implementation was substantially AI-assisted using Claude Code and Codex. Some repository records explicitly identify co-authors or agent work; contribution is not attributed solely to the owner or solely to AI.
-
-## Technologies
-
-Git, GitHub PRs/issues, GitHub Actions, command-line tooling, CI, secret checks, repository drift and deployment records.
-
-## Key decisions
-
-Track fork PRs separately from upstream reports; make oversight hooks opt-in; use CI for deterministic regression checks; do not infer deployment from a commit or PR merge.
+The private OpenClaw fork contains custom engineering, including a GitHub CLI workflow, opt-in oversight hook, CI, secret checks, drift reporting, and deployment records. Eight of ten fork PRs in the historical inventory were merged; #1 and #9 closed without merge. These remain private fork work, not upstream acceptance. The public Job Scoring Engine is a separate sanitized project. Upstream issue #158936 was followed by a contributor-authored fix PR; #202772 led to a limited retry change. No owner-authored upstream PR was found in the queried inventory. Worktrees were used to isolate concurrent changes and reduce cross-branch interference; Actions results were interpreted for the specific revision tested.
 
 ## Security & reliability
 
-The public case study omits local host details and private repository paths. Secret checks and safe workflow docs are documented features, not a guarantee that no secret has ever existed in history. No exploit details are included.
+The private fork, hosts, paths, and operational tooling are not linked. Secret checks are documented tools, not a guarantee that no secret ever existed in history. Opt-in hooks and CI provide bounded signals, not production health guarantees.
 
-## Testing & evaluation
+## Testing methodology
 
-For Intelligence Lab, PR #2 CI succeeded on the merge commit and PR #3's latest listed CI run succeeded at its checked SHA. These are repository CI results; they do not establish current production health. The portfolio draft did not run repository tests.
+Intelligence Lab PR #2 CI succeeded on the merge commit; PR #3's latest listed run succeeded at its checked SHA. These are dated repository CI results, not tests run for this portfolio update or proof of live service health. Public Job Scoring Engine PR #1 (README and CI workflow) is merged; it does not establish a feature contribution.
 
-## Verified results
+## Measurable outcomes (dated)
 
-The supplied PR inventory records fork PR #5 (GitHub engineering layer), #8 (follow-up), #10 (drift), #11 (reconciliation), #12 (stabilization), and #17 (skipped-run metrics) as merged. The fork activity is **merged** where listed. Upstream code authorship by the owner is **Not evidenced**.
+The historical PR inventory through Nov 2026 lists eight of ten selected private-fork PRs merged; #1 and #9 closed without merge, and no owner-authored upstream PR in the queried search. For Flagler, the inventory lists 47 merged PRs (#2–26, #28–42, #45–51); #27, #43, and #44 closed unmerged. These counts describe the supplied inventory and date range, not total engineering output.
 
-## Failed experiments & lessons
+## Current implementation status
 
-Fork PR #9 closed without merge. A separate upstream report's partial fix did not resolve every rollback behavior. Lesson: preserve merge status and scope of fix precisely.
+The public Job Scoring Engine is **committed**; PR #1 (README and CI workflow) is **merged**. Selected private-fork changes are **merged** in that private repository. Current runtime status of private tooling is not verified. Upstream fixes were authored by other contributors.
 
-## Current status
+## Limitations
 
-Fork PRs (private repository, not public) and the public job-scoring-engine repo are **committed**/**merged** as recorded. Private-repository runtime status is **Not evidenced** here.
+The inventory is selective and does not include every review comment or PR. CI success applies to the tested revision only. Search results do not prove the absence of inaccessible or deleted upstream discussions.
 
-## Limitations & future work
+## Supporting public evidence
 
-The inventory does not include every review comment or full PR trail. CI success is not production verification. Search results do not prove the absence of inaccessible or deleted upstream discussions.
+- [Public Job Scoring Engine](https://github.com/cjn119-ui/job-scoring-engine) and [merged PR #1](https://github.com/cjn119-ui/job-scoring-engine/pull/1)
+- [Upstream issue #158936](https://github.com/openclaw/openclaw/issues/158936) and [contributor-authored fix PR #158954](https://github.com/openclaw/openclaw/pull/158954)
+- [Upstream issue #202772](https://github.com/openclaw/openclaw/issues/202772) and [limited retry PR #203024](https://github.com/openclaw/openclaw/pull/203024)
 
-## Competencies demonstrated
+## Potential practical applications
 
-GitHub workflow design, repository governance, CI integration, issue reporting, evidence-based release status, and AI-assisted engineering direction.
-
-## Public evidence
-
-- OpenClaw fork and its PRs: private repository (not public); PR numbers are cited as inventory only.
-- [Public job-scoring-engine repository](https://github.com/cjn119-ui/job-scoring-engine)
+These practices can help teams isolate concurrent work, preserve CI evidence, keep private and upstream contributions distinct, and make release claims traceable to a revision.

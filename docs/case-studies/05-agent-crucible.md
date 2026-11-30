@@ -1,95 +1,82 @@
-# Agent Crucible: bounded builder and challenger experiments
+# Agent Crucible: bounded adversarial evaluation
 
-## Problem
+## Problem addressed
 
-Model-generated fixes need evaluation against requirements that are not fully visible to the builder. Ordinary example tests can miss regressions, while model-written tests can be invalid, incomplete, or tailored to the candidate.
+Model-generated fixes can pass ordinary examples while missing behavioral mismatches. Model-written tests can also be invalid or tailored to a candidate. Crucible tested a bounded builder/challenger method against held-out reference behavior.
 
-## Why it mattered
+## Design requirements & constraints
 
-The pilot asked a narrow question: could a builder/challenger workflow find behavioral mismatches on a small set of controlled fixtures, and could test strength be measured with deliberately broken variants? It was designed as an experiment, not as a production assurance service.
+- Use isolated fixtures and a held-out reference implementation.
+- Have one agent propose a change and another generate adversarial tests.
+- Validate generated tests against the reference oracle.
+- Run deterministic differential fuzzing over bounded seeded inputs.
+- Separate candidate lessons from mechanically verified lessons; keep the pilot unscheduled and away from live systems.
 
-## Requirements & constraints
-
-- Use isolated, small fixtures with a held-out reference implementation.
-- Have a builder propose a change and a challenger generate adversarial tests.
-- Validate challenger tests against the reference oracle.
-- Run deterministic differential fuzzing on seeded, bounded inputs.
-- Separate candidate lessons from mechanically verified lessons.
-- Keep the pilot unscheduled and away from live systems.
-
-## Architecture
+## System architecture (Mermaid)
 
 ```mermaid
 flowchart TD
-    Fixture[Small fixture and contract] --> Builder[Builder proposes candidate]
-    Reference[Held-out reference oracle] --> Verify[Oracle validation]
-    Challenger[Challenger writes tests] --> Verify
+    Fixture[Fixture and contract] --> Builder[Builder candidate]
+    Oracle[Held-out reference] --> Validate[Validate challenger tests]
+    Challenger[Adversarial test author] --> Validate
     Builder --> Candidate[Candidate implementation]
-    Verify --> Tests[Visible and valid tests]
-    Candidate --> Tests
+    Validate --> Checks[Valid tests]
+    Candidate --> Checks
     Candidate --> Fuzz[Seeded differential fuzz]
-    Reference --> Fuzz
-    Tests --> Ledger[Append-only run events]
+    Oracle --> Fuzz
+    Checks --> Ledger[Run event ledger]
     Fuzz --> Ledger
-    Ledger --> Scoreboard[Derived pilot scoreboard]
+    Ledger --> Scoreboard[Derived scoreboard]
 ```
 
-## Implementation
+Illustrative evaluation flow, not a captured run trace.
 
-The harness used Claude Sonnet to propose fixes on safe fixtures and Codex to create adversarial tests. It ran visible tests, oracle-validated tests, and deterministic differential fuzz against a held-out reference in isolated temporary copies. Five fixtures included three seeded synthetic tasks and two replays of pure functions extracted from a historical incident. The pilot recorded events and derived a role-specific scoreboard. Scheduling was intentionally off.
+## My engineering contributions
 
-Across five scored runs, the report records 67 of 71 listed broken variants killed, three invalid tests, and one voided run due to an oracle/spec contradiction. A symptoms fixture had 374 mismatches among 4,000 v1 fuzz cases and zero among 4,000 recorded v2 cases after revision. Those are fixture-bounded results, not generalized defect-detection rates.
+I directed the experiment, reviewed what the evidence could support, and maintained the distinction between test-strength scores and claims about real defects. Commit metadata identifies my account as author with Claude Sonnet co-author metadata; it does not establish who typed individual lines.
 
-## My contributions
+## AI-assisted implementation
 
-I directed the experiment and reviewed what the evidence could support. Repository commit metadata identifies my account as author of harness commits, with Claude Sonnet co-author metadata. The artifacts do not establish which individual lines were typed by the owner.
+AI-assisted implementation: Claude Sonnet proposed candidate fixes and Codex generated adversarial tests. The pilot report does not show that Codex added value beyond fuzzing: it caught zero oracle-confirmed defects in the scored summary.
 
-## AI agent contributions
+## Technologies & methodologies
 
-Claude Sonnet proposed candidate fixes; Codex generated adversarial tests. Both substantially assisted with the broader AI engineering work. The experiment records their roles, but does not establish that Codex added value beyond fuzzing in this pilot: it caught zero oracle-confirmed defects in the scored summary.
+Python; pytest; held-out reference functions; isolated fixture copies; deterministic differential fuzzing; mutation variants; append-only JSONL run records; derived Markdown scoreboard.
 
-## Technologies
+## Significant engineering decisions
 
-Python; pytest; deterministic differential fuzzing; held-out reference implementations; isolated fixture copies; append-only JSONL run records; derived Markdown scoreboard; Claude Sonnet; Codex.
-
-## Key decisions
-
-- Keep the reference oracle hidden from the builder.
-- Validate generated tests against the oracle before counting them.
-- Compare outputs over fixed seeded samples rather than claim exhaustive exploration.
-- Record invalid tests and voided runs rather than silently counting them as successes.
-- Promote lessons only when supported by a valid oracle test or deterministic measurement.
+- Keep the reference oracle hidden from the builder and validate challenger tests against it before scoring.
+- Use fixed seeded samples instead of implying exhaustive exploration.
+- Record invalid tests and voided runs explicitly.
+- Promote lessons only when supported by an oracle-validated test or deterministic measurement.
+- Void a run when the oracle and specification conflict; do not force a score from inconsistent ground truth.
 
 ## Security & reliability
 
-The experiment used safe fixtures and did not touch live systems. Its isolation and oracle checks improve the quality of the measured experiment but do not prove the oracle/specification is complete or unbiased. A voided run demonstrates that the oracle/specification itself can be inconsistent.
+The pilot used safe fixtures and did not touch live systems. Isolation and oracle checks improve the experiment’s validity but cannot establish that an oracle or specification is complete or unbiased. A voided run demonstrates that ground truth itself can be inconsistent.
 
-## Testing & evaluation
+## Testing methodology
 
-The harness and pilot were **tested** historically. The source includes five fixtures, seeded fuzz manifests, run events, and a scoreboard. Metrics are based on five scored runs plus one voided run. No tests were run while preparing this case study, and the runtime scoreboard is historical generated state rather than evidence of an active service.
+The harness compared candidate and reference behavior on visible tests, oracle-validated adversarial tests, seeded fuzz cases, and deliberately broken variants. The scores apply only to the listed fixtures, variants, and seeds. Tests were not re-run for this case study revision.
 
-## Verified results
+## Measurable outcomes (dated)
 
-- **implemented / committed / tested:** the bounded harness, fixtures, report, and recorded run artifacts exist in the private OpenClaw repository.
-- The report records 67/71 deliberately broken variants killed and a v1-to-v2 mismatch reduction on one bounded fixture.
-- The pilot does not establish a model’s real-world defect detection rate or production safety.
+- A model-proposed fix passed visible tests, but seeded fuzz found 374 mismatches in 4,000 cases; after revision, the recorded sample had 0 mismatches in 4,000. This is fixture-bounded, not exhaustive.
+- One run was voided because the oracle and specification contradicted each other. In scored runs, Codex caught zero oracle-confirmed defects beyond fuzzing; that negative result is retained.
+- In the Nov 16, 2026 five-run pilot, 67 of 71 listed mutants were killed. Three generated tests were invalid; mutant kill rate is not real-defect recall.
 
-## Failed experiments & lessons
+## Current implementation status
 
-One run was voided because the oracle and specification contradicted each other. Three challenger tests were invalid. The builder’s first version failed one scored fixture, found by fuzzing, while the challenger caught no oracle-confirmed defect in the summary. One mutation survivor remained. These results show why invalid test generation, oracle quality, and negative findings belong in the report.
+The harness and fixtures are **implemented**, **committed**, and **tested** as a historical pilot. Scheduling was intentionally off. No active evaluation service or deployment is evidenced.
 
-## Current status
+## Limitations
 
-The harness is **implemented**, **committed**, and **tested** as a historical pilot. It is not shown as **deployed** or operationally active; scheduling is intentionally off. No broader model leaderboard or ongoing evaluation service is evidenced.
+Five scored runs on small fixtures do not establish general model reliability, real-world defect recall, broad adversarial coverage, or production safety. Mutation counts score deliberately broken variants, not naturally occurring defects. Codex’s incremental value over fuzzing was not demonstrated.
 
-## Limitations & future work
+## Supporting public evidence
 
-Five scored runs over small single-function fixtures do not support general model rankings, a probability of catching defects, broad adversarial coverage, or claims that lessons improved later performance. Codex’s incremental value over plain fuzzing was not demonstrated. Broader held-out tasks and repeated independent evaluation would be needed to test those hypotheses.
+The harness and pilot artifacts are in a private repository; no public Crucible implementation link is available.
 
-## Competencies demonstrated
+## Potential practical applications
 
-Evaluation design; test-oracle validation; mutation testing; differential fuzzing; experiment reporting; invalid-result accounting; cautious interpretation of small-sample metrics; AI-assisted workflow design.
-
-## Public evidence
-
-- The Crucible implementation and pilot artifacts are in a **private repository (not public)**. No public Crucible repository, PR, or issue was identified in the supplied public inventory.
+This method can help teams compare candidate changes against a frozen reference on well-scoped pure functions, provided they report invalid cases, oracle limits, and sample boundaries.

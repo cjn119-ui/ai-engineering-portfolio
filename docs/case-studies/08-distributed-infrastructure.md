@@ -1,75 +1,65 @@
-# Distributed agent infrastructure
+# Distributed agent infrastructure and recovery
 
-## Problem
+## Problem addressed
 
-Agent workloads and recovery data spanned multiple machines, creating coordination, backup, and availability concerns.
+Agent workloads, scheduling, and recovery data spanned a primary host, paired client, and recall node. The design needed clear ownership and recoverability without implying automatic failover.
 
-## Why it mattered
+## Design requirements & constraints
 
-The topology needed clear primary and recovery roles, safe remote access, and evidence-based backup claims without implying automatic failover.
+Keep hostnames, addresses, paths, and credentials private. Distinguish historical operational checks from present state. Avoid concurrent polling owners and distinguish a scratch restore from full disaster recovery.
 
-## Requirements & constraints
-
-Sanitize all addresses and machine identifiers. Distinguish dated operational reports from present-day checks. Do not expose secrets or claim universal recoverability.
-
-## Architecture
+## System architecture (Mermaid)
 
 ```mermaid
 flowchart LR
-  O[Primary gateway] -->|secure tunnel| M[Paired client and recovery]
-  O --> D[Recall and encrypted recovery copy]
-  S[Schedulers and watchdogs] --> O
-  B[Offsite snapshots] --> R[Scratch restore verification]
+  O[Primary host] --> M[Paired client]
+  O --> D[Recall node]
+  S[Scheduled services] --> O
+  B[Offsite snapshots] --> R[Scratch restore checks]
 ```
 
-## Implementation
+Illustrative system diagram; not a captured production trace.
 
-Records describe a primary gateway, paired Mac client/recovery node, and recall node recovery copy. The Mac primary gateway was retired in October. No automatic gateway failover was found; simultaneous polling by two gateways had caused conflicts and duplicate sends. A Nov 25 scratch restore drill checked an offsite snapshot of 8,329 files / 4.7 GB and global plus 12 agent database exports; integrity and manifest/row-count checks passed. Full schema replay requires SQLite-vec (a dependency of OpenClaw's own database; no vector retrieval is claimed in this portfolio). Legacy unmarked snapshots were not pruned. Recall node redundancy was only partial: a refresh script existed, but owner-run refresh was pending; weekly verification was proposed.
+## My engineering contributions
 
-## My contributions
+I directed topology and recovery requirements, operated the infrastructure, coordinated backup verification, and made the single-owner polling decision after conflicts and duplicate sends. Records do not assign every implementation change to one author.
 
-The owner directed the infrastructure design and operated it. The source record does not assign every infrastructure change to a specific author.
+## AI-assisted implementation
 
-## AI agent contributions
+Infrastructure changes and investigations were substantially AI-assisted with Claude Code and Codex under my direction. I reviewed operational evidence and made the recovery and rollback decisions; no unaided coding claim is made.
 
-Implementation was substantially AI-assisted using Claude Code and Codex. Operational notes credit agent investigation/deployment in places; exact contribution per component is not evidenced.
+## Technologies & methodologies
 
-## Technologies
+Multi-host agent operations, encrypted snapshots, and manifest/hash plus database-integrity checks. Messaging integrations supported scoped alerting.
 
-OpenClaw, SQLite, offsite snapshots, watchdogs.
+## Significant engineering decisions (incl. rejected approaches)
 
-## Key decisions
-
-Use one primary gateway role and explicit recovery tiers; avoid concurrent ownership of the same polling integration. Keep verification cadence proposals separate from completed drills.
+The Mac gateway role was retired in October 2026; a dated topology record describes Oracle as primary and the Mac as paired recovery/client. Duplicate polling of a shared alert channel caused conflicts and duplicate sends, so concurrent polling was rejected. System Gardener's signed run-now guard was deployed Nov 29, but its request still awaited owner tap; end-to-end approval remained pending. Readiness alerts were documented as firing after three consecutive failures and on recovery, with alert-only behavior and no restart. An inefficient watcher without delivery was replaced by a deterministic watcher.
 
 ## Security & reliability
 
-The topology is generalized to protect operational identifiers. A restore drill on scratch data does not prove every backup tier is current or restorable. A run-now guard and signed authorization are documented separately; they do not establish that scheduler execution itself runs as root.
+The topology is generalized to omit operational identifiers. No automatic gateway failover is evidenced. Redundancy work was partially complete in the dated record. Alerting and signed authorization do not prove recovery actions ran successfully.
 
-## Testing & evaluation
+## Testing methodology
 
-The Nov 25 scratch restore drill reported hash and row-count matches and SQLite integrity success. No live infrastructure, tunnel, scheduler, or backup check was run for this draft.
+On Nov 25, 2026, a scratch restore checked the offsite snapshot manifest and hashes, row counts for the global database and 12 agent database exports, and SQLite integrity. The check did not include full application-level recovery. No live infrastructure, scheduler, alert delivery, or current backup check was performed alongside this dated restore record.
 
-## Verified results
+## Measurable outcomes (dated)
 
-Historical restore evidence supports one dated scratch drill. Current availability, backup freshness, and failover readiness are **Not evidenced**.
+The Nov 25 scratch restore covered 8,329 files (4.7 GB) and the global plus 12 agent database exports. Manifest/hash, row-count, and SQLite integrity checks passed in that drill only.
 
-## Failed experiments & lessons
+## Current implementation status
 
-Dual gateway polling produced conflicts/duplicate sends. The records support explicit ownership and alerting, not automatic failover.
+Topology and restore are **historically operational** based on dated records. The scratch restore was **tested**. Recall redundancy was partially implemented; refresh and weekly verification were not completed in the evidence. Current topology and backup freshness are unverified.
 
-## Current status
+## Limitations
 
-Topology and restore details are historical operational records. Current live topology is **Not evidenced**; recall node redundancy was partly implemented with refresh pending.
+The drill does not establish that every backup tier is current or recoverable. Application-level recovery was not fully exercised. No automatic failover, complete recovery rehearsal, or Nov 30 runtime check is evidenced.
 
-## Limitations & future work
+## Supporting public evidence
 
-SQLite-vec (a dependency of OpenClaw's own database; no vector retrieval is claimed in this portfolio) is needed for full schema replay; legacy snapshot pruning, broader restore drills, and a verified recall node refresh remain gaps. No present runtime query was performed.
+- No public repository or sanitized restore artifact is included here.
 
-## Competencies demonstrated
+## Potential practical applications
 
-Distributed-system role design, recovery planning, backup verification, operational boundaries, and reliability documentation.
-
-## Public evidence
-
-- OpenClaw fork: private repository (not public).
+The role separation, single-owner polling, and manifest-backed scratch restore pattern can help small distributed agent systems plan recovery without overstating high availability.

@@ -1,79 +1,63 @@
-# Small commercial and workflow products
+# TRO Intelligence and digital workflow products
 
-## Problem
+## Problem addressed
 
-Several spreadsheet and content tools were built to address practical HR, leave, and content-production workflows. Product artifacts and user reports need to be separated from verified sales and customer outcomes.
+HR, leave, and content workflows need usable records, repeatable calculations, and clear packaging. Product artifacts and owner-reported publication or sales must remain distinct from independently verified customer outcomes.
 
-## Why it mattered
+## Design requirements & constraints
 
-Operational correctness and packaging are meaningful product work, but workbook scenario coverage is not the same as cross-platform compatibility or market validation.
+Use aggregate evidence only. Do not publish personal or customer records. Treat workbook scenario coverage as bounded; it does not prove cross-platform compatibility, legal compliance, or market validation.
 
-## Requirements & constraints
-
-Aggregate only. Do not publish personal application records, employer names, customer data, or unsupported sales claims. Treat seller publication and sales evidence according to its source.
-
-## Architecture
+## System architecture (Mermaid)
 
 ```mermaid
 flowchart LR
   R[Workflow requirements] --> W[Workbook or reference logic]
   W --> S[Scenario validation]
-  S --> A[Buyer-facing files and listing assets]
+  S --> A[Buyer-facing files]
   A --> M[Market evidence]
 ```
 
-## Implementation
+## My engineering contributions
 
-- **Employee compliance tracker:** Excel 365 and LibreOffice workbook variants and listing assets. The documented v7 capacity was 200 requirement rows and 20,000 training/report rows; a disposable scenario generated 17,710 report rows. Posting was owner-reported; listing contents were not independently checked.
-- **Onboarding/offboarding tracker:** eight-tab tracker editions and buyer PDFs. The evidence records a max-load test that omitted 3,000 tasks and showed Missing for 50 flows; this is a known limit. Listing and bundle publication were owner-reported.
-- **PTO and leave tracker:** Python reference implementation and Excel workbook scenarios. Evidence records 3 reference tests passed and nine disposable Excel scenarios across 90 active-employee balances matching the reference within 1e-8. One Etsy sale was owner-reported; amount and ongoing sales are **Not evidenced**.
-- **Instagram post studio:** offline React/TypeScript composer with PNG export and browser-local storage. Hosted usage or customers are **Not evidenced**.
-- Other research and product-service concepts remained proposed or paused; this case study does not present them as validated offers.
+I supplied product direction and clarified publication status in project records. The build and QA work involved AI agents, but the exact contribution split for each artifact is not fully established.
 
-## My contributions
+## AI-assisted implementation
 
-The owner provided product direction and clarified publication status in project records. Exact contribution for each workbook artifact is not fully recorded.
+Implementation and QA were substantially AI-assisted with Claude Code and Codex where recorded. I defined requirements, directed work, reviewed scenarios, and reported publication; this is not a claim of unaided coding proficiency.
 
-## AI agent contributions
+## Technologies & methodologies
 
-Implementation and QA were substantially AI-assisted with Claude Code and Codex where project records attribute them. The owner designed, specified, directed, reviewed, and operated the work. No claim of unaided coding proficiency is made.
+TRO Intelligence employee compliance and onboarding/offboarding trackers, Excel 365, LibreOffice, native Google Sheets, Python reference logic, React/TypeScript post studio, and buyer-facing PDFs and images.
 
-## Technologies
+## Significant engineering decisions (incl. rejected approaches)
 
-Excel 365, LibreOffice, Google Sheets, Python reference logic, React, TypeScript, IndexedDB/browser storage, PDF and image assets.
-
-## Key decisions
-
-Use reference logic and disposable workbook copies for scenario checks. Keep reported listing publication and one reported sale distinct from independent storefront verification or revenue accounting.
+The compliance tracker documents capacity of 200 requirement rows and 20,000 training/report rows; a disposable scenario generated 17,710 report rows. The onboarding/offboarding tracker has an eight-tab edition and buyer PDFs; a max-load test omitted 3,000 tasks and showed Missing for 50 flows in the Sheets edition. The PTO reference suite recorded 3 passing tests, and nine disposable Excel scenarios across 90 active-employee balances matched the Python reference within 1e-8. An Instagram Post Studio is an offline composer with PNG export and browser-local storage. The known max-load and paste-validation limits are retained as constraints rather than represented as passed acceptance.
 
 ## Security & reliability
 
-No customer records are reproduced. The evidence notes unresolved compatibility and input-validation risks, including invalid pasted values in Sheets and an omitted-task limit in a max-load scenario.
+No customer records or uninspected screenshots are included. Invalid pasted values remain a Sheets risk; package/version reconciliation and some compatibility checks are outstanding. Tracker listing publication was owner-reported, not independently checked. A single Etsy sale was owner-reported on Oct 19, 2026; no revenue amount is evidenced.
 
-## Testing & evaluation
+## Testing methodology
 
-Scenario evidence is cited per product above. It does not establish Windows Excel, Sheets, and Numbers compatibility across all workflows; those gaps are explicitly recorded.
+Evidence consists of scenario testing against disposable copies and, for PTO, comparison with Python reference calculations. These checks do not cover every Excel, Sheets, Windows, or Numbers workflow. Tests were not re-run for this portfolio revision.
 
-## Verified results
+## Measurable outcomes (dated)
 
-Workbook scenario results and capacity figures are documented. Publication and sale details remain owner-reported, not independently verified. Revenue totals, conversion, and ongoing sales are **Not evidenced**.
+The v7 evidence dated Nov 30, 2026 shows, the compliance workbook documented capacity of 200 requirement rows and 20,000 training/report rows; a disposable scenario generated 17,710 report rows. The onboarding Sheets max-load scenario omitted 3,000 tasks and showed Missing for 50 flows. - **PTO workbook parity:** nine scenarios compared 90 balances within 1e-8 of a Python reference. These are documented capacity and test results, not user or sales metrics.
 
-## Failed experiments & lessons
+## Current implementation status
 
-The onboarding tracker max-load scenario omitted tasks; the Sheets version showed Missing states for 50 flows. Fixes and broader acceptance status are **Not evidenced**. The lesson is to treat stress limits as product constraints, not hide them behind nominal capacity.
+The trackers and post studio are **implemented**; scenario testing is documented. Selected listing and bundle publication is **reported by owner**; live listing contents and customer downloads are not independently verified. Commercial validation is unverified.
 
-## Current status
+## Limitations
 
-Products are **implemented** with scenario testing documented. Selected Etsy publication is **reported by owner**; external verification is **Not evidenced**. Commercial validation is **Not evidenced**.
+Compatibility remains incomplete, and workbook behavior differs by platform. Listing contents, package versions, conversion, revenue totals, and repeat sales are not independently verified. No screenshots are published because the available captures were not inspected for personal information.
 
-## Limitations & future work
+## Supporting public evidence
 
-Verify currently published files, resolve package/version reconciliation, and test target platform compatibility before claims of customer readiness. No buyer conversion or revenue evidence is available beyond one owner-reported sale.
+- No public repository or sanitized product artifact is linked. No private repository or uninspected screenshot is linked.
 
-## Competencies demonstrated
+## Potential practical applications
 
-Analytics-oriented workflow modeling, spreadsheet product design, scenario validation, cross-platform awareness, product packaging, and evidence-calibrated commercial reporting.
-
-## Public evidence
-
-Not evidenced. The supplied evidence does not establish public repositories for these products.
+These artifacts demonstrate spreadsheet-based compliance tracking, onboarding task generation, leave calculations, and lightweight content composition for small teams, subject to platform-specific validation.
