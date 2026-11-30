@@ -1,0 +1,13 @@
+{
+  "name": "ai-engineering-portfolio-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "check:built-links": "node scripts/check-built-links.mjs"
+  },
+  "devDependencies": {
+    "marked": "18.3.0",
+    "mermaid": "12.4.0"
+  }
+}

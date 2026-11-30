@@ -1,10 +1,10 @@
 # AI Engineering Portfolio
 
-**Christian Nunez · Analytics → AI engineering · June–November 2026**
+**Christian Nuñez · AI systems engineer · intelligent automation · applied analytics**
 
 Selected work, June–November 2026, across AI-enabled automation, agent orchestration, evaluation, reliability, and data products. I apply nested leave-one-year-out evaluation, source-quality checks, and statistical calibration to systems that need clear objectives, traceable evidence, bounded authority, and honest verification.
 
-> Built with Claude Code and Codex under my specifications, architecture, evaluation design, and review; ownership and verification are documented per case.
+> AI-assisted implementation: I designed, directed and reviewed the systems. Claude Code and Codex wrote substantial portions of the code; test runs were largely agent/CI-executed, and I reviewed key outcomes.
 
 ## Start here
 

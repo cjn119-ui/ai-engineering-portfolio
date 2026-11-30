@@ -32,7 +32,7 @@ Each category row summarizes a portfolio area. Capability rows map capability gr
 | Capability | Doc location | Status label | Note |
 |---|---|---|---|
 | Chief + specialist agents | [Case study](case-studies/01-openclaw-architecture.md) | implemented | Chief and specialist orchestration is described; current operation was not checked. |
-| Native Codex child delivery | [Case study](case-studies/01-openclaw-architecture.md) | Not documented | Evidence does not establish specifically native Codex child delivery. |
+| Native Codex child delivery | [Case study](case-studies/01-openclaw-architecture.md) | historically operational | One isolated Nov 16 run recorded child hooks, one completion wake-up, and parent resumption; separate Nov 18 run recorded parent result retrieval. General exactly-once delivery is not established. |
 | Task continuity / recovery | [Case study](case-studies/02-goal-director.md) | implemented | Leases, retry and recovery are covered across the linked cases. |
 | WebAuthn / platform auth | [Case study](case-studies/04-signed-approval-faceid.md) | tested | WebAuthn user verification is distinct from identity and SSH authorization. |
 | Risk-based approvals | [Case study](case-studies/04-signed-approval-faceid.md) | implemented | Risk gates are covered, but the tier design is not separately detailed. |
@@ -40,7 +40,7 @@ Each category row summarizes a portfolio area. Capability rows map capability gr
 | Fuzz / mutation / adversarial | [Case study](case-studies/05-agent-crucible.md) | tested | Historical pilot; finite fixtures do not establish general defect recall. |
 | MCP servers / custom integrations | [Case study](case-studies/06-persistent-memory.md) | implemented | Integrations described; current availability not checked. |
 | Cross-device sync | [Case study](case-studies/06-persistent-memory.md) | historically operational | Dated sync evidence; current live sync not checked. |
-| Memory dreaming + verified promotion | [Case study](case-studies/06-persistent-memory.md) | Not documented | Owner-gated promotion is described; Dreaming implementation and live status were not inspected. |
+| Memory dreaming + verified promotion | [Case study](case-studies/06-persistent-memory.md) | historically operational | Dreaming and evidence-gated promotion have implementation/test and historical scheduled-run evidence; latest recorded promotion job was skipped Nov 29, 2026. |
 | Gemini structured decision provider | [Case study](case-studies/07-model-routing-context.md) | prototyped | Experimental provider was removed after a failure-heavy trial. |
 | Ollama local inference | [Case study](case-studies/07-model-routing-context.md) | tested | Historical benchmark only; not promoted to production routing. |
 | Token optimization / inference benchmarks | [Case study](case-studies/07-model-routing-context.md) | tested | Dated experiments; no production performance claim. |
@@ -52,7 +52,8 @@ Each category row summarizes a portfolio area. Capability rows map capability gr
 | Trawl | [Case study](case-studies/12-data-extraction-leadforge-cash-radar.md) | committed | Code is committed; current collection was not verified. |
 | LeadForge | [Case study](case-studies/12-data-extraction-leadforge-cash-radar.md) | tested | Historical mocked suite; deployment and current activity are not evidenced. |
 | Cash Task Radar | [Case study](case-studies/12-data-extraction-leadforge-cash-radar.md) | paused | Paused; no active collection is claimed. |
-| Lobster deterministic workflows | [Case study](case-studies/03-autonomous-engineering.md) | Not documented | Relevant implementation is private, so no public technical evidence is linked. |
+| Lobster deterministic workflows | [Case study](case-studies/17-deterministic-workflows-lobster.md) | tested | Workflow/reporting components tested in parts; foundation shadow acceptance pending and no production promotion established. |
+| Integration inventory | [Integrations](integrations.md) | implemented | Public-safe summary distinguishes historical records, mocked tests, configuration, and unverified live access. |
 | TRO Intelligence | [Case study](case-studies/14-commercial-products.md) | implemented | Commercial tracker/product evidence is summarized; artifacts are not linked. |
 | Digital products | [Case study](case-studies/13-pdf-pipeline-and-publishing.md) | implemented | PDF and workbook artifacts; customer or publisher acceptance is not evidenced. |
 | PWAs | [Case study](case-studies/11-flagler-fishing.md) | deployed | Web deployment is evidenced; workflow results do not establish source-data freshness. |
@@ -65,4 +66,4 @@ Each category row summarizes a portfolio area. Capability rows map capability gr
 
 ## Coverage limits
 
-A documentation link does not imply current operation. Status is limited to the date and scope in the linked case. Cash Task Radar is a paused research prototype. Drafted Supabase changes were not applied; browser automation is not documented.
+A documentation link does not imply current operation. Status is limited to the date and scope in the linked case. Cash Task Radar is a paused research prototype. Supabase remains a tested prototype adapter without a verified production integration. Browser rendering adapter tests are mocked; end-to-end application execution is not verified.
