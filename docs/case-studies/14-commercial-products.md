@@ -1,14 +1,12 @@
-# TRO Intelligence and digital workflow products
+# Compliance and training products
 
-## Problem addressed
+Spreadsheet products for HR workflows: an employee compliance tracker, an onboarding and offboarding tracker, a PTO calculation suite, and an offline Instagram post composer. Practical things, built to be used by someone who is not me.
 
-HR, leave, and content workflows need usable records, repeatable calculations, and clear packaging. Product artifacts and owner-reported publication or sales must remain distinct from independently verified customer outcomes.
+## The limits are part of the product
 
-## Design requirements & constraints
+The onboarding tracker's max-load scenario omitted 3,000 tasks and showed Missing for 50 flows in the Sheets edition. Invalid pasted values remain a live risk in Sheets. Both are documented as constraints rather than dressed up as passed acceptance — a buyer who hits the ceiling should have read about it first.
 
-Use aggregate evidence only. Do not publish personal or customer records. Treat workbook scenario coverage as bounded; it does not prove cross-platform compatibility, legal compliance, or market validation.
-
-## System architecture (Mermaid)
+The PTO suite is the one with real parity evidence: nine disposable Excel scenarios covering 90 active-employee balances matched a Python reference within 1e-8.
 
 ```mermaid
 flowchart LR
@@ -18,46 +16,45 @@ flowchart LR
   A --> M[Market evidence]
 ```
 
-## My engineering contributions
+## Specification
 
-I supplied product direction and clarified publication status in project records. The build and QA work involved AI agents, but the exact contribution split for each artifact is not fully established.
+| Product | Detail |
+| --- | --- |
+| Compliance tracker | documented capacity 200 requirement rows, 20,000 training/report rows |
+| Onboarding/offboarding tracker | eight-tab edition with buyer PDFs |
+| PTO suite | Python reference logic plus workbook; 3 passing reference tests |
+| Post studio | React/TypeScript, offline composer, PNG export, browser-local storage |
+| Platforms | Excel 365, LibreOffice, native Google Sheets |
 
-## AI-assisted implementation
+## Evidence
 
-Implementation and QA were substantially AI-assisted with Claude Code and Codex where recorded. I defined requirements, directed work, reviewed scenarios, and reported publication; this is not a claim of unaided coding proficiency.
+| Date | Result | Scope |
+| --- | --- | --- |
+| 30 Nov 2026 | disposable scenario generated 17,710 report rows | against documented capacity |
+| 30 Nov 2026 | onboarding Sheets max-load omitted 3,000 tasks, Missing for 50 flows | known limit, retained |
+| — | PTO parity: nine scenarios, 90 balances, within 1e-8 of Python reference | disposable copies |
+| 19 Oct 2026 | one Etsy sale | owner-reported; no revenue amount evidenced |
 
-## Technologies & methodologies
+Capacity and test results. Not user or sales metrics.
 
-TRO Intelligence employee compliance and onboarding/offboarding trackers, Excel 365, LibreOffice, native Google Sheets, Python reference logic, React/TypeScript post studio, and buyer-facing PDFs and images.
+## What I did
 
-## Significant engineering decisions (incl. rejected approaches)
+I defined the requirements, gave product direction, reviewed the scenarios and reported publication status. The build and QA work involved AI agents — Claude Code and Codex where recorded — and the exact contribution split per artifact is not fully established.
 
-The compliance tracker documents capacity of 200 requirement rows and 20,000 training/report rows; a disposable scenario generated 17,710 report rows. The onboarding/offboarding tracker has an eight-tab edition and buyer PDFs; a max-load test omitted 3,000 tasks and showed Missing for 50 flows in the Sheets edition. The PTO reference suite recorded 3 passing tests, and nine disposable Excel scenarios across 90 active-employee balances matched the Python reference within 1e-8. An Instagram Post Studio is an offline composer with PNG export and browser-local storage. The known max-load and paste-validation limits are retained as constraints rather than represented as passed acceptance.
+## Limits
 
-## Security & reliability
+- Compatibility is incomplete and workbook behaviour differs by platform; these checks do not cover every Excel, Sheets, Windows or Numbers workflow.
+- Listing contents, package versions, conversion, revenue totals and repeat sales are not independently verified.
+- Tracker listing publication was owner-reported, not independently checked.
+- Package and version reconciliation is outstanding.
+- No screenshots are published, because the available captures were not inspected for personal information.
+- No customer records appear anywhere in this evidence.
+- Tests were not re-run for this revision.
 
-No customer records or uninspected screenshots are included. Invalid pasted values remain a Sheets risk; package/version reconciliation and some compatibility checks are outstanding. Tracker listing publication was owner-reported, not independently checked. A single Etsy sale was owner-reported on Oct 19, 2026; no revenue amount is evidenced.
+## Source
 
-## Testing methodology
+No public repository or sanitised product artifact is linked.
 
-Evidence consists of scenario testing against disposable copies and, for PTO, comparison with Python reference calculations. These checks do not cover every Excel, Sheets, Windows, or Numbers workflow. Tests were not re-run for this portfolio revision.
+## Where else this applies
 
-## Measurable outcomes (dated)
-
-The v7 evidence dated Nov 30, 2026 shows, the compliance workbook documented capacity of 200 requirement rows and 20,000 training/report rows; a disposable scenario generated 17,710 report rows. The onboarding Sheets max-load scenario omitted 3,000 tasks and showed Missing for 50 flows. - **PTO workbook parity:** nine scenarios compared 90 balances within 1e-8 of a Python reference. These are documented capacity and test results, not user or sales metrics.
-
-## Current implementation status
-
-The trackers and post studio are **implemented**; scenario testing is documented. Selected listing and bundle publication is **reported by owner**; live listing contents and customer downloads are not independently verified. Commercial validation is unverified.
-
-## Limitations
-
-Compatibility remains incomplete, and workbook behavior differs by platform. Listing contents, package versions, conversion, revenue totals, and repeat sales are not independently verified. No screenshots are published because the available captures were not inspected for personal information.
-
-## Supporting public evidence
-
-- No public repository or sanitized product artifact is linked. No private repository or uninspected screenshot is linked.
-
-## Potential practical applications
-
-These artifacts demonstrate spreadsheet-based compliance tracking, onboarding task generation, leave calculations, and lightweight content composition for small teams, subject to platform-specific validation.
+Small teams needing compliance tracking, onboarding task generation and leave calculations in tools they already have — subject to validating it on the platform they actually use.

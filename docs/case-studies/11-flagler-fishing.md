@@ -1,14 +1,20 @@
 # Flagler Fishing Report
 
-## Problem addressed
+A public report for anglers on the Flagler coast: weather, tides, advisories and historical catch evidence, resolved into a go / maybe / skip call. The hard part was not building it. The hard part was keeping it from promising more than the data can support.
 
-Anglers needed a local report combining weather, tides, advisories, and historical catch evidence without presenting uncertain associations as guaranteed forecasts.
+## The error that mattered most
 
-## Design requirements & constraints
+The original catch rates were wrong, and not by a little. They counted Type-A catch only, which undercounts what an angler actually experiences on a trip. Correcting the definition to personal Type A/B1/B2 catch at trip grain moved the historical ocean rate from .1303 to 585/931 = .6284, and inland from .1149 to 770/1,742 = .4420.
 
-Separate the NOAA MRIP survey model from an operational catch forecast. Preserve source freshness checks and last-good behavior. Treat hindcast frequency as sensitivity analysis, not forecast accuracy, and distinguish modeled suitability from catch probability.
+I considered group-inclusive outcomes and rejected them: proxy-row collisions and group attribution can mislabel who actually caught what, and a tidier number built on a mislabel is worse than an untidy honest one.
 
-## System architecture (Mermaid)
+These are historical dataset estimates. They are not forecasts, and the report does not present them as such.
+
+## What the model does and does not say
+
+The score is suitability guidance. It is not an individual's probability of catching a fish, and the report keeps that distinction visible rather than burying it in a footnote. Species with near-zero or negative skill are not dressed up as strong predictors.
+
+The seasonal hindcast is sensitivity analysis, not forecast accuracy. It failed its own gate in two inshore cells and I left that in the record rather than quietly dropping the cells.
 
 ```mermaid
 flowchart LR
@@ -19,50 +25,52 @@ flowchart LR
   E --> P[Pages report and PWA]
 ```
 
-## My engineering contributions
+## Specification
 
-I set product requirements and seasonal benchmark rules, contributed to the public repository, chose the catch-target definition, and interpreted evaluation and deployment evidence. Project records credit Claude Code and Codex for portions of shared logic, safety UI, accessibility, and native follow-up; exact line-level attribution is not established.
+| Parameter | Value |
+| --- | --- |
+| Historical sample | 2,673 non-proxy NOAA MRIP shore interviews, 2015–2025 |
+| QA reference count | 2,703 pre-proxy interviews |
+| Evaluation | nested leave-one-year-out, inner-fold L2 lambda selection |
+| Catch definition | personal Type A/B1/B2 at trip grain |
+| Live inputs | weather, tide, advisories |
+| Freshness guard | source checks with retry and last-good behaviour |
+| Stack | Python modelling, Node validation, GitHub Actions and Pages, PWA, Capacitor iOS |
 
-## AI-assisted implementation
+## Evidence
 
-Implementation was substantially AI-assisted with Claude Code and Codex under my direction. I specified, reviewed, and operated the work; this is not a claim of unaided coding proficiency.
+| Measure | Result | Scope |
+| --- | --- | --- |
+| `any_fish` | Brier 0.2252, skill 0.0861, AUC 0.6815 | n=2,673; 1,355 positives |
+| `whiting` | Brier 0.1258, skill 0.0562, AUC 0.7175 | n=2,673; 425 positives |
+| Hindcast, best-anywhere GO | 111/364 (30.5%) | 1,095 builds, 2025-10-01 to 2026-09-30 |
+| Hindcast, two inshore cells | 3/357 (0.8%) and 9/358 (2.5%) | below the 3% floor — a failed gate, retained |
+| Deploy workflow, 30 Nov 2026 | five latest runs succeeded | run success does not prove feed freshness |
+| Repository | 47 merged PRs (#2–26, #28–42, #45–51) | #27, #43, #44 closed unmerged |
 
-## Technologies & methodologies
+Reported metrics were not independently recomputed for this revision.
 
-Python statistical modeling, NOAA MRIP, Node validation, GitHub Actions and Pages, PWA, and Capacitor iOS. Evaluation used nested leave-one-year-out splits with inner-fold L2 lambda selection.
+## What I did
 
-## Significant engineering decisions (incl. rejected approaches)
+I set the product requirements and the seasonal benchmark rules, chose the catch-target definition, contributed to the public repository, and interpreted the evaluation and deployment evidence. The judgement calls that shaped this one were mine: which outcome to count, what the score is allowed to claim, and whether a failed gate stays visible.
 
-Catch labels were corrected to personal Type A/B1/B2 catch at trip grain. Group-inclusive outcomes were rejected because proxy-row collisions and group attribution could mislabel outcomes. The model score is suitability guidance, not an individual's catch probability. Other species with near-zero or negative skill were not presented as strong predictors. Hindcast results below the inshore cell floor were retained as a failed gate, not hidden.
+Claude Code and Codex wrote substantial portions of shared logic, safety UI, accessibility work and the native follow-up, under my direction. Line-level attribution is not established, and I am not claiming unaided coding proficiency.
 
-## Security & reliability
+## Limits
 
-The Pages workflow validates generated output and source freshness, with retry and last-good behavior recorded in source. Five latest workflow runs completed successfully on Nov 30, 2026; run success alone does not establish feed freshness. No direct NOAA freshness audit was performed for this draft.
+- Survey selection, interview-time proxying, survey weights and site-specific outcome validity all limit interpretation.
+- Model metrics are historical and were not recalculated here.
+- No direct NOAA freshness audit was performed for this draft.
+- Capacitor/iOS has simulator build and test records only — no physical-device, TestFlight or App Store verification, and no verified push delivery.
+- Many source catalogues are verified as sources, not integrated.
+- The Supabase migration is unapplied and unverified.
 
-## Testing methodology
+## Source
 
-Historical modeling used 2,673 non-proxy NOAA MRIP shore interviews from 2015–2025; QA reference count was 2,703 pre-proxy interviews. Evaluation used nested leave-one-year-out splits. Reported metrics below were not independently recomputed for this revision. The iOS/Capacitor project has simulator build and test records, but no physical-device or store-distribution verification.
-
-## Measurable outcomes (dated)
-
-Correcting the catch definition changed historical primary rates from .1303 to 585/931 = .6284 for ocean and from .1149 to 770/1,742 = .4420 inland. The older estimates used Type-A-only catch; the corrected outcome includes personal Type A/B1/B2 catch. These are historical dataset estimates, not forecasts.
-
-In the historical evaluation, `any_fish` had Brier 0.2252, Brier skill 0.0861, AUC 0.6815 (n=2,673; 1,355 positives). `whiting` had Brier 0.1258, skill 0.0562, AUC 0.7175 (n=2,673; 425 positives). A perfect-observation sensitivity hindcast covered 1,095 builds from 2025-10-01 to 2026-09-30: best-anywhere GO was 111/364 (30.5%); two inshore cells were 3/357 (0.8%) and 9/358 (2.5%), below the 3% floor. It is not forecast-accuracy evidence.
-
-## Current implementation status
-
-The public report is **deployed**; Pages API readback confirmed the site. Five latest workflow runs succeeded Nov 30, 2026, but feed freshness was not independently verified. Capacitor/iOS is **implemented** with simulator **tested** evidence; TestFlight, App Store, and physical-device notification delivery are not verified. Evidence inventory lists 47 merged PRs (#2–26, #28–42, #45–51); #27, #43, and #44 closed unmerged.
-
-## Limitations
-
-Survey selection, interview-time proxying, survey weights, and site-specific outcome validity limit interpretation. Model metrics are historical and not independently recalculated here. Many source catalogs are verified as sources, not integrated. Supabase migration is unapplied and unverified.
-
-## Supporting public evidence
-
-- [Live Flagler Fishing Report](https://cjn119-ui.github.io/flagler-fishing-report/)
+- [Live report](https://cjn119-ui.github.io/flagler-fishing-report/)
 - [Public repository](https://github.com/cjn119-ui/flagler-fishing-report)
-- [Merged PR #11: V5 catch forecast](https://github.com/cjn119-ui/flagler-fishing-report/pull/11), [PR #13: seasonal GO hindcast](https://github.com/cjn119-ui/flagler-fishing-report/pull/13), and [PR #18: preserve last-good API on validation failure](https://github.com/cjn119-ui/flagler-fishing-report/pull/18)
+- [PR #11: V5 catch forecast](https://github.com/cjn119-ui/flagler-fishing-report/pull/11) · [PR #13: seasonal GO hindcast](https://github.com/cjn119-ui/flagler-fishing-report/pull/13) · [PR #18: preserve last-good API on validation failure](https://github.com/cjn119-ui/flagler-fishing-report/pull/18)
 
-## Potential practical applications
+## Where else this applies
 
-The workflow demonstrates how local decision reports can combine public data, explicit freshness guards, calibrated interpretation, and a usable mobile web interface while preserving uncertainty.
+Any local decision product built on public data: explicit freshness guards, last-good behaviour when a feed misbehaves, and a calibrated claim that survives someone checking it.

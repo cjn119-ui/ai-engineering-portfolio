@@ -1,17 +1,16 @@
-# OpenClaw orchestration and operating architecture
+# OpenClaw orchestration
 
-## Problem addressed
+Eleven agents across twenty-odd workflows, with one rule doing most of the work: a task is not done because an agent says it is done. It is done when it returns evidence from the current cycle.
 
-Coordinate research, engineering, memory retrieval, scheduled work, and approval-gated actions across a chief agent, specialist agents, and paired devices. The system needed to track delegated work through delivery and verify completion from evidence.
+That sounds pedantic until you watch a coordinating agent close out work whose child never reported back.
 
-## Design requirements & constraints
+## How work moves
 
-- Keep the chief responsible for delegation, synthesis, and completion decisions; route bounded work to research and engineering specialists.
-- Collect child results and current-cycle evidence before closing work.
-- Preserve task state and handoffs across interruptions; prevent duplicate or stale work where mechanisms exist.
-- Keep owner authority for consequential actions. Paired devices do not imply automatic failover.
+A chief agent delegates bounded work to research and engineering specialists, then synthesises. It cannot close a cycle while child work is pending — the guard keeps the cycle open, collects child results on a later pass, and bounds how long a stale child can hold things up.
 
-## System architecture (Mermaid)
+Consequential actions stop at an owner approval gate. Paired devices exist, but pairing is not failover, and I have not built or claimed automatic gateway failover. The operating model assumes one active polling owner.
+
+Work fingerprints, leases and repository-state checks handle some stale and duplicate-work risk. Some, not all — separate workspaces and clear repository ownership do more for checkout conflicts than any lock I could write.
 
 ```mermaid
 flowchart TD
@@ -30,55 +29,55 @@ flowchart TD
 
 Illustrative workflow summary; it does not depict every OpenClaw component.
 
-## My engineering contributions
+## Child-session delivery, and what the runs actually showed
 
-I specified the operating model, delegation boundaries, owner-control requirements, and completion criteria; directed and reviewed implementation; and operated the system. I also reported selected upstream defects with reproducible evidence. Upstream reports are distinct from code authorship: no owner-authored upstream merge is evidenced. The fork’s child-result collection and current-cycle completion checks are fork-local changes.
+The native lifecycle spawns a child session, waits, wakes the parent, and lets the parent read the child thread history. A fork-local scope-exit overlay covers hook relay and completion delivery when the upstream plugin invocation scope closes too early.
 
-## AI-assisted implementation
+In an isolated live run on 16 Nov, child hooks succeeded, one completion wake-up was delivered, and the parent resumed. The wake-up carried a continuation event rather than the result, so the parent had to go and read thread history for it. A separate isolated run on 18 Nov recorded the parent retrieving and returning the child result.
 
-AI-assisted implementation: Christian Nuñez designed and directed the system, specified its boundaries, reviewed test evidence, and verified selected outcomes. Test runs were largely agent/CI-executed. Claude Code and Codex wrote substantial portions of the code and contributed investigation and documentation. Codex child-session behavior is described below with the scope of the observed run; it does not establish a general delivery guarantee.
+Two runs. That is what they establish and nothing more: not exactly-once delivery, not universal payload delivery, not automatic redelivery of old children.
 
-## Technologies & methodologies
+## Specification
 
-OpenClaw; chief/specialist delegation; Codex task handoffs; Git; SQLite-backed components; scheduled workflows; paired gateway and client/recovery devices; evidence-based completion.
+| Parameter | Value |
+| --- | --- |
+| Topology | chief agent delegating to research and engineering specialists |
+| Completion rule | current-cycle evidence, not an agent's assertion |
+| Pending children | block completion; collected on a later cycle; stale abandonment bounded |
+| Consequential actions | owner approval gate |
+| Failover | none; single active polling owner |
+| Stack | OpenClaw fork, Codex task handoffs, Git, SQLite-backed components, scheduled workflows |
 
-## Significant engineering decisions
+## Evidence
 
-- Pending child work blocks completion; collect child output before synthesis.
-- Use current-cycle evidence instead of accepting an agent’s completion assertion.
-- Separate workspaces and repository ownership guidance reduce checkout conflicts.
-- The operating model retained a single active polling owner and did not assume automatic failover.
+| Date | Result | Scope |
+| --- | --- | --- |
+| 16 Nov 2026 | child hooks succeeded, one completion wake-up delivered, parent resumed | one isolated run |
+| 18 Nov 2026 | parent retrieved and returned the child result | one isolated run |
+| 9 Oct 2026 | one reboot trace on a contributor's macOS startup-fix build: continuous operation, one process, no termination signal | that trace only; the contributor authored the fix |
+| 30 Nov 2026 | upstream activity audit found no owner-authored upstream PR | scoped search; not proof about inaccessible or deleted records |
 
-## Security & reliability
+## What I did
 
-Approval gates retain owner authority. Work fingerprints, leases, repository-state checks, and current-cycle checks address selected stale or duplicate-work risks. A fork-local cycle guard keeps work open while children are pending, collects child results on a later cycle, and bounds stale-child abandonment. This does not establish universal conflict freedom or current runtime health.
+I specified the operating model, the delegation boundaries, the owner-control requirements and the completion criteria, then directed and reviewed the implementation and operated the system. The evidence-based completion rule is the design decision I would defend hardest.
 
-## Native Codex child-result delivery
+I also reported upstream defects with reproducible evidence. Reporting a defect is not authoring a fix, and no owner-authored upstream merge is evidenced — the child-result collection and current-cycle checks are fork-local.
 
-The native lifecycle spawns a child session, waits for completion, wakes the parent, and lets the parent retrieve the child thread history. A fork-local scope-exit overlay covers hook relay and completion delivery when the upstream plugin invocation scope closes too early; a separate Chief cycle guard governs pending-child collection and completion. In an isolated live Chief-session run on Nov 16, child hooks succeeded, one completion wake-up was delivered, and the parent resumed. The wake-up carried a continuation event, so the parent needed thread history to obtain the result. A separate Nov 18 isolated run recorded the parent retrieving and returning the child result. These observations verify those runs only: general exactly-once delivery, universal payload delivery, and automatic redelivery of old children are not established.
+Claude Code and Codex wrote substantial portions of the code and contributed investigation and documentation. Test runs were largely agent- or CI-executed; I reviewed the outcomes.
 
-## Testing methodology
+## Limits
 
-Evidence consists of fork commits, project records, bounded tests, and dated operational traces. Tests and live services were not re-run for this portfolio revision. The records do not show one end-to-end evaluation spanning every agent and device.
+- The fork is not publicly inspectable.
+- Two isolated runs establish nothing about exactly-once semantics, broad workload reliability, or recovery across restart and rotation.
+- No automatic gateway failover, and no full end-to-end multi-device concurrency evaluation.
+- No single end-to-end evaluation spans every agent and device.
+- Tests and live services were not re-run for this revision; current runtime health is unverified.
 
-## Measurable outcomes (dated)
+## Source
 
-- On Oct 9, 2026, one reboot trace on a contributor’s macOS startup-fix build recorded continuous operation with one process and no termination signal. This verifies that trace only; the contributor authored the upstream fix.
-- On Nov 30, 2026, the upstream activity audit found no owner-authored upstream PR in its queried results. This is a scoped search result, not proof about inaccessible or deleted records.
+- [OpenClaw issue #158936](https://github.com/openclaw/openclaw/issues/158936) — startup-watchdog report; another contributor authored the fix.
+- [OpenClaw issue #202772](https://github.com/openclaw/openclaw/issues/202772) — SQLite rollback and maintenance-lease report; a related contributor fix addressed Doctor retry behaviour, not the whole issue.
 
-## Current implementation status
+## Where else this applies
 
-Fork-local orchestration changes are **committed**; selected changes are **merged** within the fork. Native child wake/resume and result retrieval were **historically operational** in isolated Nov 16 and 18 runs. Current deployment and runtime health are not **operationally verified**.
-
-## Limitations
-
-The custom fork is not publicly inspectable. The isolated runs do not establish exactly-once semantics, broad workload reliability, or recovery across restart and rotation. There is no demonstrated automatic gateway failover or full end-to-end multi-device concurrency evaluation.
-
-## Supporting public evidence
-
-- [OpenClaw issue #158936](https://github.com/openclaw/openclaw/issues/158936) — startup-watchdog report; the fix was authored by another contributor.
-- [OpenClaw issue #202772](https://github.com/openclaw/openclaw/issues/202772) — SQLite rollback and maintenance-lease report; a related contributor fix addressed Doctor retry behavior, not the entire rollback issue.
-
-## Potential practical applications
-
-This pattern applies to engineering support workflows that delegate bounded research or code tasks, require returned evidence, and reserve consequential decisions for a human reviewer.
+Engineering support workflows that delegate bounded work, need evidence back before anything closes, and keep consequential decisions with a person.
