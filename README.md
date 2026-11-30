@@ -4,7 +4,7 @@
 
 Selected work, June–November 2026, across AI-enabled automation, agent orchestration, evaluation, reliability, and data products. I apply nested leave-one-year-out evaluation, source-quality checks, and statistical calibration to systems that need clear objectives, traceable evidence, bounded authority, and honest verification.
 
-> AI-assisted implementation: I designed, directed and reviewed the systems. Claude Code and Codex wrote substantial portions of the code; test runs were largely agent/CI-executed, and I reviewed key outcomes.
+Implementation and tests were substantially written by AI coding agents (Claude Code, Codex); I defined the requirements and architecture, directed the work, and reviewed and accepted the results.
 
 ## Start here
 
@@ -22,7 +22,7 @@ Selected work, June–November 2026, across AI-enabled automation, agent orchest
 | System | What it demonstrates | Evidence status |
 | --- | --- | --- |
 | OpenClaw custom engineering | Multi-agent orchestration, bounded automation, signed approvals, and operational tooling around OpenClaw, an open-source AI-agent gateway | Custom fork work includes committed changes; not all capabilities are live-verified |
-| Goal Director and autonomous engineering | Evidence-based goal tracking and approval-gated repair proposals | Implemented, committed, tested; production autonomy is not established |
+| Goal Director and autonomous engineering | Evidence-based goal tracking and approval-gated repair proposals | Implemented, committed, tested; unattended autonomy is not established |
 | Agent Crucible | Builder/challenger experiments with held-out references and deterministic fuzzing | Historical pilot tested; not an operating evaluation service |
 | Persistent memory | Cited, review-gated memory capture and lexical retrieval | Historical operational verification; current availability not freshly checked |
 | Flagler Fishing Report | Public data-driven fishing decision PWA; 47 merged public PRs (#2–26, #28–42, #45–51; Oct 4–Nov 26, 2026) | Deployed; five latest Pages workflow runs succeeded Nov 30, 2026; feed freshness was not established by run status |
@@ -33,13 +33,13 @@ Selected work, June–November 2026, across AI-enabled automation, agent orchest
 - [job-scoring-engine](https://github.com/cjn119-ui/job-scoring-engine) — deterministic scoring from public job data, with evidence reports.
 - [flagler-fishing-report](https://github.com/cjn119-ui/flagler-fishing-report) — public First Coast fishing report PWA.
 - [pdf-book-pipeline](https://github.com/cjn119-ui/pdf-book-pipeline) — Python PDF generation and QA tooling.
-- [signed-approval-gate](https://github.com/cjn119-ui/signed-approval-gate) — standalone reference: agents cannot self-approve; approval requires an off-host SSH signature over the exact action and evidence hash, re-verified on every read. It is not the running production guard.
+- [signed-approval-gate](https://github.com/cjn119-ui/signed-approval-gate) — standalone reference: agents cannot self-approve; approval requires an off-host SSH signature over the exact action and evidence hash, re-verified on every read. It is not the running guard in the personal live system.
 
 Private systems are identified as **private repository (not public)**. Links point to public repositories, issues, and pull requests.
 
 ## How to read the claims
 
-Status words are used literally: a passing test does not establish deployment or production behavior. Historical operational verification is dated and is not a claim about present health. Missing evidence is labeled **Not documented**. See [methodology](docs/methodology.md) for details.
+Status words are used literally: a passing test does not establish deployment or live behavior. Historical operational verification is dated and is not a claim about present health. Missing evidence is labeled **Not documented**. See [methodology](docs/methodology.md) for details.
 
 ## Case studies
 
