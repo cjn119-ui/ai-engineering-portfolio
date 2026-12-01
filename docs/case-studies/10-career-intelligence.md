@@ -6,7 +6,7 @@ It does not apply to anything. Every application waits for me.
 
 ## How it works
 
-Postings come from public ATS sources, get normalised and deduplicated, and are tracked for closure so a dead listing stops resurfacing. Scoring is deterministic and rule-based — the same posting scores the same way twice, and the reasoning is recorded alongside the score.
+Postings come from public ATS sources, get normalized and deduplicated, and are tracked for closure so a dead listing stops resurfacing. Scoring is deterministic and rule-based — the same posting scores the same way twice, and the reasoning is recorded alongside the score.
 
 The design keeps two things apart that are easy to conflate: evidence about whether I qualify, and the decision about whether to apply. The first is something software can help with. The second is not.
 
@@ -15,7 +15,7 @@ The design keeps two things apart that are easy to conflate: evidence about whet
 | Parameter | Value |
 | --- | --- |
 | Sources | public ATS job boards |
-| Pipeline | normalise, deduplicate, track closure, score |
+| Pipeline | normalize, deduplicate, track closure, score |
 | Scoring | deterministic rule-based, reasoning recorded per posting |
 | Submission | none; human-approved preparation only |
 | Public fixtures | synthetic; no personal application records |

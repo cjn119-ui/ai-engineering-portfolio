@@ -22,6 +22,7 @@ Private project details are summarized without exposing private source, infrastr
 | Commercial products | Workbook products and commercial prototypes | mixed; publication claims are user-reported where specified | [14-commercial-products](case-studies/14-commercial-products.md) |
 | GitHub engineering | Repository oversight tooling and CI | fork-local; fork merges are distinguished from upstream | [15-github-engineering](case-studies/15-github-engineering.md) |
 | June–August activity | Reality Offset and creator tooling | selected committed history, Jul 26–Aug 28; no current operation claimed | [16-june-august-work](case-studies/16-june-august-work.md) |
+| Infrastructure and agent operations | Hybrid cloud and local nodes, tunnelled inference, scheduling, failure classification, access boundaries | mixed; dated operational evidence through Dec 1, 2026; current state not verified | [18-infrastructure-operations](case-studies/18-infrastructure-operations.md) |
 | Deterministic workflows | Lobster / Intelligence Lab workflow definitions, typed evidence, and approval checkpoints | Implemented and tested in parts; foundation shadow acceptance pending; no production promotion | [17-deterministic-workflows-lobster](case-studies/17-deterministic-workflows-lobster.md) |
 
 ## Integrations

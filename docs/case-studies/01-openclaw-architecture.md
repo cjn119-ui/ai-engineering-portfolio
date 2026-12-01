@@ -37,6 +37,8 @@ In an isolated live run on 16 Nov, child hooks succeeded, one completion wake-up
 
 Two runs. That is what they establish and nothing more: not exactly-once delivery, not universal payload delivery, not automatic redelivery of old children.
 
+The machines those agents run on, and the boundaries between them, are covered in [running AI agents across three machines](18-infrastructure-operations.md).
+
 ## Specification
 
 | Parameter | Value |
@@ -76,7 +78,7 @@ Claude Code and Codex wrote substantial portions of the code and contributed inv
 ## Source
 
 - [OpenClaw issue #158936](https://github.com/openclaw/openclaw/issues/158936) — startup-watchdog report; another contributor authored the fix.
-- [OpenClaw issue #202772](https://github.com/openclaw/openclaw/issues/202772) — SQLite rollback and maintenance-lease report; a related contributor fix addressed Doctor retry behaviour, not the whole issue.
+- [OpenClaw issue #202772](https://github.com/openclaw/openclaw/issues/202772) — SQLite rollback and maintenance-lease report; a related contributor fix addressed Doctor retry behavior, not the whole issue.
 
 ## Where else this applies
 

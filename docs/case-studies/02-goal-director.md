@@ -6,7 +6,7 @@ AI agents are quick to report progress, and I do not trust those reports. A goal
 
 It scores goals from defined signals and fresh evidence, coordinates dependencies against work already running, and hands out bounded actions — bounded in retries, action count, runtime and token use, because an unbounded agent with a goal is just an expensive loop.
 
-Generated work is bound to a candidate copy. Before anything is applied it is checked against allowed paths and rechecked against repository state, and non-fixture repositories need my authorisation.
+Generated work is bound to a candidate copy. Before anything is applied it is checked against allowed paths and rechecked against repository state, and non-fixture repositories need my authorization.
 
 Failures get sorted before anything reacts to them. A reproducible code failure is a different animal from a flaky test, a timeout or a broken environment, and treating them alike is how automation starts fixing things that were never broken.
 
@@ -26,7 +26,7 @@ Illustrative architecture based on documented components.
 
 ## The time it stopped
 
-During a historical acceptance exercise the host could not create the required sandbox. Unattended candidate execution stopped there. It did not proceed with weaker isolation, which is the behaviour I wanted and the only kind of evidence that the gate is real.
+During a historical acceptance exercise the host could not create the required sandbox. Unattended candidate execution stopped there. It did not proceed with weaker isolation, which is the behavior I wanted and the only kind of evidence that the gate is real.
 
 ## Specification
 
@@ -37,7 +37,7 @@ During a historical acceptance exercise the host could not create the required s
 | Bounds | retries, action count, runtime, token use |
 | Failure handling | reproducible code failures separated from flaky, timeout and environment failures |
 | Application | exact candidate binding, allowed paths, digest checks, rollback hooks |
-| Authorisation | owner signature required for non-fixture repositories |
+| Authorization | owner signature required for non-fixture repositories |
 | Stack | Python, pytest, SQLite-backed state, Git, deterministic metrics |
 
 ## Evidence
@@ -67,4 +67,4 @@ The implementation repository and its review records are private; there is no pu
 
 ## Where else this applies
 
-Internal backlogs that need evidence-weighted prioritisation, bounded automation, reproducible failure triage, and a person signing off before anything touches a repository.
+Internal backlogs that need evidence-weighted prioritization, bounded automation, reproducible failure triage, and a person signing off before anything touches a repository.

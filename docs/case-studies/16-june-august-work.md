@@ -6,7 +6,7 @@ This page is built from dated Git history and nothing else. Repository activity 
 
 ## What the history shows
 
-Commits on 26 Jul added a recommendation engine based on weight changes, with tracked score history. On 30 Jul, production tooling covering 30 products, white-background processing, an Etsy carousel, and an EPUB workflow for the Field Manual line — 30 is a tooling scope count, not a published catalogue.
+Commits on 26 Jul added a recommendation engine based on weight changes, with tracked score history. On 30 Jul, production tooling covering 30 products, white-background processing, an Etsy carousel, and an EPUB workflow for the Field Manual line — 30 is a tooling scope count, not a published catalog.
 
 From 31 Jul the learning engine took shape: schema and migrations, content experiment tracking, audience-language memory, analytics ingestion, derived metrics, weekly reporting, an approval ledger, a watchdog, a heartbeat CLI and OpenClaw wrappers.
 
@@ -27,7 +27,7 @@ flowchart LR
 | Date | Result | Scope |
 | --- | --- | --- |
 | 26 Jul – 20 Aug 2026 | continuous commit activity across the Reality Offset family | repository history only |
-| 30 Jul 2026 | production tooling describing 30 products in pipeline context | tooling scope count, not a verified catalogue or sales result |
+| 30 Jul 2026 | production tooling describing 30 products in pipeline context | tooling scope count, not a verified catalog or sales result |
 | 26–28 Aug 2026 | Pin Studio checkpoint and styling refactor | later item explicitly WIP |
 
 ## What I did
