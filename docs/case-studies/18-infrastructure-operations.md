@@ -10,14 +10,14 @@ The gateway runs on an ARM Linux VM in Oracle Cloud, as a system service. It is 
 
 An Apple M2 Mac is the engineering and local-inference node. It is a paired node, not the runtime. It serves the models the cloud machine cannot.
 
-A repurposed Dell laptop is the search and archive node. It makes no model calls by design. It exists to hold data and answer questions about it.
+A repurposed x86 Linux worker is the search and archive node. It makes no model calls by design. It exists to hold data and answer questions about it.
 
 The split follows what each machine is allowed to hold. The two jobs that do not need to be always-on, local inference and search, sit on hardware that was already in the house rather than on a second rented box.
 
 <figure class="diagram-figure" role="region" aria-label="Scrollable architecture diagram" tabindex="0">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="arch-title arch-desc" font-family="var(--mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace)">
   <title id="arch-title">Architecture: three owned machines, one external provider box, one approval gate</title>
-  <desc id="arch-desc">A rented cloud VM on ARM Linux sits at the center, running the gateway, the scheduler and 11 agents. A Mac reaches it over an SSH tunnel and sends inference back over a reverse tunnel, because the cloud node deliberately holds no Anthropic credential. A repurposed Linux laptop pulls an index from the cloud VM every five minutes and returns search results without making any model calls. The cloud VM makes routed calls with ordered fallback to model providers, which sit outside the boundary of machines the owner operates, and an owner approval box gates the scheduler with a signed approval bound to one run.</desc>
+  <desc id="arch-desc">A rented cloud VM on ARM Linux sits at the center, running the gateway, the scheduler and 11 agents. A Mac reaches it over an SSH tunnel and sends inference back over a reverse tunnel, because the cloud node deliberately holds no Anthropic credential. A repurposed x86 Linux worker pulls an index from the cloud VM every five minutes and returns search results without making any model calls. The cloud VM makes routed calls with ordered fallback to model providers, which sit outside the boundary of machines the owner operates, and an owner approval box gates the scheduler with a signed approval bound to one run.</desc>
   <defs>
     <marker id="arch-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
       <path d="M0 0L10 5L0 10z" fill="var(--draw,#2b2b28)"/>
@@ -55,7 +55,7 @@ The split follows what each machine is allowed to hold. The two jobs that do not
 
   <!-- Linux node -->
   <rect x="244" y="392" width="342" height="52" fill="var(--paper,#fcfcfa)" stroke="var(--draw,#2b2b28)" stroke-width="1.25"/>
-  <text x="260" y="414" font-size="13" fill="var(--ink,#121210)">Linux node / repurposed laptop</text>
+  <text x="260" y="414" font-size="13" fill="var(--ink,#121210)">Linux worker / repurposed x86</text>
   <text x="260" y="431" font-size="11" fill="var(--mid,#4e4e47)">search and archive, no model calls</text>
 
   <!-- Model providers (outside) -->
@@ -172,7 +172,7 @@ Claude Code and Codex wrote substantial portions of the code and configuration u
 
 | Parameter | Value |
 | --- | --- |
-| Topology | cloud VM gateway (ARM Linux); Mac engineering and local-inference node; repurposed Linux search and archive node |
+| Topology | cloud VM gateway (ARM Linux); Mac engineering and local-inference node; repurposed x86 Linux search and archive worker |
 | Agents | 11 configured |
 | Scheduled jobs | 29 |
 | Node transport | SSH tunnels, strict host-key policy; five tunnel jobs on the Mac |
