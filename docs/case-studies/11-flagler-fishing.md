@@ -34,8 +34,8 @@ flowchart LR
 | Evaluation | nested leave-one-year-out, inner-fold L2 lambda selection |
 | Catch definition | personal Type A/B1/B2 at trip grain |
 | Live inputs | weather, tide, advisories |
-| Freshness guard | source checks with retry and last-good behaviour |
-| Stack | Python modelling, Node validation, GitHub Actions and Pages, PWA, Capacitor iOS |
+| Freshness guard | source checks with retry and last-good behavior |
+| Stack | Python modeling, Node validation, GitHub Actions and Pages, PWA, Capacitor iOS |
 
 ## Evidence
 
@@ -52,7 +52,7 @@ Reported metrics were not independently recomputed for this revision.
 
 ## What I did
 
-I set the product requirements and the seasonal benchmark rules, chose the catch-target definition, contributed to the public repository, and interpreted the evaluation and deployment evidence. The judgement calls that shaped this one were mine: which outcome to count, what the score is allowed to claim, and whether a failed gate stays visible.
+I set the product requirements and the seasonal benchmark rules, chose the catch-target definition, contributed to the public repository, and interpreted the evaluation and deployment evidence. The judgment calls that shaped this one were mine: which outcome to count, what the score is allowed to claim, and whether a failed gate stays visible.
 
 Claude Code and Codex wrote substantial portions of shared logic, safety UI, accessibility work and the native follow-up, under my direction. Line-level attribution is not established, and I am not claiming unaided coding proficiency.
 
@@ -62,7 +62,7 @@ Claude Code and Codex wrote substantial portions of shared logic, safety UI, acc
 - Model metrics are historical and were not recalculated here.
 - No direct NOAA freshness audit was performed for this draft.
 - Capacitor/iOS has simulator build and test records only — no physical-device, TestFlight or App Store verification, and no verified push delivery.
-- Many source catalogues are verified as sources, not integrated.
+- Many source catalogs are verified as sources, not integrated.
 - The Supabase migration is unapplied and unverified.
 
 ## Source
@@ -73,4 +73,4 @@ Claude Code and Codex wrote substantial portions of shared logic, safety UI, acc
 
 ## Where else this applies
 
-Any local decision product built on public data: explicit freshness guards, last-good behaviour when a feed misbehaves, and a calibrated claim that survives someone checking it.
+Any local decision product built on public data: explicit freshness guards, last-good behavior when a feed misbehaves, and a calibrated claim that survives someone checking it.

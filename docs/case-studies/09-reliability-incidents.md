@@ -12,7 +12,7 @@ One trace, one build, one machine. I did not author the fix, and that trace is n
 
 ## SQLite rollback
 
-Issue #202772. A maintainer reproduced the Linux rollback behaviour, and merged PR #203024 added Doctor-side retry behaviour. The separate rollback journal-mode behaviour stayed unresolved — a partial fix closing part of an incident class is not the class resolved, and the record says so.
+Issue #202772. A maintainer reproduced the Linux rollback behavior, and merged PR #203024 added Doctor-side retry behavior. The separate rollback journal-mode behavior stayed unresolved — a partial fix closing part of an incident class is not the class resolved, and the record says so.
 
 ## The 101 MB transcript
 
@@ -28,13 +28,15 @@ flowchart LR
   V --> L[Follow-up record]
 ```
 
+More operational incidents, including a credential boundary that reshaped the architecture, are in [running AI agents across three machines](18-infrastructure-operations.md).
+
 ## Evidence
 
 | Date | Result | Scope |
 | --- | --- | --- |
 | — | #158936: five consecutive killed starts recorded | one system |
 | 9 Oct 2026 | PR #158954 merged upstream; one post-reboot trace, one PID, no SIGTERM | contributor's build, one reboot; not owner-system operation |
-| — | #202772 reproduced by a maintainer; PR #203024 merged | Doctor retry only; journal-mode behaviour unresolved |
+| — | #202772 reproduced by a maintainer; PR #203024 merged | Doctor retry only; journal-mode behavior unresolved |
 | 9 Nov 2026 | 101 MB transcript, supported compaction failed | direct database editing avoided |
 
 ## What I did

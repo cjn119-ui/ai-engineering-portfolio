@@ -12,6 +12,8 @@ The TokenJuice wrapper trial was rejected for a plain reason: its roughly 30,000
 
 Two settings were rolled back. A 110,000-token compaction threshold produced 16 compactions in 10 minutes and went back. A 4,000-token output cap was kept on 28 Nov 2026 after a single 51 KB result caused 792 tokens of growth in the next request.
 
+Where those models actually run, and why the cloud node cannot call one of them at all, is covered in [running AI agents across three machines](18-infrastructure-operations.md).
+
 ## Specification
 
 | Parameter | Value |
@@ -65,4 +67,4 @@ No public repository or artifact for the private routing and benchmark work.
 
 ## Where else this applies
 
-Comparing hosted against local inference, capping tool-output growth, and — the part teams skip — rejecting an optimisation once its measured overhead exceeds its benefit.
+Comparing hosted against local inference, capping tool-output growth, and — the part teams skip — rejecting an optimization once its measured overhead exceeds its benefit.

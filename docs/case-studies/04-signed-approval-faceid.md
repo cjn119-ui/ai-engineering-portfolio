@@ -4,7 +4,7 @@ If software can approve its own risky actions, then nobody has really approved t
 
 ## How the two factors differ
 
-The passkey answers "did a person authorise this?" The signature answers "authorise *what*, exactly?" Keeping them apart matters, because a session that proves someone was present proves nothing about scope. The SSH signature covers the specific action and its evidence hash, is single-use, and expires. Stored decisions get re-verified every time they are read, not trusted because they were valid once.
+The passkey answers "did a person authorize this?" The signature answers "authorize *what*, exactly?" Keeping them apart matters, because a session that proves someone was present proves nothing about scope. The SSH signature covers the specific action and its evidence hash, is single-use, and expires. Stored decisions get re-verified every time they are read, not trusted because they were valid once.
 
 Approval is also tiered by risk. Granting authority needs the passkey; declining something does not — a rejection that is hard to give is a rejection that gets skipped.
 
@@ -34,7 +34,7 @@ Illustrative authorization sequence; not a live trace.
 | Parameter | Value |
 | --- | --- |
 | Decision factor | WebAuthn passkey assertion |
-| Authorisation factor | SSH signature from an off-host key |
+| Authorization factor | SSH signature from an off-host key |
 | Signature binds | exact action, evidence hash, single use, expiry |
 | Assertion checked against | challenge, origin, relying-party ID, UP and UV flags |
 | Stored decisions | re-verified on every read |
@@ -54,7 +54,7 @@ The two suites are separate and are deliberately not added into one headline num
 
 ## What I did
 
-I set the risk tiers and the approval boundaries, and I drew the line between device user verification and scheduler authority — which is the decision the whole design rests on. I directed and reviewed the implementation and kept authorisation in my own hands. Claude Code and Codex wrote implementation and tests under that direction; the records do not support a line-by-line split, so I am not claiming one.
+I set the risk tiers and the approval boundaries, and I drew the line between device user verification and scheduler authority — which is the decision the whole design rests on. I directed and reviewed the implementation and kept authorization in my own hands. Claude Code and Codex wrote implementation and tests under that direction; the records do not support a line-by-line split, so I am not claiming one.
 
 ## Limits
 

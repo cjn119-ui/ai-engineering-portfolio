@@ -58,12 +58,14 @@ Infrastructure changes and investigations were substantially AI-assisted with Cl
 - No automatic failover, no complete recovery rehearsal, no 30 Nov runtime check.
 - Recall redundancy was partially implemented; refresh and weekly verification were not completed in the evidence.
 - Current topology and backup freshness are unverified.
-- Alerting and signed authorisation do not prove a recovery action ran successfully.
+- Alerting and signed authorization do not prove a recovery action ran successfully.
 
 ## Source
 
-No public repository or sanitised restore artifact.
+No public repository or sanitized restore artifact.
 
 ## Where else this applies
 
 Small distributed agent systems that need honest recovery planning: role separation, one polling owner, and a manifest-backed restore drill — without overstating it as high availability.
+
+The wider architecture these backups protect, and why the work is split across three machines, is covered in [running AI agents across three machines](18-infrastructure-operations.md).

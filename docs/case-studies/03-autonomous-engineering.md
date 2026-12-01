@@ -35,7 +35,7 @@ flowchart LR
     Verify --> Resume[Resume workflow]
 ```
 
-Illustrative sequence summarising a controlled repair workflow. It is not a claim of autonomous production remediation.
+Illustrative sequence summarizing a controlled repair workflow. It is not a claim of autonomous production remediation.
 
 ## Specification
 
@@ -46,7 +46,7 @@ Illustrative sequence summarising a controlled repair workflow. It is not a clai
 | Bounds | attempts, time, paths, test commands |
 | Isolation | Git candidate copies; repository digests; deterministic test runners |
 | Application | exact candidate binding, allowed paths, verification and rollback hooks |
-| Authorisation | signed owner approval for non-fixture repositories |
+| Authorization | signed owner approval for non-fixture repositories |
 | Unavailable sandbox | fail closed |
 
 ## Evidence
@@ -60,7 +60,7 @@ CI success for merged revisions is in the record too. CI success is not operatio
 
 ## What I did
 
-I set the repair lifecycle, the risk boundaries, the opt-in rules and the authorisation requirements, then directed and reviewed the implementation and kept candidate acceptance in my hands. I reviewed the failure classification and the application evidence rather than treating a generated patch as self-validating, which is the entire difference between this and a bot that pushes fixes.
+I set the repair lifecycle, the risk boundaries, the opt-in rules and the authorization requirements, then directed and reviewed the implementation and kept candidate acceptance in my hands. I reviewed the failure classification and the application evidence rather than treating a generated patch as self-validating, which is the entire difference between this and a bot that pushes fixes.
 
 Claude Code and Codex wrote substantial portions of the code and contributed tests and review. Test runs were largely agent- or CI-executed; I verified outcomes from the controlled exercises.
 
@@ -79,4 +79,4 @@ Implementation and review records are in a private repository; there is no publi
 
 ## Where else this applies
 
-Opt-in repository maintenance where repeatable failures trigger isolated candidate repairs, deterministic validation, and a human authorisation step before anything is applied.
+Opt-in repository maintenance where repeatable failures trigger isolated candidate repairs, deterministic validation, and a human authorization step before anything is applied.

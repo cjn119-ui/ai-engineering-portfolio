@@ -43,7 +43,7 @@ I defined the requirements, gave product direction, reviewed the scenarios and r
 
 ## Limits
 
-- Compatibility is incomplete and workbook behaviour differs by platform; these checks do not cover every Excel, Sheets, Windows or Numbers workflow.
+- Compatibility is incomplete and workbook behavior differs by platform; these checks do not cover every Excel, Sheets, Windows or Numbers workflow.
 - Listing contents, package versions, conversion, revenue totals and repeat sales are not independently verified.
 - Tracker listing publication was owner-reported, not independently checked.
 - Package and version reconciliation is outstanding.
@@ -53,7 +53,7 @@ I defined the requirements, gave product direction, reviewed the scenarios and r
 
 ## Source
 
-No public repository or sanitised product artifact is linked.
+No public repository or sanitized product artifact is linked.
 
 ## Where else this applies
 

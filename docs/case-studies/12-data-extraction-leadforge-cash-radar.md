@@ -50,7 +50,7 @@ Implementation and testing were substantially AI-assisted with Claude Code and C
 
 - No current output census, precision or recall, freshness audit, live provider validation, or LeadForge deployment check.
 - Historical test counts do not prove current code health or lead quality.
-- Real-key provider and phone verification behaviour is unvalidated.
+- Real-key provider and phone verification behavior is unvalidated.
 - No current scheduler, scraper or service health was checked.
 
 ## Source

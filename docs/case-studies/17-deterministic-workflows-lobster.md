@@ -6,7 +6,7 @@ Some steps are model-assisted. The check on their output is not.
 
 ## Where the approval points sit
 
-Evaluation either passes to an approval checkpoint or holds and reports the evidence. Holding is a normal outcome, not an error state, and the evidence that caused the hold goes in the report rather than being summarised away.
+Evaluation either passes to an approval checkpoint or holds and reports the evidence. Holding is a normal outcome, not an error state, and the evidence that caused the hold goes in the report rather than being summarized away.
 
 Two separations matter here. Synthetic acceptance work is kept apart from live dispatch and production promotion. And a shadow workflow is not an active service — Cash Task Radar has one, and Cash Task Radar is paused. Its shadow workflow does not change that.
 
@@ -53,14 +53,14 @@ Claude Code and Codex wrote substantial portions of the workflow, reporting and 
 
 - No completed accepted shadow trial, and no production workflow promotion.
 - No global live-dispatch acceptance.
-- No process-kill journal recovery or general exactly-once behaviour is established.
-- Confinement checks and restart probes cover selected behaviour only.
+- No process-kill journal recovery or general exactly-once behavior is established.
+- Confinement checks and restart probes cover selected behavior only.
 - Cash Task Radar is paused; its shadow workflow is not an active scheduled service.
 - Intelligence Lab is the surrounding evidence framework — its existence does not imply acceptance of any particular workflow.
 
 ## Source
 
-Implementation and study records are in private repositories. This page summarises dated evidence and does not make the code public.
+Implementation and study records are in private repositories. This page summarizes dated evidence and does not make the code public.
 
 ## Where else this applies
 

@@ -73,4 +73,4 @@ Implementation and operational records are in private repositories; there is no 
 
 ## Where else this applies
 
-Teams that need citation-backed project recall, correction handling, private proposal review, and lexical search synchronised across authorised devices.
+Teams that need citation-backed project recall, correction handling, private proposal review, and lexical search synchronised across authorized devices.
