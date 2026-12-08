@@ -145,7 +145,7 @@ const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Christian Nuñez',
-  jobTitle: 'AI systems engineer',
+  jobTitle: 'Analytics engineering · workflow and AI automation',
   url: indexUrl,
   sameAs: ['https://github.com/cjn119-ui', 'https://www.linkedin.com/in/cjn119'],
 };
