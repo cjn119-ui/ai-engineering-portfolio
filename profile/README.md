@@ -1,6 +1,6 @@
 # Christian Nuñez
 
-**AI systems engineer · intelligent automation · applied analytics**
+**Analytics engineering · workflow and AI automation**
 
 I build AI systems you can verify. I turn ambiguous goals into bounded workflows, make agent work safe to approve and straightforward to check, evaluate AI outputs against evidence, and turn messy public data into useful products. My work combines an established applied-analytics background with hands-on systems design, integration, AI-assisted implementation, testing and operational review.
 
@@ -15,7 +15,7 @@ I build AI systems you can verify. I turn ambiguous goals into bounded workflows
 
 - **In one Agent Crucible fixture, an AI-written fix passed visible tests but failed 374 of 4,000 generated cases until revised; the voided run and the AI tester’s negative result are recorded in the evaluation.** [Evaluation](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/05-agent-crucible/)
 - **One isolated live run showed a delegated task return its result to the coordinating agent.** [Orchestration](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/01-openclaw-architecture/)
-- **Reported upstream issues with diagnostic context and verified one contributor-authored fix in a bounded post-reboot trace.** [Approval controls](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/04-signed-approval-faceid/)
+- **Reported upstream issues with diagnostic context and verified one contributor-authored fix in a bounded post-reboot trace.** [Reliability incidents](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/09-reliability-incidents/)
 - **One historical evaluation narrowed roughly 17,000 postings to roughly 5,200 and then 59 surfaced for review; no accuracy or time-saved claim.** [Career Intelligence](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/10-career-intelligence/)
 - Correcting the catch definition changed historical dataset estimates from .1303 to .6284 for ocean and .1149 to .4420 inland; these are not forecasts. [Flagler Fishing](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/11-flagler-fishing/)
 

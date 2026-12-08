@@ -1,6 +1,6 @@
 # AI Engineering Portfolio
 
-**Christian Nuñez · AI systems engineer · intelligent automation · applied analytics**
+**Christian Nuñez · Analytics engineering · workflow and AI automation**
 
 Selected work, June–November 2026, across AI-enabled automation, agent orchestration, evaluation, reliability, and data products. I apply nested leave-one-year-out evaluation, source-quality checks, and statistical calibration to systems that need clear objectives, traceable evidence, bounded authority, and honest verification.
 
