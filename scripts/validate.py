@@ -17,13 +17,7 @@ STATUS_VALUES = {
     "deployed", "operationally verified", "historically operational", "paused",
     "under development",
 }
-REQUIRED_FLAGSHIP_HEADINGS = [
-    "Problem addressed", "Design requirements & constraints", "System architecture",
-    "My engineering contributions", "AI-assisted implementation", "Technologies & methodologies",
-    "Significant engineering decisions (incl. rejected approaches)", "Security & reliability", "Testing methodology",
-    "Measurable outcomes (dated)", "Current implementation status", "Limitations",
-    "Supporting public evidence", "Potential practical applications",
-]
+REQUIRED_CASE_HEADINGS = ("Evidence", "What I did", "Limits", "Source", "Where else this applies")
 OWNER_REPOSITORY = re.compile(r"\bcjn119-ui/[A-Za-z0-9_.-]+\b", re.I)
 FORBIDDEN_PATTERNS = [
     (re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+(?:/[^\s\]<>\"']*)?"), "absolute user path"),
@@ -80,8 +74,45 @@ def read_inventory() -> tuple[set[str], list[tuple[str, str, str]], list[str]]:
 
 
 def public_files() -> list[Path]:
-    return [p for base in (ROOT / "site", ROOT / "profile", ROOT / "docs")
+    return [ROOT / "README.md"] + [p for base in (ROOT / "site", ROOT / "profile", ROOT / "docs")
             if base.exists() for p in base.rglob("*") if p.is_file() and p.suffix.lower() in {".html", ".md"}]
+
+
+def check_cases(root: Path, inventory: set[str]) -> list[str]:
+    """The homepage is a selection. The project index and inventory cover all cases."""
+    errors = []
+    home = root / "site/index.html"
+    index = root / "docs/project-index.md"
+    files = sorted((root / "docs/case-studies").glob("*.md"))
+    if not home.is_file() or not index.is_file() or not files:
+        return ["missing homepage, project index or case studies"]
+
+    parser = LinkParser()
+    html = home.read_text(encoding="utf-8")
+    parser.feed(html)
+    if "/ai-engineering-portfolio/docs/project-index/" not in parser.links:
+        errors.append("site/index.html: link to the full project index is missing")
+    selected = [url for url in parser.links if url.startswith("/ai-engineering-portfolio/case-studies/")]
+    if not selected or len(set(selected)) != len(selected):
+        errors.append("site/index.html: select distinct case studies")
+    counts = re.search(r'<h2 id="work-title" data-count="(\d+) of (\d+)">', html)
+    if not counts or tuple(map(int, counts.groups())) != (len(selected), len(files)):
+        errors.append(f"site/index.html: expected a count of {len(selected)} of {len(files)}")
+
+    catalog = index.read_text(encoding="utf-8")
+    rows = {f"docs/{name}" for name in re.findall(
+        r"^\| [^|]*?\]\((case-studies/[^)#]+\.md)\)", catalog, re.MULTILINE)}
+    for path in files:
+        name = path.relative_to(root).as_posix()
+        if name not in rows:
+            errors.append(f"docs/project-index.md: missing case row for {name}")
+        if name not in inventory:
+            errors.append(f"data/inventory.yaml: missing case entry for {name}")
+        headings = set(re.findall(r"^## (.+)$", path.read_text(encoding="utf-8"), re.MULTILINE))
+        for heading in REQUIRED_CASE_HEADINGS:
+            if heading not in headings:
+                errors.append(f"{name}: missing required heading: {heading}")
+    return errors
 
 
 def validate() -> list[str]:
@@ -154,26 +185,7 @@ def validate() -> list[str]:
                 if not re.match(r"^(flowchart|graph|sequenceDiagram|classDiagram|stateDiagram-v2|erDiagram|journey|gantt|pie|mindmap|timeline)\b", first):
                     errors.append(f"{relative}: Mermaid diagram has invalid type: {first!r}")
 
-    site = ROOT / "site" / "index.html"
-    if site.exists():
-        html = site.read_text(encoding="utf-8")
-        case_links = set(re.findall(r"case-studies/(\d{2}-[^/\"?#]+)(?:/|\.md)", html))
-        case_files = {p.name for p in (ROOT / "docs" / "case-studies").glob("*.md")}
-        case_slugs = {name[:-3] for name in case_files}
-        missing = sorted(case_links - case_slugs)
-        if missing:
-            errors.append("site/index.html: case-study links reference missing files: " + ", ".join(missing))
-        if len(case_files) != 17:
-            errors.append(f"expected 17 existing case studies, found {len(case_files)}")
-        unlinked = sorted(case_slugs - case_links)
-        if unlinked:
-            errors.append("site/index.html: case studies not linked: " + ", ".join(unlinked))
-        flagship_case = ROOT / "docs" / "case-studies" / "17-deterministic-workflows-lobster.md"
-        if flagship_case.exists():
-            case_text = flagship_case.read_text(encoding="utf-8")
-            for heading in REQUIRED_FLAGSHIP_HEADINGS:
-                if f"## {heading}" not in case_text:
-                    errors.append(f"{flagship_case.relative_to(ROOT)}: missing required heading: {heading}")
+    errors.extend(check_cases(ROOT, {case_study for _, _, case_study in records}))
     coverage = ROOT / "docs" / "coverage-matrix.md"
     if coverage.exists():
         for target in re.findall(r"\]\(([^)#]+\.md)(?:#[^)]*)?\)", coverage.read_text(encoding="utf-8")):

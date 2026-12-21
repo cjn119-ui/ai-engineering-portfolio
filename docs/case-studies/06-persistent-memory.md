@@ -1,14 +1,14 @@
-# A project memory that shows where every fact came from
+# Project memory with source citations
 
-A saved note is only useful if you can tell whether it still holds, or has since been corrected, withdrawn, or was only ever a suggestion. The reviewed notes are the official record here. Everything else, including the search index, is a copy that points back to them.
+A search result can be accurate and still lead you to an outdated decision. I designed a tool that finds the original note and checks for later corrections or withdrawals.
 
-## How retrieval stays honest
+## Retrieving a decision
 
-Search runs over a SQLite FTS5 index built from an approved snapshot. Every hit carries a citation back to the canonical record, and the hit is meant to be checked against that record rather than quoted on its own. Retrieval is bounded and read-only, and it fails closed rather than inventing a citation it cannot support.
+I use the Model Context Protocol (MCP) to give assistants read-only access to a SQLite FTS5 index of reviewed project notes. A search returns the relevant passage and a citation. If the tool cannot link a passage back to the reviewed record, it withholds the result.
 
-Corrections and withdrawals affect what comes back. A proposal does not become durable memory by default — staged proposals stay private until I review and promote them, and sensitive preferences, policy, permissions and deployment decisions stay owner-gated.
+A correction can change which note the tool returns. A withdrawal stays in the history so a later search can explain why an older decision no longer applies.
 
-To be explicit about what this is not: FTS5 is lexical search. There is no embedding or vector retrieval here, and none is claimed.
+Exact wording matters here. For a different task, [comparing script openings by meaning](16-june-august-work.md), I used local embeddings and LanceDB.
 
 ```mermaid
 flowchart TD
@@ -24,13 +24,13 @@ flowchart TD
 
 Illustrative data flow; it does not show a live system trace.
 
-## Dreaming and promotion
+## Reviewing new entries
 
-OpenClaw's memory core runs light, REM and deep Dreaming stages alongside the Markdown vault. New capture stays a pending proposal until review and promotion gates check provenance and scope; corrections and withdrawals are kept as history rather than erased. Verified lessons are held apart from model-suggested candidates and need mechanically checkable evidence to cross over. Provisional technical admissions carry provenance and review or expiry dates.
+OpenClaw’s memory review process can propose new entries alongside the Markdown notes. I check their sources and scope before accepting them. A proposed technical lesson needs supporting evidence, and provisional entries carry a review or expiration date.
 
-A bounded synthetic holdout recorded 9/9 exact answers with gated lessons, against 0/9 with no experience and 0/9 with misleading experience. Fully specified problems scored 9/9 in every arm, which is the control that stops the first number meaning more than it should. This is a constrained transfer result, not evidence of sustained production benefit.
+I tested whether previously reviewed lessons helped on a small synthetic set. With those lessons, the system answered nine of nine cases correctly. It answered zero with no prior information and zero with misleading information. When the task included every detail needed, all three versions scored nine of nine.
 
-The latest recorded Dreaming Promotion job was skipped on 29 Nov 2026, so I am not claiming current scheduled operation.
+The experiment isolated a specific benefit on incomplete tasks. Longer-term performance remains unknown. The last scheduled review in the record was skipped on November 29, 2026.
 
 ## Specification
 
@@ -54,9 +54,7 @@ The latest recorded Dreaming Promotion job was skipped on 29 Nov 2026, so I am n
 
 ## What I did
 
-I set the canonical-source, privacy and review boundaries, and I kept authority over what gets admitted as a durable decision or sensitive memory. Deciding that an index is never authoritative — that a hit is a pointer, not an answer — is the constraint everything else hangs off.
-
-Agents built and documented the indexing, retrieval, transport and validation components under my direction. Agent-generated proposals stay separate from owner-reviewed canonical records.
+I chose the source of record, set the review and privacy rules and decided which proposals to accept. AI agents implemented and documented the indexing, search, transfer and validation components under my direction.
 
 ## Limits
 
@@ -73,4 +71,4 @@ Implementation and operational records are in private repositories; there is no 
 
 ## Where else this applies
 
-Teams that need citation-backed project recall, correction handling, private proposal review, and lexical search synchronised across authorized devices.
+A team reviewing a policy change could use the same search pattern to find the current decision and trace which version it replaced.

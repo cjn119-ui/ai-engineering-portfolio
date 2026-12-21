@@ -1,6 +1,6 @@
-# A goal tracker that will not take an AI's word for it
+# Tracking goals with repeatable checks
 
-AI agents are quick to report progress, and I do not trust those reports. A goal here counts as complete only when the number it is measured by holds up on two checks in a row. If later evidence shows it slipping, the goal reopens on its own.
+A goal closes after two consecutive checks meet its target. If the next measurement slips, the system reopens the goal and records why.
 
 ## What it does
 

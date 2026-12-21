@@ -92,6 +92,14 @@ accomplishments:
     public_disclosure: true
     skills: [incident analysis, reproducible reports, bounded verification, attribution]
     contribution_classes: [analysis, issue reporting, testing methodology, operational verification]
+  - id: career-intelligence
+    title: Career Intelligence and job scoring
+    status: tested
+    case_study: docs/case-studies/10-career-intelligence.md
+    evidence_urls: [https://github.com/cjn119-ui/job-scoring-engine]
+    public_disclosure: true
+    skills: [data ingestion, deduplication, deterministic scoring]
+    contribution_classes: [requirements and direction, AI-assisted implementation, analytical design, review]
   - id: applied-analytics-products
     title: Applied analytics, scoring, and public data products
     status: deployed
@@ -133,12 +141,12 @@ accomplishments:
     skills: [Git, GitHub, CI, issue triage, attribution]
     contribution_classes: [engineering coordination, review, requirements and direction, AI-assisted implementation]
   - id: june-august-creator-systems
-    title: Reality Offset and creator tooling, June–August 2026
+    title: Script similarity and creator tooling, July–August 2026
     status: implemented
     case_study: docs/case-studies/16-june-august-work.md
     evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
     public_disclosure: true
-    skills: [analytics workflows, product tooling, content production, publishing automation]
+    skills: [LanceDB, local embeddings, semantic search, analytics workflows, product tooling, content production, publishing automation]
     contribution_classes: [product direction, analytical design, AI-assisted implementation, review]
   - id: lobster-deterministic-workflows
     title: Lobster deterministic workflows and Intelligence Lab
@@ -148,6 +156,30 @@ accomplishments:
     public_disclosure: true
     skills: [workflow orchestration, deterministic evaluation, evidence envelopes, approval checkpoints]
     contribution_classes: [architecture, requirements and direction, AI-assisted implementation, testing methodology, review]
+  - id: infrastructure-operations
+    title: Infrastructure and agent operations
+    status: historically operational
+    case_study: docs/case-studies/18-infrastructure-operations.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [Linux, hybrid infrastructure, service monitoring]
+    contribution_classes: [architecture, requirements and direction, AI-assisted implementation, operations]
+  - id: android-voice-assistant
+    title: An Android voice assistant you can interrupt
+    status: implemented
+    case_study: docs/case-studies/19-android-voice-assistant.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [conversational AI, Kotlin, Python, streaming speech synthesis, image routing]
+    contribution_classes: [architecture, requirements and direction, AI-assisted implementation, review]
+  - id: conversation-evaluation
+    title: Multi-turn conversation evaluation
+    status: tested
+    case_study: docs/case-studies/20-conversation-evaluation.md
+    evidence_urls: [https://github.com/cjn119-ui/ai-engineering-portfolio]
+    public_disclosure: true
+    skills: [LLM evaluation, regression testing, tool use, Python]
+    contribution_classes: [requirements and direction, AI-assisted implementation, testing methodology, review]
   - id: integration-inventory
     title: Bounded integrations and automation
     status: implemented

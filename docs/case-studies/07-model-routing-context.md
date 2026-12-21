@@ -1,6 +1,6 @@
-# Choosing which AI model does what
+# Choosing a model for each task
 
-Most of this project is things I turned off. I gave one AI provider a week of real work. It failed 73 times and succeeded 10, so I stopped sending work to it. That is the shape of this work: run it, measure it, and be willing to delete it.
+One model scored 88% across the benchmark and 66.7% on agent routing. I used the routing result to decide against deploying it for that task.
 
 ## Why things got rejected
 

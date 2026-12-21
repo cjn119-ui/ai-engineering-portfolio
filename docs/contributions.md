@@ -1,8 +1,8 @@
-# Owner and AI-agent contributions
+# My role in the work
 
 ## How to read attribution
 
-Implementation and tests were substantially written by AI coding agents (Claude Code, Codex); I defined the requirements and architecture, directed the work, and reviewed and accepted the results.
+I define the requirements and architecture, direct development, review changes and decide what to release. Claude Code and Codex wrote substantial portions of the code and tests.
 
 Git author names and co-author trailers show account-level attribution signals. They do not prove who wrote each line. A test result may have been designed, generated, or executed by different people or agents; credit only what the evidence establishes.
 
@@ -21,6 +21,9 @@ Git author names and co-author trailers show account-level attribution signals. 
 | Upstream OpenClaw | Reporting, investigation, bounded verification | Reported issues and supplied diagnostics; recorded a reboot trace on another contributor’s fix build | Upstream fixes were authored by other contributors | No owner-authored upstream PR is evidenced. |
 | OpenClaw fork PRs | Fork-local implementation and repository management | Directed and reviewed custom work | Fork PR inventory includes owner-account activity and extensive AI co-author metadata | Fork merges are not upstream changes; no per-line attribution. |
 | Commercial/data products | AI-assisted implementation; product and analytical direction | Defined scenarios and product requirements; reviewed evidence and publication boundaries | Agent-maintained or co-authored implementation appears in available records | Buyer, revenue, and publisher outcomes are only stated where separately evidenced. |
+| Android voice assistant | Architecture/design | Specified tap-to-interrupt, voice fallback and photo routing | AI-assisted Kotlin client, Python service and tests | Service tests covered simulated requests. Device timing was outside their scope. |
+| Conversation evaluation | Testing methodology | Defined response and tool expectations and interpreted failures | AI-assisted Python runner and test definitions | One recorded run measured compliance with individual rules. |
+| Script similarity | Analytical contribution | Defined the editorial comparison and review step | AI-assisted indexing and search implementation | Suggested matches require review. |
 
 ## Classification rules
 

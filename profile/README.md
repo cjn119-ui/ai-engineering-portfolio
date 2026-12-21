@@ -1,47 +1,38 @@
-# Christian Nuñez
+[![Christian Nuñez · AI systems, automation and data products](banner.png)](https://cjn119-ui.github.io/ai-engineering-portfolio/)
 
-**Analytics engineering · workflow and AI automation**
+I design AI workflows and data products. My nine years in analytics taught me to check what sits behind a number. That habit has helped me find errors in AI-generated code, rethink how a fishing report counts catches and test how software calculates paid time off.
 
-I build AI systems you can verify. I turn ambiguous goals into bounded workflows, make agent work safe to approve and straightforward to check, evaluate AI outputs against evidence, and turn messy public data into useful products. My work combines an established applied-analytics background with hands-on systems design, integration, AI-assisted implementation, testing and operational review.
+**[Portfolio](https://cjn119-ui.github.io/ai-engineering-portfolio/)** · [All 20 case studies](https://cjn119-ui.github.io/ai-engineering-portfolio/docs/project-index/) · [Experience](https://cjn119-ui.github.io/ai-engineering-portfolio/#experience) · [LinkedIn](https://www.linkedin.com/in/cjn119) · [Contact](https://cjn119-ui.github.io/ai-engineering-portfolio/#contact)
 
-## Flagship work
+## Selected work
 
-- **Passkey-gated Approvals PWA (Face ID on supported devices) and signed authorization** — WebAuthn-gated owner action followed by a distinct SSH-signed, scoped, single-use and expiring scheduler authorization. Risk checks and replay protections are covered by targeted local tests. Physical-device acceptance is pending. [Case study](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/04-signed-approval-faceid/)
-- **Autonomous engineering and controlled repair** — an evidence-led cycle from failure detection and classification through scoped repair, delegation, independent review, testing and verification. Controlled repairs demonstrated; not unattended autonomous remediation. [Case study](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/03-autonomous-engineering/)
-- **Agent Crucible** — bounded evaluation using hidden references, deliberate mutations and deterministic fuzz to challenge proposed fixes. [Case study](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/05-agent-crucible/)
-- **Multi-agent orchestration and persistent memory** — coordinated specialist work with a documented isolated Codex child-result run, plus cited retrieval and review-gated memory. [Architecture](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/01-openclaw-architecture/) · [Memory](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/06-persistent-memory/)
+### [Coordinating 11 AI agents](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/01-openclaw-architecture/)
 
-## Selected results
+I designed handoffs across 20+ workflows on OpenClaw. The coordinator checks each result before closing the task. A person approves sensitive actions.
 
-- **In one Agent Crucible fixture, an AI-written fix passed visible tests but failed 374 of 4,000 generated cases until revised; the voided run and the AI tester’s negative result are recorded in the evaluation.** [Evaluation](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/05-agent-crucible/)
-- **One isolated live run showed a delegated task return its result to the coordinating agent.** [Orchestration](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/01-openclaw-architecture/)
-- **Reported upstream issues with diagnostic context and verified one contributor-authored fix in a bounded post-reboot trace.** [Reliability incidents](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/09-reliability-incidents/)
-- **One historical evaluation narrowed roughly 17,000 postings to roughly 5,200 and then 59 surfaced for review; no accuracy or time-saved claim.** [Career Intelligence](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/10-career-intelligence/)
-- Correcting the catch definition changed historical dataset estimates from .1303 to .6284 for ocean and .1149 to .4420 inland; these are not forecasts. [Flagler Fishing](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/11-flagler-fishing/)
+### [Flagler Fishing](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/11-flagler-fishing/)
 
-## Public projects
+I used 2,673 NOAA shore interviews to study how the definition of a catch changed historical rates. The [public report](https://cjn119-ui.github.io/flagler-fishing-report/) brings weather, tides and advisories together for anglers on Florida’s coast.
 
-- [Flagler Fishing Report](https://cjn119-ui.github.io/flagler-fishing-report/) · [analysis](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/11-flagler-fishing/)
-- [Job Scoring Engine](https://github.com/cjn119-ui/job-scoring-engine)
-- [Signed Approval Gate](https://github.com/cjn119-ui/signed-approval-gate) — a public standalone extraction, not the running scheduler guard.
-- [AI Engineering Portfolio](https://cjn119-ui.github.io/ai-engineering-portfolio/) · [all project deep dives](https://cjn119-ui.github.io/ai-engineering-portfolio/docs/project-index/)
+### [Agent Crucible](https://cjn119-ui.github.io/ai-engineering-portfolio/case-studies/05-agent-crucible/)
 
-## Skills and technologies
+An AI-generated fix passed the visible tests. Comparing it with a hidden reference revealed 374 differences in 4,000 generated cases. The revision matched the reference on that same set.
 
-- **AI systems:** agent orchestration, model routing, context management, tool and API integration, persistent memory
-- **Safety and verification:** approval design, WebAuthn, SSH signatures, deterministic checks, adversarial testing, fuzzing, incident analysis
-- **Analytics and data products:** applied analytics, SQL, Python, Excel, ETL, public-data evaluation, decision support
-- **Workflow engineering:** bounded automation, reporting pipelines, document extraction, GitHub workflows, human review loops
+## Public code
 
-See the [skills matrix](https://cjn119-ui.github.io/ai-engineering-portfolio/docs/skills-matrix/) for evidence and experience classifications.
+| Repository | What you can inspect |
+| --- | --- |
+| [Signed Approval Gate](https://github.com/cjn119-ui/signed-approval-gate) | A Python demo that binds a single approval to a specific action. |
+| [Flagler Fishing Report](https://github.com/cjn119-ui/flagler-fishing-report) | A public data pipeline that preserves the last good report when inputs fail validation. |
+| [Job Scoring Engine](https://github.com/cjn119-ui/job-scoring-engine) | Rules that trace each point in a ranking back to a job posting. |
+| [PDF Book Pipeline](https://github.com/cjn119-ui/pdf-book-pipeline) | A command-line tool that builds and checks a paperback interior. |
 
-## How I work
+I also reported a macOS restart loop in OpenClaw and tested a contributor’s fix through a reboot. The [merged pull request](https://github.com/openclaw/openclaw/pull/158954) cites my trace.
 
-I make requirements concrete, direct AI coding agents, inspect integrations and review results.
+## Background
 
-## Connect
+I worked in workforce planning, business intelligence and HR systems at Chewy, eMed, Norwegian Cruise Line Holdings and Miami Dade College. As **Senior HRIS Analyst** at the college, I automated staffing and compensation reports with SQL, Python and Excel and checked the underlying PeopleSoft records.
 
-- [Portfolio](https://cjn119-ui.github.io/ai-engineering-portfolio/)
-- [GitHub](https://github.com/cjn119-ui)
-- [LinkedIn](https://www.linkedin.com/in/cjn119)
-- Email: reveal on the [portfolio contact section](https://cjn119-ui.github.io/ai-engineering-portfolio/#contact)
+On independent projects, I set the requirements, design the architecture, review changes and operate the systems. Claude Code and Codex wrote substantial portions of the code and tests.
+
+[Technical skills](https://cjn119-ui.github.io/ai-engineering-portfolio/docs/skills-matrix/) · [My role in each project](https://cjn119-ui.github.io/ai-engineering-portfolio/docs/contributions/) · [How I evaluate results](https://cjn119-ui.github.io/ai-engineering-portfolio/docs/methodology/)

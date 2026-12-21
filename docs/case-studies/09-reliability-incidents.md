@@ -1,6 +1,6 @@
-# When a system says it recovered but has not
+# Tracing failures through recovery
 
-A program that kept dying as it started. A database that quietly undid its own changes. A conversation file too large to process. The same lesson came back each time: a system will tell you it has finished long before it has actually recovered, and I learned not to accept the first as proof of the second.
+A service that restarted five times, a database that lost changes and a conversation file that grew too large to process each needed a different recovery check.
 
 ## The startup watchdog
 
