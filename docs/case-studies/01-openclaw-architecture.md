@@ -1,16 +1,14 @@
-# A team of AI agents that cannot mark their own work done
+# Coordinating 11 AI agents
 
-I run eleven AI agents across twenty-odd workflows. One rule does most of the work: an agent saying "done" counts for nothing. A task is finished only when it brings back proof from the current round of work.
+I watched a coordinator close a task before the agent doing the work had reported back. I redesigned the handoff so every task needs a result from the current run.
 
-That sounds pedantic until you watch a coordinating agent close out work whose child never reported back.
+## How a handoff works
 
-## How work moves
+I designed a set of workflows on OpenClaw that divides research and engineering tasks among 11 agents. Across more than 20 workflows, the same rule applies. The coordinator checks what the specialist actually returned before it marks the task complete.
 
-A chief agent delegates bounded work to research and engineering specialists, then synthesises. It cannot close a cycle while child work is pending — the guard keeps the cycle open, collects child results on a later pass, and bounds how long a stale child can hold things up.
+When a result is still pending, the coordinator keeps the task open and checks again later. A time limit keeps an abandoned task from blocking work indefinitely. Sensitive actions still need my approval.
 
-Consequential actions stop at an owner approval gate. Paired devices exist, but pairing is not failover, and I have not built or claimed automatic gateway failover. The operating model assumes one active polling owner.
-
-Work fingerprints, leases and repository-state checks handle some stale and duplicate-work risk. Some, not all — separate workspaces and clear repository ownership do more for checkout conflicts than any lock I could write.
+To reduce duplicate work, the system compares task identifiers, checks repository state and gives workers time-limited claims on tasks. Separate workspaces also keep two agents from editing the same checkout.
 
 ```mermaid
 flowchart TD
@@ -27,17 +25,15 @@ flowchart TD
     Chief --> Approval[Owner approval gate]
 ```
 
-Illustrative workflow summary; it does not depict every OpenClaw component.
+This diagram shows one handoff through the system.
 
-## Child-session delivery, and what the runs actually showed
+## Two handoff tests
 
-The native lifecycle spawns a child session, waits, wakes the parent, and lets the parent read the child thread history. A fork-local scope-exit overlay covers hook relay and completion delivery when the upstream plugin invocation scope closes too early.
+OpenClaw can wake the coordinator when a specialist finishes. My private fork also handles cases where the original plugin call ends before the completion event arrives.
 
-In an isolated live run on 16 Nov, child hooks succeeded, one completion wake-up was delivered, and the parent resumed. The wake-up carried a continuation event rather than the result, so the parent had to go and read thread history for it. A separate isolated run on 18 Nov recorded the parent retrieving and returning the child result.
+In the November 16 test, the coordinator woke up, but the event only told it to continue. It still had to retrieve the result from the specialist’s history. On November 18, a second test showed the coordinator retrieving that result and returning it.
 
-Two runs. That is what they establish and nothing more: not exactly-once delivery, not universal payload delivery, not automatic redelivery of old children.
-
-The machines those agents run on, and the boundaries between them, are covered in [running AI agents across three machines](18-infrastructure-operations.md).
+Those runs explain why I check for the result as a separate step. Testing retries, duplicate delivery and restarts would take additional runs. I describe the underlying setup in [Running AI agents across three machines](18-infrastructure-operations.md).
 
 ## Specification
 
@@ -61,11 +57,9 @@ The machines those agents run on, and the boundaries between them, are covered i
 
 ## What I did
 
-I specified the operating model, the delegation boundaries, the owner-control requirements and the completion criteria, then directed and reviewed the implementation and operated the system. The evidence-based completion rule is the design decision I would defend hardest.
+I defined the agent roles, task boundaries, approval rules and completion criteria. I directed development, reviewed the results and operated the system. Claude Code and Codex wrote substantial portions of the code, ran tests and helped document the work.
 
-I also reported upstream defects with reproducible evidence. Reporting a defect is not authoring a fix, and no owner-authored upstream merge is evidenced — the child-result collection and current-cycle checks are fork-local.
-
-Claude Code and Codex wrote substantial portions of the code and contributed investigation and documentation. Test runs were largely agent- or CI-executed; I reviewed the outcomes.
+The handoff checks are part of my private fork. Separately, I reported upstream defects and supplied a reboot trace for a [startup fix written by another contributor](https://github.com/openclaw/openclaw/pull/158954).
 
 ## Limits
 
@@ -82,4 +76,4 @@ Claude Code and Codex wrote substantial portions of the code and contributed inv
 
 ## Where else this applies
 
-Engineering support workflows that delegate bounded work, need evidence back before anything closes, and keep consequential decisions with a person.
+An engineering support team could use the same rule to keep a ticket open until the assigned specialist returns a test result or a reproduction case.

@@ -4,6 +4,7 @@ This inventory summarizes documented integration work and its evidence scope. Hi
 
 | Integration | Status | Public-safe description | Evidence kind |
 |---|---|---|---|
+| Android speech and vision | implemented | Kotlin client, Python service, streamed replies, voice fallback and image routing. | [Client review and isolated service tests](case-studies/19-android-voice-assistant.md). |
 | Custom MCP servers | historically operational | Scoped tools for retrieval and workflow support. | Fixed-tool implementation, tests, and dated operational records. |
 | Messaging and notifications | historically operational | Messaging adapters supported owner-directed notifications and handoffs. | Dated records; current delivery health not checked. |
 | Cloud storage | prototyped | Storage adapter explored for bounded project workflows. | Configuration and resource-load records. |

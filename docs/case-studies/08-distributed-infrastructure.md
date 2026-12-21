@@ -1,12 +1,12 @@
-# Backups I tested by actually restoring them
+# Testing a backup by restoring it
 
-My AI agents, their schedules and their stored memory run across three machines. Linking two machines makes people assume the second takes over if the first fails. It does not here, and I have not built that.
+I restored 8,329 files from an offsite snapshot into an isolated workspace. The drill checked the data and left a separate question open. Could the applications start again?
 
-## What the restore drill proved, and what it didn't
+## Checking the restored data
 
-On 25 Nov 2026 I ran a scratch restore from the offsite snapshot: 8,329 files, 4.7 GB, the global database plus 12 agent database exports. Manifest and hash checks, row counts and SQLite integrity all passed.
+On November 25, 2026, I restored 4.7 GB from an offsite snapshot, including the global database and 12 agent database exports. I checked the manifest, file hashes, row counts and SQLite integrity. All four checks passed.
 
-That is a scratch restore, not disaster recovery. Application-level recovery was not exercised, and the drill says nothing about whether every backup tier is currently fresh. A restore that passes integrity checks has proved the bytes survived — not that the system would come back.
+The drill covered a single snapshot. It left application startup, failover and the freshness of other backup tiers untested.
 
 ## Decisions
 

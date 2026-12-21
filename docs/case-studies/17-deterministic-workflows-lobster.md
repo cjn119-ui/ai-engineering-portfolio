@@ -1,8 +1,6 @@
-# Workflows where a fixed check, not an AI, decides what happens next
+# Automation with explicit checkpoints
 
-If you cannot read a workflow, you cannot check it. A plain file lists the steps in order, and small limited scripts do the work. Each step leaves a record of what it did and what it produced. A fixed set of rules then decides whether that is good enough to continue. An AI does not make that call.
-
-Some steps are model-assisted. The check on their output is not.
+Each step records what it produced. A fixed rule checks the result and determines whether the workflow can continue or needs a person to review it.
 
 ## Where the approval points sit
 

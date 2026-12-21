@@ -1,6 +1,6 @@
 # Running AI agents across three machines
 
-My AI agents need a program that is always listening and always running scheduled work. A laptop that closes at night cannot do that, so the always-on part lives on a rented cloud machine. It is rented, and it is the machine I control least, so I keep my main model credential off it as a precaution. Anything that needs that model has to happen on hardware I control directly. The work is split by what each machine is allowed to hold, not by how fast it is.
+I split scheduled work, local inference and search across three machines. The design keeps the scheduler available while limiting which credentials and data each machine can access.
 
 ## What runs where
 
@@ -15,7 +15,7 @@ A repurposed x86 Linux worker is the search and archive node. It makes no model 
 The split follows what each machine is allowed to hold. The two jobs that do not need to be always-on, local inference and search, sit on hardware that was already in the house rather than on a second rented box.
 
 <figure class="diagram-figure" role="region" aria-label="Scrollable architecture diagram" tabindex="0">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="arch-title arch-desc" font-family="var(--mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="arch-title arch-desc" font-family="var(--mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace)">
   <title id="arch-title">Architecture: three owned machines, one external provider box, one approval gate</title>
   <desc id="arch-desc">A rented cloud VM on ARM Linux sits at the center, running the gateway, the scheduler and 11 agents. A Mac reaches it over an SSH tunnel and sends inference back over a reverse tunnel, because the cloud node deliberately holds no Anthropic credential. A repurposed x86 Linux worker pulls an index from the cloud VM every five minutes and returns search results without making any model calls. The cloud VM makes routed calls with ordered fallback to model providers, which sit outside the boundary of machines the owner operates, and an owner approval box gates the scheduler with a signed approval bound to one run.</desc>
   <defs>
@@ -108,7 +108,7 @@ On 21 Oct 2026 I decided there would be no automatic failover until a standby ha
 
 This is a capability I chose not to build, and the reason is on this page rather than the constraint, which is stated in [the orchestration page](01-openclaw-architecture.md) and [the recovery page](08-distributed-infrastructure.md). A duplicate poller is a class of bug that is miserable to diagnose and trivial to prevent by not having two.
 
-## When the credential boundary moved the architecture
+## A failed model connection
 
 Problem. The cloud node holds no Anthropic key by design. The utility tier, which handles small background calls, therefore could not call that model from the cloud. I routed it to a bridge hosted on the Mac, over a reverse tunnel.
 
@@ -122,7 +122,7 @@ Partial verification. On 1 Dec 2026, after the restart, a direct model run succe
 
 Still open. Two sampled bridge calls took 20.0 s and 30.9 s, against about 4 s for the same prompts run directly on the Mac. Two observations are not a distribution, and the gap is undiagnosed. No utility call has been logged succeeding through the bridge since the fix, because successes are not logged. The stale profile is gone and the authorization error stopped. The utility path itself is unconfirmed, and that sentence stays in.
 
-## Memory pressure, bounded rather than wished away
+## Limiting memory use
 
 Between 26 Sep 2026 and 10 Oct 2026 a plugin leaked memory on the Mac, which was the runtime at the time. Captured sizes ranged from 9.2 to 12.4 GB, and each gateway start wrote about 7 GB to disk.
 

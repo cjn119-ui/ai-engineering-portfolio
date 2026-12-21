@@ -1,46 +1,45 @@
-# AI Engineering Portfolio
+[![Christian Nuñez · AI systems, automation and data products](profile/banner.png)](https://cjn119-ui.github.io/ai-engineering-portfolio/)
 
-**Christian Nuñez · Analytics engineering · workflow and AI automation**
+**[Explore the portfolio](https://cjn119-ui.github.io/ai-engineering-portfolio/)** · [Browse all 20 case studies](docs/project-index.md) · [GitHub profile](https://github.com/cjn119-ui)
 
-Selected work, June–November 2026, across AI-enabled automation, agent orchestration, evaluation, reliability, and data products. I apply nested leave-one-year-out evaluation, source-quality checks, and statistical calibration to systems that need clear objectives, traceable evidence, bounded authority, and honest verification.
+I design and operate AI workflows, build data products and test the decisions behind them. Before these independent projects, I spent nine years in workforce analytics, business intelligence and HR systems.
 
-Implementation and tests were substantially written by AI coding agents (Claude Code, Codex); I defined the requirements and architecture, directed the work, and reviewed and accepted the results.
+## Three places to start
 
-## Start here
+### [Multi-agent coordination](docs/case-studies/01-openclaw-architecture.md)
 
-- [Project index](docs/project-index.md) — portfolio map and public links
-- [Timeline](docs/timeline.md) — dated milestones from evidence records
-- [Skills matrix](docs/skills-matrix.md) — competencies, evidence, and experience class
-- [Open-source work](docs/open-source.md) — upstream reports, fork work, and public projects
-- [Methodology](docs/methodology.md) — evidence standards, status vocabulary, AI assistance, and privacy
-- [Coverage matrix](docs/coverage-matrix.md) — coverage across capability groups
-- [GitHub Pages site](site/index.html)
-- [GitHub profile README](profile/README.md)
+A coordinator closed a task before the agent doing the work had returned its result. I designed a completion rule for 11 agents across 20+ workflows. Two handoff tests show why the coordinator has to check the result itself.
 
-## Flagship systems
+### [Flagler Fishing](docs/case-studies/11-flagler-fishing.md)
 
-| System | What it demonstrates | Evidence status |
-| --- | --- | --- |
-| OpenClaw custom engineering | Multi-agent orchestration, bounded automation, signed approvals, and operational tooling around OpenClaw, an open-source AI-agent gateway | Custom fork work includes committed changes; not all capabilities are live-verified |
-| Goal Director and autonomous engineering | Evidence-based goal tracking and approval-gated repair proposals | Implemented, committed, tested; unattended autonomy is not established |
-| Agent Crucible | Builder/challenger experiments with held-out references and deterministic fuzzing | Historical pilot tested; not an operating evaluation service |
-| Persistent memory | Cited, review-gated memory capture and lexical retrieval | Historical operational verification; current availability not freshly checked |
-| Flagler Fishing Report | Public data-driven fishing decision PWA; 47 merged public PRs (#2–26, #28–42, #45–51; Oct 4–Nov 26, 2026) | Deployed; five latest Pages workflow runs succeeded Nov 30, 2026; feed freshness was not established by run status |
-| Career Intelligence | Deterministic job evidence extraction and scoring | Historical tests and operational runs; no personal application data included |
+In the same sample of 931 ocean trips, changing which catches counted moved the historical rate from 13.0% to 62.8%. The study walks through the decision, the full set of 2,673 NOAA interviews and the limits of the [public report](https://cjn119-ui.github.io/flagler-fishing-report/).
 
-## Public projects
+### [Agent Crucible](docs/case-studies/05-agent-crucible.md)
 
-- [job-scoring-engine](https://github.com/cjn119-ui/job-scoring-engine) — deterministic scoring from public job data, with evidence reports.
-- [flagler-fishing-report](https://github.com/cjn119-ui/flagler-fishing-report) — public First Coast fishing report PWA.
-- [pdf-book-pipeline](https://github.com/cjn119-ui/pdf-book-pipeline) — Python PDF generation and QA tooling.
-- [signed-approval-gate](https://github.com/cjn119-ui/signed-approval-gate) — standalone reference: agents cannot self-approve; approval requires an off-host SSH signature over the exact action and evidence hash, re-verified on every read. It is not the running guard in the personal live system.
+A proposed fix passed every visible test. Comparing it against a hidden reference exposed 374 differences in 4,000 generated cases. A second experiment tested whether an AI agent could find additional defects.
 
-Private systems are identified as **private repository (not public)**. Links point to public repositories, issues, and pull requests.
+## Explore by question
 
-## How to read the claims
+| Question | Project |
+| --- | --- |
+| What exactly did a person approve? | [Signed Approval Gate](docs/case-studies/04-signed-approval-faceid.md) |
+| Can we trace a decision back to its source? | [Project memory and MCP](docs/case-studies/06-persistent-memory.md) |
+| What happens when an HR workbook reaches its limit? | [Leave calculations and onboarding](docs/case-studies/14-commercial-products.md) |
+| Can an editor find similar ideas expressed in different words? | [Semantic search with LanceDB](docs/case-studies/16-june-august-work.md) |
+| What did an isolated restore of 8,329 files establish? | [Backup and recovery](docs/case-studies/08-distributed-infrastructure.md) |
+| How did a reboot trace help verify an upstream fix? | [Reliability investigations](docs/case-studies/09-reliability-incidents.md) |
 
-Status words are used literally: a passing test does not establish deployment or live behavior. Historical operational verification is dated and is not a claim about present health. Missing evidence is labeled **Not documented**. See [methodology](docs/methodology.md) for details.
+## Public repositories
 
-## Case studies
+- [Signed Approval Gate](https://github.com/cjn119-ui/signed-approval-gate) includes a Python demo and tests for single-use authorization.
+- [Flagler Fishing Report](https://github.com/cjn119-ui/flagler-fishing-report) turns public weather and tide data into local guidance.
+- [Job Scoring Engine](https://github.com/cjn119-ui/job-scoring-engine) ranks postings and explains each score.
+- [PDF Book Pipeline](https://github.com/cjn119-ui/pdf-book-pipeline) generates a paperback interior and a quality report.
 
-Case studies in `docs/case-studies/` are linked by stable names in the [project index](docs/project-index.md).
+## How I work
+
+I set the requirements, design the architecture, direct development, review tests and run the systems. Claude Code and Codex wrote substantial portions of the implementation and tests. My [contribution notes](docs/contributions.md) separate my role from AI-assisted implementation and work by upstream contributors.
+
+Private projects have public summaries. Each case explains which results I could verify and where the evidence ends.
+
+[Skills](docs/skills-matrix.md) · [Open-source work](docs/open-source.md) · [Evidence standards](docs/methodology.md) · [Timeline](docs/timeline.md) · [Coverage](docs/coverage-matrix.md) · [Profile README](profile/README.md) · [Maintaining this site](docs/MAINTAINING.md)

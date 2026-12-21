@@ -1,6 +1,6 @@
-# Automatic bug fixing that waits until a problem is real
+# When should a repair begin?
 
-Automated checks fail for boring reasons all the time: a slow network, a machine out of disk space. Treat every failure as a real bug and you end up fixing things that were never broken. So nothing here starts a repair until the same failure has happened twice, and failures caused by the environment are ruled out before they can trigger anything.
+A timeout and a broken function can both turn a test red. My workflow waits for a second failure and checks the environment before it asks an agent to propose a repair.
 
 ## The lifecycle
 

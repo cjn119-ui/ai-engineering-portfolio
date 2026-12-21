@@ -1,14 +1,12 @@
-# Whose code is whose
+# Working across repositories
 
-My code lives in three places: a private copy of someone else's project, a few public projects of my own, and the original projects themselves. In a portfolio it is easy to let work on a private copy sound like work accepted into the original. Those are different claims and I keep them apart.
+I work across public projects, a private fork and upstream issue reports. The history of a startup failure shows what I contributed and where another developer took over.
 
-To be unambiguous: no owner-authored upstream OpenClaw PR appears in the queried inventory. The upstream fixes referenced here were authored by other contributors after I reported the issues.
+## Isolating concurrent changes
 
-## How concurrent work stayed out of its own way
+I use separate Git worktrees so two changes can proceed without touching the same checkout. I match each CI result to the revision it tested. My private fork includes a GitHub CLI workflow, review hooks, secret checks and deployment records.
 
-Worktrees isolate concurrent changes, which is what stops two streams of work from fighting over one checkout. CI results were read for the specific revision tested and nothing broader — a green run says that revision passed, not that the service is healthy.
-
-The private fork holds custom engineering: a GitHub CLI workflow, an opt-in oversight hook, CI, secret checks, drift reporting and deployment records. Private fork work, not upstream acceptance.
+I reported the macOS startup issue and tested another contributor’s fix through a reboot. The [merged change](https://github.com/openclaw/openclaw/pull/158954) cites my trace. The contributor authored the fix.
 
 ```mermaid
 flowchart LR

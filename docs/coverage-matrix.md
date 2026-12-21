@@ -5,7 +5,7 @@ Each category row summarizes a portfolio area. Capability rows map capability gr
 ## Original categories
 
 | ID | Category | Doc location | Status label | Note |
-|---|---|---|---|
+|---|---|---|---|---|
 | A | OpenClaw multi-agent | [OpenClaw multi-agent](case-studies/01-openclaw-architecture.md) | committed | Fork-local orchestration and child handling; present operation not checked. |
 | B | Goal Director | [Goal Director](case-studies/02-goal-director.md) | historically operational | One Oct 20 tick is historical evidence, not recurring operation. |
 | C | Autonomous Engineering | [Autonomous Engineering](case-studies/03-autonomous-engineering.md) | tested | Approval-gated repair proposals; no autonomous production remediation demonstrated. |
@@ -31,6 +31,9 @@ Each category row summarizes a portfolio area. Capability rows map capability gr
 
 | Capability | Doc location | Status label | Note |
 |---|---|---|---|
+| Voice and photo input | [Android assistant](case-studies/19-android-voice-assistant.md) | implemented | Three isolated Python tests passed on Dec 21, 2026. The Android playback path was reviewed in code. |
+| Conversational AI evaluation | [Evaluation](case-studies/20-conversation-evaluation.md) | tested | 84 checks, 47 turns and 31 scenarios in the Dec 16, 2026 run. |
+| Semantic search | [Script similarity](case-studies/16-june-august-work.md) | implemented | 868 passages from 173 documents. An editor decides which matches matter. |
 | Chief + specialist agents | [Case study](case-studies/01-openclaw-architecture.md) | implemented | Chief and specialist orchestration is described; current operation was not checked. |
 | Native Codex child delivery | [Case study](case-studies/01-openclaw-architecture.md) | historically operational | One isolated Nov 16 run recorded child hooks, one completion wake-up, and parent resumption; separate Nov 18 run recorded parent result retrieval. General exactly-once delivery is not established. |
 | Task continuity / recovery | [Case study](case-studies/02-goal-director.md) | implemented | Leases, retry and recovery are covered across the linked cases. |
@@ -61,7 +64,6 @@ Each category row summarizes a portfolio area. Capability rows map capability gr
 | ghx CLI | [Case study](case-studies/15-github-engineering.md) | committed | Tooling is private; no public source link is offered. |
 | GitHub Actions / CI | [Case study](case-studies/15-github-engineering.md) | tested | Evidence is scoped to named workflow runs and revisions. |
 | Upstream investigations | [Case study](case-studies/09-reliability-incidents.md) | reported | Reports, reproductions, diagnostics, and other contributors’ fixes are separated in open-source.md. |
-
 | June–August activity | [Case study](case-studies/16-june-august-work.md) | committed | Selected repository history, Jul 26–Aug 28; operation not established. |
 
 ## Coverage limits

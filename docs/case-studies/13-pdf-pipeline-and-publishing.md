@@ -1,8 +1,8 @@
-# PDF book pipeline
+# Checking the layout of a finished book
 
-A command-line tool that turns a structured file into the inside pages of a book as a PDF, plus a report on what might be wrong with it. Laying out the pages and checking them are two separate steps, so the result can be inspected rather than taken on trust.
+This Python tool turns structured content into a paperback interior. A separate pass checks the resulting PDF and writes a report for review.
 
-The scope stops at a local artifact. No publisher has accepted anything produced by it, and the page does not imply otherwise.
+The output is a local PDF and a quality report. Publisher acceptance remains unverified.
 
 ```mermaid
 flowchart LR

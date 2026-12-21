@@ -1,6 +1,6 @@
-# Collecting sales leads, and stopping when they did not check out
+# Validating public records
 
-Collecting a lot of web data does not prove you found anything useful. One tool, Trawl, gathers and reads the pages. A separate step checks and sorts what it found, and only what survives both goes to review. Keeping those apart is what stops a big pile of scraped rows being presented as a pile of leads.
+A page that mentions a company may have too little information to identify it. I split collection from verification so reviewers can see which records have enough evidence to pursue.
 
 ## Cash Task Radar is paused, and that is the finding
 

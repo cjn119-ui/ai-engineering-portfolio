@@ -1,12 +1,14 @@
-# Spreadsheet tools for HR teams, with the limits written down
+# Validating HR workbooks
 
-Four tools built for other people to use: a spreadsheet that tracks employee compliance, one for onboarding and offboarding, a set that works out paid time off, and an offline composer for Instagram posts. This page also says where each one stops working, because a buyer should know that first.
+How do you know a paid time off workbook calculates leave correctly? I compared 90 Excel balances with a Python reference and tested a separate onboarding tracker under load.
 
-## The limits are part of the product
+## Testing the workbooks
 
-The onboarding tracker's max-load scenario omitted 3,000 tasks and showed Missing for 50 flows in the Sheets edition. Invalid pasted values remain a live risk in Sheets. Both are documented as constraints rather than dressed up as passed acceptance — a buyer who hits the ceiling should have read about it first.
+I reviewed nine scenarios using disposable copies of the leave workbook. Across 90 employee balances, the Excel calculations matched the Python reference within a tolerance of 1e-8.
 
-The PTO suite is the one with real parity evidence: nine disposable Excel scenarios covering 90 active-employee balances matched a Python reference within 1e-8.
+The Google Sheets onboarding tracker behaved differently at its maximum test load. It omitted 3,000 tasks and flagged 50 workflows as missing. Pasting invalid values could also bypass checks. I documented those limits so a team could assess the workbook against its own volumes and platform.
+
+A related compliance tracker generated 17,710 report rows during testing. The specification also lists a separate offline publishing tool from the same product work.
 
 ```mermaid
 flowchart LR
@@ -35,11 +37,11 @@ flowchart LR
 | — | PTO parity: nine scenarios, 90 balances, within 1e-8 of Python reference | disposable copies |
 | 19 Oct 2026 | one Etsy sale | owner-reported; no revenue amount evidenced |
 
-Capacity and test results. Not user or sales metrics.
+The workbook counts come from test scenarios. The single sale is a separate, self-reported result.
 
 ## What I did
 
-I defined the requirements, gave product direction, reviewed the scenarios and reported publication status. The build and QA work involved AI agents — Claude Code and Codex where recorded — and the exact contribution split per artifact is not fully established.
+I defined the requirements, reviewed test scenarios and decided which limitations to document. AI coding agents, including Claude Code and Codex, helped build and test the tools. The records do not establish the exact split for each product.
 
 ## Limits
 
@@ -57,4 +59,4 @@ No public repository or sanitized product artifact is linked.
 
 ## Where else this applies
 
-Small teams needing compliance tracking, onboarding task generation and leave calculations in tools they already have — subject to validating it on the platform they actually use.
+HR teams moving calculations between Excel and Google Sheets can compare employee balances against an independent reference, then test the highest expected volume on each platform.

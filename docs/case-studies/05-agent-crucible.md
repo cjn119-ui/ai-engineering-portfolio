@@ -1,16 +1,12 @@
 # Testing whether AI fixes actually work
 
-An AI wrote a fix. It passed every test I had. Then I checked it against a known-good version the AI had never seen, across 4,000 generated cases, and 374 came back wrong. The tests I could see had been green the entire time.
+An AI-generated fix passed every visible test. When I compared it with a hidden reference, I found 374 differences in 4,000 cases. The revised fix matched all 4,000 on the same inputs.
 
-That gap is the reason this harness exists. A fix that passes the tests in front of it has demonstrated that it passes the tests in front of it, and a model asked to write its own tests will happily write ones its candidate already satisfies.
+## How Agent Crucible works
 
-## How it works
+One agent proposes a change. A second writes tests intended to expose mistakes. I check those tests against a reference implementation the first agent cannot see. Three generated tests failed that check and were excluded from scoring.
 
-One agent proposes a change. A second writes adversarial tests against it. Before any of those tests count, they are checked against a held-out reference the builder never sees — because a test that is simply wrong is worse than no test, and models produce those. Three of the generated tests in the pilot were invalid and were recorded as such.
-
-On top of that, deterministic differential fuzzing runs candidate and reference over bounded seeded inputs. Fixed seeds, stated sample sizes; I would rather report a boundary than imply exhaustive search.
-
-Lessons only get promoted when an oracle-validated test or a deterministic measurement supports them. Everything else stays a candidate.
+I also run the proposed code and the reference on identical inputs. A fixed random seed lets me reproduce a failure and compare the next revision against exactly the same cases. This is how I found the 374 differences.
 
 ```mermaid
 flowchart TD
@@ -43,21 +39,21 @@ Illustrative evaluation flow, not a captured run trace.
 
 ## Evidence
 
-| Date | Result | Scope |
+| Check | Result | Scope |
 | --- | --- | --- |
-| — | fix passed visible tests; seeded fuzz found 374 mismatches in 4,000 cases | one fixture, bounded sample |
-| — | after revision, 0 mismatches in 4,000 recorded | same fixture and seeds |
-| 16 Nov 2026 | 67 of 71 listed mutants killed, five-run pilot | 3 generated tests invalid |
-| — | one run voided: oracle and specification contradicted each other | ground truth itself was inconsistent |
-| — | Codex caught zero oracle-confirmed defects beyond fuzzing | negative result, retained deliberately |
+| First fix | 374 differences across 4,000 inputs | One example that passed all visible tests |
+| Revised fix | No differences across 4,000 inputs | Same example and random seeds |
+| Mutation testing | 67 of 71 deliberately broken variants detected | Five runs on Nov 16, 2026. Three generated tests were invalid. |
+| Reference review | One run discarded | Written requirements conflicted with the reference. |
+| Additional tests | No new confirmed defects beyond the input comparison | Codex in the scored runs |
 
-Mutant kill rate measures how well the tests catch variants I broke on purpose. It is not real-defect recall, and the two should not be confused.
+I introduced small, deliberate mistakes to see how many the tests would catch. They detected 67 of 71 variants in the pilot. I also discarded one run because the reference and written requirements disagreed.
 
 ## What I did
 
-I ran the experiment and, more to the point, decided what the evidence could and could not support. The distinction between test-strength scores and claims about real defects is mine to hold, and it would have been easy to report the mutation number alone and let it imply more. Commit metadata lists my account as author with Claude Sonnet co-author metadata, which says nothing about who typed individual lines.
+I designed the evaluation, decided what to count and reviewed the failures. AI coding agents helped implement and run the experiments.
 
-The negative result stayed in the record. Codex generating adversarial tests did not beat plain fuzzing in the scored runs, and that is worth knowing.
+I wanted to know whether asking an agent for additional tests would find defects that a repeatable input comparison missed. In the scored runs, Codex found no additional confirmed defects. That result matters when deciding whether to add a second agent to the workflow.
 
 ## Limits
 
@@ -69,8 +65,8 @@ The negative result stayed in the record. Codex generating adversarial tests did
 
 ## Source
 
-Harness and pilot artifacts are in a private repository; there is no public Crucible implementation to link.
+The evaluation framework and pilot records are private.
 
 ## Where else this applies
 
-Useful wherever a candidate change can be compared against a frozen reference on well-scoped pure functions — provided invalid cases, oracle limits and sample boundaries are reported rather than rounded away.
+A team replacing a pricing rule or report calculation could run both versions on the same sample and review every difference before switching over.

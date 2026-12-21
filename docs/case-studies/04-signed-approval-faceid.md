@@ -1,14 +1,14 @@
-# Making AI ask permission
+# Approving a specific action
 
-If software can approve its own risky actions, then nobody has really approved them. So approval here takes two separate keys. The first is a passkey, the face or fingerprint unlock on my phone, and it proves I personally said yes. The second is an SSH key, a secret file held off the automation host where no agent can reach it, and it signs the exact command I agreed to. If either one is missing or does not match, nothing runs.
+I wanted to authorize exactly one scheduled action. The design pairs a passkey check on my device with a separate signature that ties my approval to the command I reviewed.
 
-## How the two factors differ
+## Identity and scope
 
-The passkey answers "did a person authorize this?" The signature answers "authorize *what*, exactly?" Keeping them apart matters, because a session that proves someone was present proves nothing about scope. The SSH signature covers the specific action and its evidence hash, is single-use, and expires. Stored decisions get re-verified every time they are read, not trusted because they were valid once.
+My phone checks the passkey locally. The server receives a WebAuthn assertion and verifies the challenge, origin, relying party and verification flags. Biometric data stays on the device.
 
-Approval is also tiered by risk. Granting authority needs the passkey; declining something does not — a rejection that is hard to give is a rejection that gets skipped.
+A separate SSH key, held off the automation host, signs the action and a hash of its supporting evidence. The authorization expires, works once and gets checked again when the scheduler reads it. If the action changes, it needs fresh approval.
 
-One thing worth stating plainly, because the phrase "Face ID" invites the wrong reading: the server never sees a face. Face ID is one way the local authenticator may unlock the key. What reaches the server is a WebAuthn assertion, checked against its challenge, origin, relying-party ID, and user-presence and user-verification flags.
+I made rejection simpler. Declining a request grants no authority, so I can stop it without completing the approval flow.
 
 ```mermaid
 sequenceDiagram
@@ -54,7 +54,7 @@ The two suites are separate and are deliberately not added into one headline num
 
 ## What I did
 
-I set the risk tiers and the approval boundaries, and I drew the line between device user verification and scheduler authority — which is the decision the whole design rests on. I directed and reviewed the implementation and kept authorization in my own hands. Claude Code and Codex wrote implementation and tests under that direction; the records do not support a line-by-line split, so I am not claiming one.
+I defined the risk tiers and separated device verification from permission to run a job. I retained approval authority, directed implementation and reviewed the tests. Claude Code and Codex contributed code and tests.
 
 ## Limits
 
@@ -70,4 +70,4 @@ I set the risk tiers and the approval boundaries, and I drew the line between de
 
 ## Where else this applies
 
-The same split works for any internal action where "someone approved it" is too weak a claim: admin operations, scheduler run-now controls, anything where the question is not whether a human was present but which exact operation they agreed to.
+For an internal admin tool, a reviewer could approve a single data export with a specific scope and expiration time. A later change to the export would need another review.

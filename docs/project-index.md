@@ -1,39 +1,34 @@
-# Project index
+# Case studies
 
-Private project details are summarized without exposing private source, infrastructure identifiers, approval proofs, personal application records, or raw conversations. “Private repository (not public)” means no public source link is offered.
+Twenty projects and investigations across AI systems, automation and data products. Each study explains a design decision, what I tested and where the evidence ends.
 
-## Case studies
+| Case study | What I investigated | Area |
+| --- | --- | --- |
+| [01 · Multi-agent coordination](case-studies/01-openclaw-architecture.md) | How a coordinator checks the work of 11 agents before closing a task. | AI systems |
+| [02 · Goal Director](case-studies/02-goal-director.md) | A goal needs two consecutive checks to close. If the result slips, it reopens. | AI systems |
+| [03 · Automated repair proposals](case-studies/03-autonomous-engineering.md) | A repeated failure triggers an investigation into the code and its environment. | Automation |
+| [04 · Signed Approval Gate](case-studies/04-signed-approval-faceid.md) | A passkey verifies the person. A separate signature covers the exact action. | Automation |
+| [05 · Agent Crucible](case-studies/05-agent-crucible.md) | A hidden reference exposed 374 errors in a fix that passed every visible test. | Evaluation |
+| [06 · Project memory](case-studies/06-persistent-memory.md) | Search returns the original decision and accounts for corrections and withdrawals. | AI systems |
+| [07 · Model routing](case-studies/07-model-routing-context.md) | Why a model with 88% accuracy on a general test missed the routing requirement. | Evaluation |
+| [08 · Backup and recovery](case-studies/08-distributed-infrastructure.md) | An isolated restore checked 8,329 files and the integrity of the databases. | Reliability |
+| [09 · Investigating service failures](case-studies/09-reliability-incidents.md) | A reboot trace helped an upstream contributor verify a fix for a macOS restart loop. | Reliability |
+| [10 · Career Intelligence](case-studies/10-career-intelligence.md) | A scoring tool removes duplicate listings and explains how it ranks each job. | Data products |
+| [11 · Flagler Fishing](case-studies/11-flagler-fishing.md) | How the definition of a catch changed an analysis of 2,673 NOAA interviews. | Data products |
+| [12 · Public record matching](case-studies/12-data-extraction-leadforge-cash-radar.md) | Separate collection and validation steps show which records merit review. | Data products |
+| [13 · PDF Book Pipeline](case-studies/13-pdf-pipeline-and-publishing.md) | A second pass measures the pages, fonts and layout of a finished book. | Automation |
+| [14 · HR workbooks and validation](case-studies/14-commercial-products.md) | I compared 90 Excel leave balances with a Python reference across nine scenarios. | Data products |
+| [15 · Working across repositories](case-studies/15-github-engineering.md) | Tracing changes from a private fork to issue reports and public contributions. | Reliability |
+| [16 · Script similarity search](case-studies/16-june-august-work.md) | Local embeddings help editors compare openings across 868 indexed passages. | AI systems |
+| [17 · Workflow checkpoints](case-studies/17-deterministic-workflows-lobster.md) | Fixed rules determine when a workflow can proceed or needs human approval. | Automation |
+| [18 · Distributed infrastructure](case-studies/18-infrastructure-operations.md) | One cloud machine runs scheduled tasks. Two local machines handle models and search. | Reliability |
+| [19 · Android voice assistant](case-studies/19-android-voice-assistant.md) | How the app stops speech and discards late replies when a user interrupts. | AI systems |
+| [20 · Conversation evaluation](case-studies/20-conversation-evaluation.md) | In one run, 84 checks across 47 turns identified two conversations for review. | Evaluation |
 
-| Case study | Focus | Evidence status | Page |
-|---|---|---|---|
-| OpenClaw architecture | Multi-agent orchestration and custom fork work | Committed fork work; isolated Nov 16/18 child wake/resume and result retrieval observed; general exactly-once delivery not established | [01-openclaw-architecture](case-studies/01-openclaw-architecture.md) |
-| Goal Director | Goal selection, measurement, and bounded action | implemented, committed, and tested; one historical operational tick | [02-goal-director](case-studies/02-goal-director.md) |
-| Autonomous engineering | Failure classification and approval-gated repairs | implemented, committed, merged, and tested; no autonomous production remediation demonstrated | [03-autonomous-engineering](case-studies/03-autonomous-engineering.md) |
-| Signed approval | Platform user verification plus separate off-host SSH authorization | implemented and tested; scheduler guard deployed, final owner acceptance pending | [04-signed-approval-faceid](case-studies/04-signed-approval-faceid.md) |
-| Agent Crucible | Bounded builder/challenger evaluation | historical pilot implemented, committed, and tested | [05-agent-crucible](case-studies/05-agent-crucible.md) |
-| Persistent memory | Cited retrieval, Dreaming, verified-knowledge promotion, review-gated capture | Implemented/tested; selected flows historically operational; latest recorded promotion job skipped Nov 29, 2026 | [06-persistent-memory](case-studies/06-persistent-memory.md) |
-| Model routing and context | Provider trials, context measurement, optimization rollback | historical implementation and experimentation | [07-model-routing-context](case-studies/07-model-routing-context.md) |
-| Distributed infrastructure | Paired nodes, backup and recovery evidence | historical and partial; current state not verified | [08-distributed-infrastructure](case-studies/08-distributed-infrastructure.md) |
-| Reliability incidents | Incident analysis, bounded mitigation, lessons | mixed; each incident has its own evidence boundary | [09-reliability-incidents](case-studies/09-reliability-incidents.md) |
-| Career Intelligence | Public ATS ingestion and deterministic scoring | implemented and tested; historical operational results | [10-career-intelligence](case-studies/10-career-intelligence.md) |
-| Flagler Fishing | Public fishing report PWA and data-quality controls | deployed and tested; five latest Pages workflow runs succeeded Nov 30, 2026; feed timestamp was 06:03Z on Nov 30; this does not establish ongoing freshness | [11-flagler-fishing](case-studies/11-flagler-fishing.md) |
-| Trawl, LeadForge, Cash Radar | Extraction, lead research, and paused research prototype | mixed; Cash Task Radar: paused research prototype | [12-data-extraction-leadforge-cash-radar](case-studies/12-data-extraction-leadforge-cash-radar.md) |
-| PDF pipeline and publishing | Document generation and QA | implemented and committed; end-user acceptance not evidenced | [13-pdf-pipeline-and-publishing](case-studies/13-pdf-pipeline-and-publishing.md) |
-| Commercial products | Workbook products and commercial prototypes | mixed; publication claims are user-reported where specified | [14-commercial-products](case-studies/14-commercial-products.md) |
-| GitHub engineering | Repository oversight tooling and CI | fork-local; fork merges are distinguished from upstream | [15-github-engineering](case-studies/15-github-engineering.md) |
-| June–August activity | Reality Offset and creator tooling | selected committed history, Jul 26–Aug 28; no current operation claimed | [16-june-august-work](case-studies/16-june-august-work.md) |
-| Infrastructure and agent operations | Hybrid cloud and local nodes, tunnelled inference, scheduling, failure classification, access boundaries | mixed; dated operational evidence through Dec 1, 2026; current state not verified | [18-infrastructure-operations](case-studies/18-infrastructure-operations.md) |
-| Deterministic workflows | Lobster / Intelligence Lab workflow definitions, typed evidence, and approval checkpoints | Implemented and tested in parts; foundation shadow acceptance pending; no production promotion | [17-deterministic-workflows-lobster](case-studies/17-deterministic-workflows-lobster.md) |
+## Reference
 
-## Integrations
+[Skills](skills-matrix.md) · [My role](contributions.md) · [Open-source work](open-source.md) · [Evidence standards](methodology.md) · [Timeline](timeline.md) · [Integrations](integrations.md) · [Coverage](coverage-matrix.md)
 
-Integration status and evidence scope are summarized in the [integration inventory](integrations.md). Historical configuration and mocked adapter tests do not imply current live access.
+## Public code
 
-## Selected public repositories
-
-- [job-scoring-engine](https://github.com/cjn119-ui/job-scoring-engine)
-- [flagler-fishing-report](https://github.com/cjn119-ui/flagler-fishing-report)
-- [pdf-book-pipeline](https://github.com/cjn119-ui/pdf-book-pipeline)
-- [signed-approval-gate](https://github.com/cjn119-ui/signed-approval-gate)
-
-No other private project is linked publicly here. Individual project claims are summarized from dated evidence records and are not a substitute for reviewing public source.
+[Signed Approval Gate](https://github.com/cjn119-ui/signed-approval-gate) · [Flagler Fishing](https://github.com/cjn119-ui/flagler-fishing-report) · [Job Scoring Engine](https://github.com/cjn119-ui/job-scoring-engine) · [PDF Book Pipeline](https://github.com/cjn119-ui/pdf-book-pipeline)

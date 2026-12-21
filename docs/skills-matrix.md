@@ -1,6 +1,6 @@
-# Skills matrix
+# Technical skills
 
-Experience class describes the evidenced contribution, not unaided coding proficiency. The owner-contribution column names work supported by requirements, design records, reviews, tests, operations, or acceptance records.
+Here’s where I used each skill, what I contributed and how I checked the result. The project links lead to the underlying case studies.
 
 | Skill | Project | Public evidence | Application | Outcome and scope | Experience class | Owner contribution |
 |---|---|---|---|---|---|---|
@@ -22,8 +22,10 @@ Experience class describes the evidenced contribution, not unaided coding profic
 | Applied statistics and data quality | Flagler Fishing | [Flagler Fishing](case-studies/11-flagler-fishing.md) | Calibration, hindcast sensitivity, freshness guards, source evidence and unknowns | Implemented, tested, deployed; model claims remain historically scoped | Analytical contribution | Selected evaluation questions, interpreted calibration and hindcast limits, and directed data-quality requirements. |
 | Product and document engineering | Flagler / PDF pipeline / commercial products | [Flagler Fishing](case-studies/11-flagler-fishing.md), [PDF pipeline](case-studies/13-pdf-pipeline-and-publishing.md), [Commercial products](case-studies/14-commercial-products.md) | Decision reports, PDF generation and QA, spreadsheet scenario design | Mixed deployment and committed artifacts; buyer/publisher acceptance not evidenced | Product direction | Defined user needs, report requirements, and scenarios; directed AI-assisted implementation and reviewed outputs. |
 | Project and repository operations | Multi-project portfolio | [GitHub engineering](case-studies/15-github-engineering.md), [timeline](timeline.md) | Scope control, issue triage, review gates, status tracking and evidence reconciliation | Dated records; effort allocation not measured | Operational oversight | Set priorities, managed reviews and status, and maintained evidence boundaries. |
-
 | June–August project history | Reality Offset and creator tooling | [June–August work](case-studies/16-june-august-work.md) | Product tooling, analytics infrastructure, repository split and migration | Selected commits Jul 26–Aug 28; deployment and user operation not verified | Product/architecture direction | Set product direction and reviewed dated work; commit history does not establish customer outcomes. |
+| Conversational AI | Android voice assistant | [Voice and vision](case-studies/19-android-voice-assistant.md) | Kotlin, Android speech recognition, streaming text-to-speech, Python and photo routing | Implementation reviewed and three service tests passed on Dec 21, 2026 | Architecture/design | Defined interruption, stale reply handling and voice fallback. |
+| LLM evaluation | Agent conversations | [Evaluation results](case-studies/20-conversation-evaluation.md) | Multi-turn scenarios, tool activity and response checks | 29 of 31 scenarios passed all checks on Dec 16, 2026 | Testing methodology | Specified rules and reviewed failures. |
+| Vector search | Script similarity | [Editorial review](case-studies/16-june-august-work.md) | Local Nomic embeddings and LanceDB | 868 passages from 173 documents indexed in July–August 2026 | Analytical contribution | Defined the comparison and kept the decision with an editor. |
 
 ## Classification rationale
 

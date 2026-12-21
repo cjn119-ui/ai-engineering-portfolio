@@ -1,8 +1,6 @@
 # Career Intelligence and job scoring
 
-Public job feeds are full of old posts, duplicates and listings that closed weeks ago. This tool sorts through them, ranks what is left, and writes down why it ranked each one the way it did, so I can disagree with it instead of taking it on faith.
-
-It does not apply to anything. Every application waits for me.
+A job board can list the same opening several times and keep it visible after it closes. I designed a pipeline that removes duplicates, tracks closures and explains each score.
 
 ## How it works
 

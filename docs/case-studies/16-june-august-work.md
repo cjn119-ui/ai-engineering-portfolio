@@ -1,8 +1,18 @@
-# June–August 2026: Reality Offset
+# Finding similar script openings
 
-Earlier work, before the AI agent systems. Software for a product business called Reality Offset: tools for making products, learning about its audience, tracking what sold, and publishing content. I later split the code into two parts, one for the learning side and one for content.
+Two scripts can open with the same idea without using the same words. I wanted an editor to see those openings side by side and decide whether one needed a rewrite.
 
-This page is built from dated Git history and nothing else. Repository activity proves code was written. It does not prove anything was deployed, published, adopted or sold, and this window has no customer, revenue or audience metric attached to it.
+## Search by meaning
+
+I designed a pipeline that checks for changed content, divides documents into passages and uses a local Nomic model to represent each passage as a list of 768 numbers. These representations, called embeddings, let LanceDB find passages with similar meanings.
+
+The index held **868 passages from 173 documents**. A search using the openings of 11 scripts returned 55 suggested links for review. A link from one script to another counts in its own direction. The same pair can therefore appear twice. Only an editor can decide whether a suggestion is useful.
+
+For [project notes](06-persistent-memory.md), I use a separate search tool built on SQLite FTS5. It finds the original wording of a decision and returns a citation to the note.
+
+## Creator tools
+
+I also worked on software for Reality Offset to plan content, track experiments and prepare products. The project history below describes repository activity. The index counts above come from a separate review of stored passages and source documents.
 
 ## What the history shows
 
@@ -26,17 +36,18 @@ flowchart LR
 
 | Date | Result | Scope |
 | --- | --- | --- |
+| 26 Jul – 2 Aug 2026 | 868 passages matched to 173 documents by identifiers and content hashes | 55 suggested links from 11 source scripts, with no estimate of editorial acceptance |
 | 26 Jul – 20 Aug 2026 | continuous commit activity across the Reality Offset family | repository history only |
 | 30 Jul 2026 | production tooling describing 30 products in pipeline context | tooling scope count, not a verified catalog or sales result |
 | 26–28 Aug 2026 | Pin Studio checkpoint and styling refactor | later item explicitly WIP |
 
 ## What I did
 
-I shaped the product and workflow requirements and directed the split between intelligence and content tooling. The Git record shows owner-attributed commits alongside Claude co-author metadata on measured feature work, which is AI-assisted implementation under my direction and review — not code authored solely by me.
+I defined the editorial question, designed the similarity workflow and directed the split between analytics and content tools. Coding agents helped implement the pipeline under my direction and review.
 
 ## Limits
 
-- A historical activity window, not a current health review.
+- The search produced candidates. I did not measure duplicate prevention, precision or time saved.
 - Commit records do not prove features stayed active, that YouTube publishing was ever used, that a product was published, or that anyone adopted the tools.
 - Repository split and migration work was partly in progress.
 - Approval and watchdog components evidence implementation, not deployment or continuous operation.
